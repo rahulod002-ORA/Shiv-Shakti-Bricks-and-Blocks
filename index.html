@@ -6,32 +6,44 @@
   <title>શિવશક્તિ બ્રિક્સ & બ્લોક | Shivshakti Bricks & Block - રાહ, થરાદ (બનાસકાંઠા)</title>
   <meta name="description" content="શિવશક્તિ બ્રિક્સ & બ્લોક - સિમેન્ટ, રેતી, કપચી અને હાઇડ્રોલિક પ્રેશરથી બનાવેલ તમામ સાઈઝની ઈંટો તથા લાલ ઈંટો. રાહ - ધાનેરા હાઈવે, તા. થરાદ, જી. બનાસકાંઠા." />
 
-  <!-- Google Fonts for Gujarati and English -->
+  <!-- Google Fonts for Gujarati, Hindi and English -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --primary: #B91C1C;
-      --primary-dark: #7F1D1D;
-      --primary-light: #FEF2F2;
-      --accent: #D97706;
-      --dark: #1E232A;
-      --gray-light: #F8FAFC;
+      --primary: #B91C1C;         /* Rich Crimson Brick Red */
+      --primary-dark: #7F1D1D;    /* Deep Kiln Red */
+      --primary-light: #FEF2F2;   /* Soft Red Tint */
+      --accent: #D97706;          /* Sandstone Terracotta */
+      --accent-light: #FEF3C7;
+      --dark: #0F172A;            /* Slate Black */
+      --gray-surface: #F8FAFC;
       --gray-border: #E2E8F0;
-      --text-muted: #4B5563;
+      --text-muted: #475569;
       --white: #FFFFFF;
       --whatsapp: #25D366;
       --whatsapp-dark: #1EBE5D;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
-      --radius: 14px;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(185, 28, 28, 0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Anek Gujarati', 'Outfit', sans-serif; color: var(--dark); background-color: #FAFAFA; line-height: 1.6; }
+    html { scroll-behavior: smooth; }
 
-    /* Spiritual Bar */
+    body {
+      font-family: 'Anek Gujarati', 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      color: var(--dark);
+      background-color: #FAFAFA;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top Auspicious Bar */
     .spiritual-bar {
       background: #78350F;
       color: #FEF3C7;
@@ -43,9 +55,10 @@
       justify-content: center;
       gap: 30px;
       flex-wrap: wrap;
+      letter-spacing: 0.5px;
     }
 
-    /* Contact Strip */
+    /* Top Announcement Strip */
     .contact-strip {
       background: var(--dark);
       color: #E2E8F0;
@@ -57,81 +70,214 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .contact-strip a { color: #F87171; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
 
-    /* Header */
+    .contact-strip a {
+      color: #F87171;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Main Navigation & Language Selector */
     header {
-      background: rgba(255, 255, 255, 0.98);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
       border-bottom: 2px solid #FEE2E2;
     }
+
     .nav-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 15px;
     }
-    .brand-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
     .logo-badge {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: var(--white);
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
+      font-size: 1.7rem;
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.35);
+      transition: transform 0.2s;
     }
-    .brand-text h1 { font-size: 1.45rem; font-weight: 800; color: var(--primary); line-height: 1.15; }
-    .brand-text span { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; display: block; }
 
-    .nav-links { display: flex; gap: 24px; align-items: center; list-style: none; }
-    .nav-links a { text-decoration: none; color: var(--dark); font-weight: 700; font-size: 0.95rem; }
-    .btn-nav-order { background: var(--primary); color: var(--white) !important; padding: 8px 18px; border-radius: 50px; }
+    .brand-logo:hover .logo-badge {
+      transform: scale(1.05);
+    }
 
-    /* Hero */
+    .brand-text h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: block;
+    }
+
+    .nav-right-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Language Switcher Pill */
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--gray-surface);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 50px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(185, 28, 28, 0.3);
+    }
+
+    .btn-nav-order {
+      background: var(--primary);
+      color: var(--white) !important;
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
+      transition: all 0.2s;
+    }
+
+    .btn-nav-order:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
     .hero {
-      background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 60%, #FEF2F2 100%);
+      background: radial-gradient(circle at top left, #FFF7ED 0%, #FFFFFF 60%, #FEF2F2 100%);
       padding: 60px 20px 50px;
       border-bottom: 1px solid var(--gray-border);
     }
+
     .hero-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1.25fr 0.95fr;
       gap: 40px;
       align-items: center;
     }
+
     .hero-tag {
       display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: #FEE2E2;
       color: var(--primary);
       padding: 6px 16px;
       border-radius: 50px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       margin-bottom: 18px;
     }
-    .hero h2 { font-size: 2.6rem; line-height: 1.25; font-weight: 800; margin-bottom: 16px; }
-    .hero h2 span { color: var(--primary); display: block; }
 
-    .hero-gujarati-quote {
-      font-size: 1.25rem;
+    .hero h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.7rem;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+
+    .hero h2 span.highlight {
+      color: var(--primary);
+      display: block;
+    }
+
+    .hero-quote-card {
+      font-size: 1.2rem;
       font-weight: 700;
       color: #991B1B;
-      background: #FFF;
+      background: var(--white);
       padding: 16px 20px;
-      border-left: 5px solid var(--primary);
-      border-radius: 8px;
+      border-left: 6px solid var(--primary);
+      border-radius: 10px;
       margin-bottom: 24px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero p.lead-text {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .btn {
@@ -139,49 +285,94 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 24px;
+      padding: 13px 26px;
       font-size: 1rem;
       font-weight: 700;
       border-radius: 50px;
       text-decoration: none;
       cursor: pointer;
       border: none;
+      transition: all 0.25s ease;
     }
-    .btn-call { background: var(--primary); color: var(--white); }
-    .btn-whatsapp { background: var(--whatsapp); color: var(--white); }
+
+    .btn-call {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(185, 28, 28, 0.35);
+    }
+
+    .btn-call:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px);
+    }
 
     /* Contacts Card */
     .contacts-card {
       background: var(--white);
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid #FCA5A5;
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1.5px solid #FCA5A5;
+      position: relative;
     }
+
     .contacts-card-header {
       border-bottom: 2px solid #FEE2E2;
       padding-bottom: 14px;
       margin-bottom: 20px;
     }
+
+    .contacts-card-header h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
     .contact-person-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 14px;
+      padding: 14px 16px;
       background: #F8FAFC;
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       margin-bottom: 12px;
       border: 1px solid var(--gray-border);
+      transition: all 0.2s;
     }
-    .person-name { font-weight: 700; font-size: 1.05rem; }
+
+    .contact-person-row:hover {
+      border-color: var(--primary);
+      background: #FFF5F5;
+      transform: translateX(4px);
+    }
+
+    .person-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--dark);
+    }
+
     .person-tag {
-      font-size: 0.78rem;
-      color: var(--primary);
+      font-size: 0.75rem;
       font-weight: 800;
-      background: #FEE2E2;
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 4px;
+      margin-top: 2px;
+      display: inline-block;
     }
+
     .person-phone-btn {
       background: var(--primary);
       color: var(--white);
@@ -190,17 +381,26 @@
       font-weight: 700;
       font-size: 0.9rem;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
     }
 
-    /* Address Bar */
+    .person-phone-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Address Bar Strip */
     .address-strip {
       background: #0F172A;
       color: var(--white);
       padding: 16px 20px;
       border-bottom: 3px solid var(--accent);
     }
+
     .address-strip-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -209,60 +409,220 @@
       gap: 16px;
     }
 
-    /* Products */
-    .section-global { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
-    .section-title-wrap { text-align: center; margin-bottom: 40px; }
-    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    /* Section Global */
+    .section-global {
+      padding: 65px 20px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 45px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-subtag {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-title-wrap h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.25;
+    }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
     .product-box {
       background: var(--white);
       border-radius: var(--radius);
       border: 1px solid var(--gray-border);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: all 0.3s ease;
     }
-    .product-img { height: 200px; background: #CBD5E1; position: relative; }
-    .product-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .product-box:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(185, 28, 28, 0.4);
+    }
+
+    .product-img {
+      height: 200px;
+      background: #CBD5E1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-box:hover .product-img img {
+      transform: scale(1.06);
+    }
+
     .product-badge {
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(185, 28, 28, 0.9);
+      background: rgba(185, 28, 28, 0.92);
       color: var(--white);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       padding: 4px 12px;
       border-radius: 50px;
+      backdrop-filter: blur(4px);
     }
-    .product-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
-    .product-body h3 { font-size: 1.35rem; margin-bottom: 8px; }
-    .feature-list { list-style: none; font-size: 0.9rem; border-top: 1px dashed var(--gray-border); padding-top: 12px; margin: 14px 0; }
+
+    .product-body {
+      padding: 22px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-body h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-list {
+      list-style: none;
+      font-size: 0.9rem;
+      border-top: 1px dashed var(--gray-border);
+      padding-top: 12px;
+      margin: 14px 0 20px;
+    }
+
+    .feature-list li {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
 
     /* Calculator */
     .calculator-panel {
-      background: #FEF2F2;
+      background: linear-gradient(135deg, #FEF2F2 0%, #FFFFFF 100%);
       border: 2px solid #FECACA;
-      border-radius: 20px;
-      padding: 36px;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-md);
       margin-top: 20px;
     }
-    .calc-cols { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-weight: 700; margin-bottom: 6px; }
-    .form-control { width: 100%; padding: 12px 14px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-family: inherit; font-size: 1rem; }
-    .calc-summary-card { background: var(--dark); color: var(--white); padding: 30px; border-radius: 16px; text-align: center; border: 2px solid #DC2626; }
-    .calc-price { font-size: 2.8rem; font-weight: 800; color: #F87171; margin: 10px 0; }
+
+    .calc-cols {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .calc-summary-card {
+      background: var(--dark);
+      color: var(--white);
+      padding: 34px 28px;
+      border-radius: var(--radius);
+      text-align: center;
+      border: 2px solid #DC2626;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .calc-price {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.9rem;
+      font-weight: 800;
+      color: #F87171;
+      margin: 10px 0;
+    }
 
     /* Location */
-    .location-wrap { background: #111827; color: var(--white); padding: 60px 20px; }
-    .location-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-    .map-box { background: #1F2937; border-radius: 16px; padding: 30px; text-align: center; border: 2px solid #374151; }
+    .location-wrap {
+      background: #111827;
+      color: var(--white);
+      padding: 65px 20px;
+    }
+
+    .location-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .map-box {
+      background: #1F2937;
+      border-radius: var(--radius);
+      padding: 34px;
+      text-align: center;
+      border: 2px solid #374151;
+    }
 
     /* Footer */
-    footer { background: #0B0F19; color: #9CA3AF; padding: 24px 20px; text-align: center; font-size: 0.9rem; }
+    footer {
+      background: #0B0F19;
+      color: #9CA3AF;
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid #1E293B;
+    }
 
-    /* Mobile Bar */
+    /* Mobile Quick Bar */
     .mobile-bar {
       display: none;
       position: fixed;
@@ -275,13 +635,30 @@
       z-index: 9999;
       gap: 10px;
     }
-    .mobile-bar a { flex: 1; padding: 12px; font-size: 0.95rem; border-radius: 10px; }
+
+    .mobile-bar a {
+      flex: 1;
+      padding: 12px;
+      font-size: 0.95rem;
+      border-radius: 10px;
+    }
 
     @media (max-width: 900px) {
-      .hero-container, .calc-cols, .location-container { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .mobile-bar { display: flex; }
-      body { padding-bottom: 60px; }
+      .hero-container, .calc-cols, .location-container {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      body {
+        padding-bottom: 60px;
+      }
+      .hero h2 {
+        font-size: 2.2rem;
+      }
     }
   </style>
 </head>
@@ -295,8 +672,12 @@
 
   <!-- Top Contact -->
   <div class="contact-strip">
-    <div>📍 રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મુ.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા</div>
-    <div><a href="tel:9737117981">📞 ઓફીસ: 97371 17981</a></div>
+    <div id="topAddressText">
+      📍 રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મુ.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા
+    </div>
+    <div>
+      <a href="tel:9737117981" id="topOfficeCall">📞 ઓફીસ: 97371 17981</a>
+    </div>
   </div>
 
   <!-- Header -->
@@ -305,25 +686,39 @@
       <a href="#" class="brand-logo">
         <div class="logo-badge">🧱</div>
         <div class="brand-text">
-          <h1>શિવશક્તિ બ્રિક્સ & બ્લોક</h1>
-          <span>SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)</span>
+          <h1 id="brandTitle">શિવશક્તિ બ્રિક્સ & બ્લોક</h1>
+          <span id="brandSub">SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)</span>
         </div>
       </a>
-      <ul class="nav-links">
-        <li><a href="#products">અમારી ઈંટો</a></li>
-        <li><a href="#calculator">ભાવ ગણતરી</a></li>
-        <li><a href="#contacts">સંપર્ક</a></li>
-        <li><a href="#location">સરનામું</a></li>
-        <li><a href="#calculator" class="btn btn-nav-order">ઓર્ડર કરો</a></li>
-      </ul>
+
+      <div class="nav-right-wrap">
+        <ul class="nav-links">
+          <li><a href="#products" id="navProducts">અમારી ઈંટો</a></li>
+          <li><a href="#calculator" id="navCalc">ભાવ ગણતરી</a></li>
+          <li><a href="#contacts" id="navContacts">સંપર્ક</a></li>
+          <li><a href="#location" id="navLocation">સરનામું</a></li>
+        </ul>
+
+        <!-- Language Switcher -->
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLanguage('gu')" id="btnLangGu">ગુજરાતી</button>
+          <button class="lang-btn" onclick="setLanguage('hi')" id="btnLangHi">हिंदी</button>
+          <button class="lang-btn" onclick="setLanguage('en')" id="btnLangEn">EN</button>
+        </div>
+
+        <a href="#calculator" class="btn btn-nav-order" id="navOrderBtn">ઓર્ડર કરો</a>
+      </div>
     </div>
   </header>
 
   <!-- Location Strip -->
   <div class="address-strip">
     <div class="address-strip-container">
-      <div><strong style="color: #FBBF24;">🏭 કારખાનું:</strong> રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મું.પો.રાહ, તા.થરાદ, જી.બનાસકાંઠા - ૩૮૫૩૧૦</div>
-      <a href="tel:9737117981" class="btn btn-call" style="padding: 6px 16px; font-size: 0.85rem;">📞 97371 17981</a>
+      <div>
+        <strong style="color: #FBBF24;" id="plantLabel">🏭 કારખાનું:</strong>
+        <span id="plantAddress">રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મું.પો.રાહ, તા.થરાદ, જી.બનાસકાંઠા - ૩૮૫૩૧૦</span>
+      </div>
+      <a href="tel:9737117981" class="btn btn-call" style="padding: 6px 16px; font-size: 0.85rem;" id="plantCallBtn">📞 97371 17981</a>
     </div>
   </div>
 
@@ -331,25 +726,25 @@
   <section class="hero">
     <div class="hero-container">
       <div>
-        <div class="hero-tag">🌟 ભરોસાપાત્ર અને મજબૂત ક્વોલિટી</div>
-        <h2>
+        <div class="hero-tag" id="heroBadge">🌟 ભરોસાપાત્ર અને મજબૂત ક્વોલિટી</div>
+        <h2 id="heroHeading">
           મજબૂત બાંધકામ માટે પસંદ કરો
-          <span>શિવશક્તિ બ્રિક્સ & બ્લોક</span>
+          <span class="highlight">શિવશક્તિ બ્રિક્સ & બ્લોક</span>
         </h2>
 
-        <div class="hero-gujarati-quote">
+        <div class="hero-quote-card" id="heroQuote">
           "અમારે ત્યાં સિમેન્ટ, રેતી, કપચી અને હાઇડ્રોલિક પ્રેશરથી બનાવેલ તમામ સાઈઝની ઈંટો તથા લાલ ઈંટો મળશે."
         </div>
 
-        <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 24px;">
+        <p class="lead-text" id="heroLead">
           હાઇડ્રોલિક પ્રેશરથી તૈયાર થયેલ સચોટ માપ, શ્રેષ્ઠ વજન સહન ક્ષમતા અને કિફાયતી ભાવે ઈંટો મેળવો સીધા કારખાનેથી. થરાદ, ધાનેરા, વાવ અને સમગ્ર બનાસકાંઠામાં વાહન ડિલિવરી ઉપલબ્ધ.
         </p>
 
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="https://wa.me/919737117981?text=નમસ્તે%20શિવશક્તિ%20બ્રિક્સ,%20મારે%20ઈંટોનો%20ઓર્ડર%20આપવો%20છે." class="btn btn-whatsapp" target="_blank">
+        <div class="hero-actions">
+          <a href="https://wa.me/919737117981?text=નમસ્તે%20શિવશક્તિ%20બ્રિક્સ,%20મારે%20ઈંટોનો%20ઓર્ડર%20આપવો%20છે." class="btn btn-whatsapp" target="_blank" id="heroWhatsAppBtn">
             💬 WhatsApp પર ઓર્ડર કરો
           </a>
-          <a href="tel:9737117981" class="btn btn-call">
+          <a href="tel:9737117981" class="btn btn-call" id="heroCallBtn">
             📞 ઓફીસ: 97371 17981
           </a>
         </div>
@@ -358,15 +753,15 @@
       <!-- Partners Card -->
       <div class="contacts-card" id="contacts">
         <div class="contacts-card-header">
-          <h3 style="color: var(--primary);">ઓર્ડર માટે સીધો સંપર્ક કરો</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">કોઈપણ નંબર પર કોલ કરીને ઓર્ડર બુક કરાવો</p>
+          <h3 id="cardHeaderTitle">ઓર્ડર માટે સીધો સંપર્ક કરો</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted);" id="cardHeaderSub">કોઈપણ નંબર પર કોલ કરીને ઓર્ડર બુક કરાવો</p>
         </div>
 
         <!-- Gautambhai -->
         <div class="contact-person-row">
           <div>
-            <div class="person-name">ગૌતમભાઈ પી. પ્રજાપતિ</div>
-            <span class="person-tag">ઓફીસ નંબર</span>
+            <div class="person-name" id="p1Name">ગૌતમભાઈ પી. પ્રજાપતિ</div>
+            <span class="person-tag" style="background:#FEE2E2; color:var(--primary);" id="p1Tag">ઓફીસ નંબર</span>
           </div>
           <a href="tel:9737117981" class="person-phone-btn">📞 97371 17981</a>
         </div>
@@ -374,8 +769,8 @@
         <!-- Ashokbhai -->
         <div class="contact-person-row">
           <div>
-            <div class="person-name">અશોકભાઈ બી. ઓડ</div>
-            <span class="person-tag" style="background:#E0F2FE; color:#0369A1;">પાર્ટનર</span>
+            <div class="person-name" id="p2Name">અશોકભાઈ બી. ઓડ</div>
+            <span class="person-tag" style="background:#E0F2FE; color:#0369A1;" id="p2Tag">પાર્ટનર</span>
           </div>
           <a href="tel:6353813958" class="person-phone-btn" style="background:#0369A1;">📞 63538 13958</a>
         </div>
@@ -383,8 +778,8 @@
         <!-- Prajapati bhai -->
         <div class="contact-person-row">
           <div>
-            <div class="person-name">એ. પ્રજાપતિ</div>
-            <span class="person-tag" style="background:#FEF3C7; color:#92400E;">પાર્ટનર</span>
+            <div class="person-name" id="p3Name">એ. પ્રજાપતિ</div>
+            <span class="person-tag" style="background:#FEF3C7; color:#92400E;" id="p3Tag">પાર્ટનર</span>
           </div>
           <a href="tel:9574603511" class="person-phone-btn" style="background:#B45309;">📞 95746 03511</a>
         </div>
@@ -395,8 +790,9 @@
   <!-- Products Section -->
   <section class="section-global" id="products">
     <div class="section-title-wrap">
-      <h2 style="font-size: 2.2rem; font-weight: 800;">દરેક બાંધકામ માટે તમામ પ્રકારની ઈંટો</h2>
-      <p style="color: var(--text-muted);">ઘર, બંગલા, ગોડાઉન કે કમ્પાઉન્ડ દીવાલ માટે શ્રેષ્ઠ ક્વોલિટી</p>
+      <span class="section-subtag" id="prodSubTag">અમારી બનાવટો</span>
+      <h2 id="prodSectionTitle">દરેક બાંધકામ માટે તમામ પ્રકારની ઈંટો</h2>
+      <p style="color: var(--text-muted); margin-top: 6px;" id="prodSectionSub">ઘર, બંગલા, ગોડાઉન કે કમ્પાઉન્ડ દીવાલ માટે શ્રેષ્ઠ ક્વોલિટી</p>
     </div>
 
     <div class="products-grid">
@@ -404,17 +800,19 @@
       <div class="product-box">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=700&q=80" alt="હાઇડ્રોલિક પ્રેશર સિમેન્ટ ઈંટો" />
-          <span class="product-badge">હાઇડ્રોલિક પ્રેશર</span>
+          <span class="product-badge" id="badgeP1">હાઇડ્રોલિક પ્રેશર</span>
         </div>
         <div class="product-body">
-          <h3>હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટો</h3>
-          <p>સિમેન્ટ, રેતી, કપચીનું સપ્રમાણ મિશ્રણ અને મશીન પ્રેશરથી બનાવેલ. તમામ સાઈઝમાં ઉપલબ્ધ.</p>
-          <ul class="feature-list">
+          <h3 id="p1Title">હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટો</h3>
+          <p id="p1Desc">સિમેન્ટ, રેતી, કપચીનું સપ્રમાણ મિશ્રણ અને મશીન પ્રેશરથી બનાવેલ. તમામ સાઈઝમાં ઉપલબ્ધ.</p>
+          <ul class="feature-list" id="p1List">
             <li>✅ મજબૂત અને વજનદાર ફિનિશિંગ</li>
             <li>✅ તમામ સ્ટાન્ડર્ડ સાઈઝ ઉપલબ્ધ</li>
             <li>✅ પ્લાસ્ટરમાં સિમેન્ટનો ઓછો ખર્ચ</li>
           </ul>
-          <button class="btn btn-call" style="width: 100%; margin-top: auto;" onclick="orderItem('હાઇડ્રોલિક સિમેન્ટ અને કપચી ઈંટો')">આ ઈંટ મંગાવો</button>
+          <button class="btn btn-call" style="width: 100%; margin-top: auto;" onclick="orderItem(translations[currentLang].p1Title)">
+            <span class="orderBtnText">આ ઈંટ મંગાવો</span>
+          </button>
         </div>
       </div>
 
@@ -422,17 +820,19 @@
       <div class="product-box">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=700&q=80" alt="લાલ ઈંટો" />
-          <span class="product-badge">ભઠ્ઠાની લાલ ઈંટો</span>
+          <span class="product-badge" id="badgeP2">ભઠ્ઠાની લાલ ઈંટો</span>
         </div>
         <div class="product-body">
-          <h3>નંબર ૧ લાલ ઈંટો (Red Bricks)</h3>
-          <p>ઉચ્ચ ગુણવત્તાવાળી માટી અને ભઠ્ઠામાં યોગ્ય તાપમાને પાકેલી પરંપરાગત લાલ ઈંટો.</p>
-          <ul class="feature-list">
+          <h3 id="p2Title">નંબર ૧ લાલ ઈંટો (Red Bricks)</h3>
+          <p id="p2Desc">ઉચ્ચ ગુણવત્તાવાળી માટી અને ભઠ્ઠામાં યોગ્ય તાપમાને પાકેલી પરંપરાગત લાલ ઈંટો.</p>
+          <ul class="feature-list" id="p2List">
             <li>✅ પાકી અને રણકારવાળી લાલ ઈંટ</li>
             <li>✅ કુદરતી ઠંડક અને મજબૂતી</li>
             <li>✅ પાયા અને દીવાલ માટે અનુકૂળ</li>
           </ul>
-          <button class="btn btn-call" style="width: 100%; margin-top: auto;" onclick="orderItem('નંબર ૧ લાલ ઈંટો')">આ ઈંટ મંગાવો</button>
+          <button class="btn btn-call" style="width: 100%; margin-top: auto;" onclick="orderItem(translations[currentLang].p2Title)">
+            <span class="orderBtnText">આ ઈંટ મંગાવો</span>
+          </button>
         </div>
       </div>
 
@@ -440,17 +840,19 @@
       <div class="product-box">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80" alt="સિમેન્ટ સોલિડ બ્લોક" />
-          <span class="product-badge">સિમેન્ટ બ્લોક</span>
+          <span class="product-badge" id="badgeP3">સિમેન્ટ બ્લોક</span>
         </div>
         <div class="product-body">
-          <h3>સિમેન્ટ સોલિડ બ્લોક્સ</h3>
-          <p>મોટી સાઈઝના ભારે સિમેન્ટ બ્લોક જેનાથી દીવાલ ઝડપથી બને છે અને સમય-મજૂરી બચે છે.</p>
-          <ul class="feature-list">
+          <h3 id="p3Title">સિમેન્ટ સોલિડ બ્લોક્સ</h3>
+          <p id="p3Desc">મોટી સાઈઝના ભારે સિમેન્ટ બ્લોક જેનાથી દીવાલ ઝડપથી બને છે અને સમય-મજૂરી બચે છે.</p>
+          <ul class="feature-list" id="p3List">
             <li>✅ ઝડપી ચણતર કાર્ય</li>
             <li>✅ કમ્પાઉન્ડ દીવાલ અને ફેક્ટરી માટે બેસ્ટ</li>
             <li>✅ ઓછી તિરાડો અને એકસરખું માપ</li>
           </ul>
-          <button class="btn btn-call" style="width: 100%; margin-top: auto;" onclick="orderItem('સિમેન્ટ સોલિડ બ્લોક')">આ બ્લોક મંગાવો</button>
+          <button class="btn btn-call" style="width: 100%; margin-top: auto;" onclick="orderItem(translations[currentLang].p3Title)">
+            <span class="orderBtnText">આ બ્લોક મંગાવો</span>
+          </button>
         </div>
       </div>
     </div>
@@ -459,42 +861,43 @@
   <!-- Instant Order Calculator -->
   <section class="section-global" id="calculator" style="padding-top: 0;">
     <div class="section-title-wrap">
-      <h2 style="font-size: 2.2rem; font-weight: 800;">તમારા ઓર્ડરની ગણતરી કરો</h2>
-      <p style="color: var(--text-muted);">જરૂરી ઈંટોની સંખ્યા નાખીને સીધો WhatsApp પર ઓર્ડર મોકલો</p>
+      <span class="section-subtag" id="calcSubTag">ભાવ અને જથ્થો</span>
+      <h2 id="calcSectionTitle">તમારા ઓર્ડરની ગણતરી કરો</h2>
+      <p style="color: var(--text-muted);" id="calcSectionSub">જરૂરી ઈંટોની સંખ્યા નાખીને સીધો WhatsApp પર ઓર્ડર મોકલો</p>
     </div>
 
     <div class="calculator-panel">
       <div class="calc-cols">
         <div>
           <div class="form-group">
-            <label>ઈંટનો પ્રકાર પસંદ કરો</label>
+            <label id="lblBrickType">ઈંટનો પ્રકાર પસંદ કરો</label>
             <select id="brickType" class="form-control" onchange="calcTotal()">
-              <option value="6.5" data-name="હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટ">હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટ (₹6.50/નંગ અંદાજિત)</option>
-              <option value="7.5" data-name="નંબર ૧ લાલ ઈંટ">નંબર ૧ લાલ ઈંટ (₹7.50/નંગ અંદાજિત)</option>
-              <option value="35" data-name="સિમેન્ટ સોલિડ બ્લોક">સિમેન્ટ સોલિડ બ્લોક (₹35.00/નંગ અંદાજિત)</option>
+              <option value="6.5" data-name-gu="હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટ" data-name-hi="हाइड्रोलिक सीमेंट और कपची ईंट" data-name-en="Hydraulic Cement & Kapchi Brick">હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટ (₹6.50/નંગ)</option>
+              <option value="7.5" data-name-gu="નંબર ૧ લાલ ઈંટ" data-name-hi="नंबर १ लाल ईंट" data-name-en="No. 1 Red Clay Kiln Brick">નંબર ૧ લાલ ઈંટ (₹7.50/નંગ)</option>
+              <option value="35" data-name-gu="સિમેન્ટ સોલિડ બ્લોક" data-name-hi="सीमेंट सॉलिड ब्लॉक" data-name-en="Concrete Solid Block">સિમેન્ટ સોલિડ બ્લોક (₹35.00/નંગ)</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label>કેટલી ઈંટો જોઈએ છે? (નંગ)</label>
+            <label id="lblQuantity">કેટલી ઈંટો જોઈએ છે? (નંગ)</label>
             <input type="number" id="brickQty" class="form-control" value="3000" min="500" step="500" oninput="calcTotal()" />
           </div>
 
           <div class="form-group">
-            <label>તમારું ગામ / સાઈટનું સ્થળ</label>
+            <label id="lblLocation">તમારું ગામ / સાઈટનું સ્થળ</label>
             <input type="text" id="siteLocation" class="form-control" placeholder="દા.ત. રાહ, ધાનેરા, થરાદ, વાવ" />
           </div>
         </div>
 
         <div class="calc-summary-card">
-          <div style="font-size: 1rem; color: #E2E8F0;">અંદાજિત રકમ</div>
+          <div style="font-size: 1rem; color: #E2E8F0;" id="calcEstimatedLabel">અંદાજિત રકમ</div>
           <div class="calc-price" id="totalAmount">₹19,500</div>
-          <p style="font-size: 0.85rem; color: #CBD5E1; margin-bottom: 20px;">
+          <p style="font-size: 0.85rem; color: #CBD5E1; margin-bottom: 20px;" id="calcNote">
             *ટ્રાન્સપોર્ટ અંતર મુજબ ગણાશે.
           </p>
 
           <button class="btn btn-whatsapp" style="width: 100%;" onclick="sendWhatsAppOrder()">
-            💬 WhatsApp પર ઓર્ડર મેસેજ મોકલો
+            <span id="calcSendBtnText">💬 WhatsApp પર ઓર્ડર મેસેજ મોકલો</span>
           </button>
         </div>
       </div>
@@ -505,27 +908,27 @@
   <section class="location-wrap" id="location">
     <div class="location-container">
       <div>
-        <h3 style="color: #F87171; font-size: 2rem; margin-bottom: 14px;">અમારું સરનામું અને સંપર્ક</h3>
-        <p style="color: #9CA3AF; margin-bottom: 20px;">તમે રૂબરૂ આવીને ઈંટોની ગુણવત્તા જોઈ શકો છો અથવા ફોન પર સીધો ઓર્ડર આપી શકો છો.</p>
+        <h3 style="color: #F87171; font-size: 2rem; margin-bottom: 14px;" id="locSectionTitle">અમારું સરનામું અને સંપર્ક</h3>
+        <p style="color: #9CA3AF; margin-bottom: 20px;" id="locSectionSub">તમે રૂબરૂ આવીને ઈંટોની ગુણવત્તા જોઈ શકો છો અથવા ફોન પર સીધો ઓર્ડર આપી શકો છો.</p>
 
-        <p style="font-size: 1.1rem; margin-bottom: 10px;">
-          📍 <strong>સ્થળ:</strong> રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મું.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા - ૩૮૫૩૧૦
+        <p style="font-size: 1.05rem; margin-bottom: 12px;">
+          📍 <strong id="locPlantTitle">સ્થળ:</strong> <span id="locPlantFull">રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મું.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા - ૩૮૫૩૧૦</span>
         </p>
-        <p style="font-size: 1.1rem; margin-bottom: 10px;">
-          📞 <strong>ઓફીસ:</strong> ૯૭૩૭૧ ૧૭૯૮૧ (ગૌતમભાઈ)
+        <p style="font-size: 1.05rem; margin-bottom: 12px;">
+          📞 <strong id="locOfficeTitle">ઓફીસ:</strong> ૯૭૩૭૧ ૧૭૯૮૧ (ગૌતમભાઈ)
         </p>
-        <p style="font-size: 1.1rem; margin-bottom: 10px;">
-          📞 <strong>પાર્ટનર:</strong> ૬૩૫૩૮ ૧૩૯૫૮ (અશોકભાઈ) / ૯૫૭૪૬ ૦૩૫૧૧ (પ્રજાપતિ)
+        <p style="font-size: 1.05rem; margin-bottom: 12px;">
+          📞 <strong id="locPartnersTitle">પાર્ટનર:</strong> ૬૩૫૩૮ ૧૩૯૫૮ (અશોકભાઈ) / ૯૫૭૪૬ ૦૩૫૧૧ (પ્રજાપતિ)
         </p>
       </div>
 
       <div class="map-box">
         <div style="font-size: 3rem; margin-bottom: 10px;">📍</div>
         <h4 style="color: #F87171; font-size: 1.3rem; margin-bottom: 8px;">શિવશક્તિ બ્રિક્સ & બ્લોક</h4>
-        <p style="color: #D1D5DB; font-size: 0.95rem; margin-bottom: 20px;">
+        <p style="color: #D1D5DB; font-size: 0.95rem; margin-bottom: 20px;" id="mapText">
           રાહ - ધાનેરા હાઈવે, હનુમાન ડેરી પાસે, મુ.પો. રાહ, થરાદ
         </p>
-        <a href="https://www.google.com/maps/search/Rah+Dhanera+Highway+Tharad+Banaskantha" target="_blank" class="btn btn-call">
+        <a href="https://www.google.com/maps/search/Rah+Dhanera+Highway+Tharad+Banaskantha" target="_blank" class="btn btn-call" id="btnGoogleMap">
           🗺️ ગૂગલ મેપ પર રસ્તો જુઓ
         </a>
       </div>
@@ -534,21 +937,310 @@
 
   <!-- Footer -->
   <footer>
-    <strong>શિવશક્તિ બ્રિક્સ & બ્લોક</strong> • રાહ - ધાનેરા હાઈવે, તા. થરાદ (જી. બનાસકાંઠા) • સંપર્ક: +91 97371 17981
+    <strong id="footerBrand">શિવશક્તિ બ્રિક્સ & બ્લોક</strong> • <span id="footerText">રાહ - ધાનેરા હાઈવે, તા. થરાદ (જી. બનાસકાંઠા) • સંપર્ક: +91 97371 17981</span>
   </footer>
 
   <!-- Mobile Sticky Bar -->
   <div class="mobile-bar">
-    <a href="tel:9737117981" class="btn btn-call">
+    <a href="tel:9737117981" class="btn btn-call" id="mobileCallBtn">
       📞 કોલ: 97371 17981
     </a>
-    <a href="https://wa.me/919737117981?text=નમસ્તે%20શિવશક્તિ%20બ્રિક્સ,%20મારે%20ઈંટોની%20પૂછપરછ%20કરવી%20છે." class="btn btn-whatsapp" target="_blank">
+    <a href="https://wa.me/919737117981?text=નમસ્તે%20શિવશક્તિ%20બ્રિક્સ,%20મારે%20ઈંટોની%20પૂછપરછ%20કરવી%20છે." class="btn btn-whatsapp" target="_blank" id="mobileWaBtn">
       💬 WhatsApp
     </a>
   </div>
 
   <script>
     const OFFICE_PHONE = "919737117981";
+
+    const translations = {
+      gu: {
+        topAddress: "📍 રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મુ.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા",
+        topOffice: "📞 ઓફીસ: 97371 17981",
+        brandTitle: "શિવશક્તિ બ્રિક્સ & બ્લોક",
+        brandSub: "SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)",
+        navProducts: "અમારી ઈંટો",
+        navCalc: "ભાવ ગણતરી",
+        navContacts: "સંપર્ક",
+        navLocation: "સરનામું",
+        navOrderBtn: "ઓર્ડર કરો",
+        plantLabel: "🏭 કારખાનું:",
+        plantAddress: "રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મું.પો.રાહ, તા.થરાદ, જી.બનાસકાંઠા - ૩૮૫૩૧૦",
+        heroBadge: "🌟 ભરોસાપાત્ર અને મજબૂત ક્વોલિટી",
+        heroHeading: "મજબૂત બાંધકામ માટે પસંદ કરો <span class='highlight'>શિવશક્તિ બ્રિક્સ & બ્લોક</span>",
+        heroQuote: '"અમારે ત્યાં સિમેન્ટ, રેતી, કપચી અને હાઇડ્રોલિક પ્રેશરથી બનાવેલ તમામ સાઈઝની ઈંટો તથા લાલ ઈંટો મળશે."',
+        heroLead: "હાઇડ્રોલિક પ્રેશરથી તૈયાર થયેલ સચોટ માપ, શ્રેષ્ઠ વજન સહન ક્ષમતા અને કિફાયતી ભાવે ઈંટો મેળવો સીધા કારખાનેથી. થરાદ, ધાનેરા, વાવ અને સમગ્ર બનાસકાંઠામાં વાહન ડિલિવરી ઉપલબ્ધ.",
+        heroWhatsApp: "💬 WhatsApp પર ઓર્ડર કરો",
+        heroCall: "📞 ઓફીસ: 97371 17981",
+        cardTitle: "ઓર્ડર માટે સીધો સંપર્ક કરો",
+        cardSub: "કોઈપણ નંબર પર કોલ કરીને ઓર્ડર બુક કરાવો",
+        p1Name: "ગૌતમભાઈ પી. પ્રજાપતિ",
+        p1Tag: "ઓફીસ નંબર",
+        p2Name: "અશોકભાઈ બી. ઓડ",
+        p2Tag: "પાર્ટનર",
+        p3Name: "એ. પ્રજાપતિ",
+        p3Tag: "પાર્ટનર",
+        prodSubTag: "અમારી બનાવટો",
+        prodTitle: "દરેક બાંધકામ માટે તમામ પ્રકારની ઈંટો",
+        prodSub: "ઘર, બંગલા, ગોડાઉન કે કમ્પાઉન્ડ દીવાલ માટે શ્રેષ્ઠ ક્વોલિટી",
+        badgeP1: "હાઇડ્રોલિક પ્રેશર",
+        p1Title: "હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટો",
+        p1Desc: "સિમેન્ટ, રેતી, કપચીનું સપ્રમાણ મિશ્રણ અને મશીન પ્રેશરથી બનાવેલ. તમામ સાઈઝમાં ઉપલબ્ધ.",
+        p1List: "<li>✅ મજબૂત અને વજનદાર ફિનિશિંગ</li><li>✅ તમામ સ્ટાન્ડર્ડ સાઈઝ ઉપલબ્ધ</li><li>✅ પ્લાસ્ટરમાં સિમેન્ટનો ઓછો ખર્ચ</li>",
+        badgeP2: "ભઠ્ઠાની લાલ ઈંટો",
+        p2Title: "નંબર ૧ લાલ ઈંટો (Red Bricks)",
+        p2Desc: "ઉચ્ચ ગુણવત્તાવાળી માટી અને ભઠ્ઠામાં યોગ્ય તાપમાને પાકેલી પરંપરાગત લાલ ઈંટો.",
+        p2List: "<li>✅ પાકી અને રણકારવાળી લાલ ઈંટ</li><li>✅ કુદરતી ઠંડક અને મજબૂતી</li><li>✅ પાયા અને દીવાલ માટે અનુકૂળ</li>",
+        badgeP3: "સિમેન્ટ બ્લોક",
+        p3Title: "સિમેન્ટ સોલિડ બ્લોક્સ",
+        p3Desc: "મોટી સાઈઝના ભારે સિમેન્ટ બ્લોક જેનાથી દીવાલ ઝડપથી બને છે અને સમય-મજૂરી બચે છે.",
+        p3List: "<li>✅ ઝડપી ચણતર કાર્ય</li><li>✅ કમ્પાઉન્ડ દીવાલ અને ફેક્ટરી માટે બેસ્ટ</li><li>✅ ઓછી તિરાડો અને એકસરખું માપ</li>",
+        orderBtn: "આ ઈંટ મંગાવો",
+        calcSubTag: "ભાવ અને જથ્થો",
+        calcTitle: "તમારા ઓર્ડરની ગણતરી કરો",
+        calcSub: "જરૂરી ઈંટોની સંખ્યા નાખીને સીધો WhatsApp પર ઓર્ડર મોકલો",
+        lblBrickType: "ઈંટનો પ્રકાર પસંદ કરો",
+        lblQty: "કેટલી ઈંટો જોઈએ છે? (નંગ)",
+        lblLoc: "તમારું ગામ / સાઈટનું સ્થળ",
+        calcEst: "અંદાજિત રકમ",
+        calcNote: "*ટ્રાન્સપોર્ટ અંતર મુજબ ગણાશે.",
+        calcSendBtn: "💬 WhatsApp પર ઓર્ડર મેસેજ મોકલો",
+        locTitle: "અમારું સરનામું અને સંપર્ક",
+        locSub: "તમે રૂબરૂ આવીને ઈંટોની ગુણવત્તા જોઈ શકો છો અથવા ફોન પર સીધો ઓર્ડર આપી શકો છો.",
+        locPlantTitle: "સ્થળ:",
+        locOfficeTitle: "ઓફીસ:",
+        locPartnersTitle: "પાર્ટનર:",
+        mapText: "રાહ - ધાનેરા હાઈવે, હનુમાન ડેરી પાસે, મુ.પો. રાહ, થરાદ",
+        mapBtn: "🗺️ ગૂગલ મેપ પર રસ્તો જુઓ",
+        footerBrand: "શિવશક્તિ બ્રિક્સ & બ્લોક",
+        footerText: "રાહ - ધાનેરા હાઈવે, તા. થરાદ (જી. બનાસકાંઠા) • સંપર્ક: +91 97371 17981",
+        mobileCall: "📞 કોલ: 97371 17981",
+        mobileWa: "💬 WhatsApp"
+      },
+      hi: {
+        topAddress: "📍 राह - धानेरा हाईवे, हनुमान डेयरी के पास, मु.पो. राह, ता. थराद, जि. बनासकांठा",
+        topOffice: "📞 ऑफिस: 97371 17981",
+        brandTitle: "शिवशक्ति ब्रिक्स & ब्लॉक",
+        brandSub: "SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)",
+        navProducts: "हमारी ईंटें",
+        navCalc: "कीमत अनुमान",
+        navContacts: "संपर्क",
+        navLocation: "पता",
+        navOrderBtn: "ऑर्डर करें",
+        plantLabel: "🏭 कारखाना:",
+        plantAddress: "राह - धानेरा हाईवे, हनुमान डेयरी के पास, मु.पो. राह, ता. थराद, जि. बनासकांठा - 385310",
+        heroBadge: "🌟 भरोसेमंद और मजबूत क्वालिटी",
+        heroHeading: "मजबूत निर्माण के लिए चुनें <span class='highlight'>शिवशक्ति ब्रिक्स & ब्लॉक</span>",
+        heroQuote: '"हमारे यहां सीमेंट, रेत, कपची और हाइड्रोलिक प्रेशर से बनी सभी साइज की ईंटें तथा लाल ईंटें मिलेंगी।"',
+        heroLead: "हाइड्रोलिक प्रेशर से निर्मित सटीक माप, उच्च भार क्षमता और किफायती थोक दरों पर ईंटें सीधे कारखाने से प्राप्त करें। थराद, धानेरा, वाव और पूरे बनासकांठा में वाहन डिलीवरी उपलब्ध।",
+        heroWhatsApp: "💬 WhatsApp पर ऑर्डर करें",
+        heroCall: "📞 ऑफिस: 97371 17981",
+        cardTitle: "ऑर्डर के लिए सीधा संपर्क करें",
+        cardSub: "किसी भी नंबर पर कॉल करके अपना ऑर्डर बुक कराएं",
+        p1Name: "गौतमभाई पी. प्रजापति",
+        p1Tag: "ऑफिस नंबर",
+        p2Name: "अशोकभाई बी. ओड",
+        p2Tag: "पार्टनर",
+        p3Name: "ए. प्रजापति",
+        p3Tag: "पार्टनर",
+        prodSubTag: "हमारे उत्पाद",
+        prodTitle: "हर निर्माण के लिए सभी प्रकार की ईंटें",
+        prodSub: "मकान, दुकान, गोदाम या बाउंड्री दीवार के लिए सबसे मजबूत ईंटें",
+        badgeP1: "हाइड्रोलिक प्रेशर",
+        p1Title: "हाइड्रोलिक सीमेंट & कपची ईंटें",
+        p1Desc: "सीमेंट, रेत और कपची के उत्तम अनुपात से हाइड्रोलिक प्रेशर मशीन द्वारा निर्मित। सभी साइज उपलब्ध।",
+        p1List: "<li>✅ भारी और मजबूत फिनिशिंग</li><li>✅ सभी स्टैंडर्ड साइज उपलब्ध</li><li>✅ प्लास्टर में सीमेंट की बचत</li>",
+        badgeP2: "भट्ठे की लाल ईंटें",
+        p2Title: "नंबर १ लाल ईंटें (Red Bricks)",
+        p2Desc: "उच्च गुणवत्ता वाली मिट्टी से विशेष भट्ठे में पकाई गई पारंपरिक टिकाऊ लाल ईंटें।",
+        p2List: "<li>✅ पक्की और खनकदार लाल ईंट</li><li>✅ प्राकृतिक ठंडक और मजबूती</li><li>✅ नींव और दीवारों के लिए उत्तम</li>",
+        badgeP3: "सीमेंट ब्लॉक",
+        p3Title: "सीमेंट सॉलिड ब्लॉक्स",
+        p3Desc: "बड़े साइज के भारी सीमेंट ब्लॉक जिससे दीवारें जल्दी बनती हैं और मजदूरी खर्च बचता है।",
+        p3List: "<li>✅ तेज चिनाई का काम</li><li>✅ बाउंड्री वाल और गोदाम के लिए बेस्ट</li><li>✅ दरारों से मुक्त व एकसमान माप</li>",
+        orderBtn: "यह ईंट मंगवाएं",
+        calcSubTag: "कीमत और मात्रा",
+        calcTitle: "अपने ऑर्डर की लागत का अनुमान लगाएं",
+        calcSub: "आवश्यक ईंटों की संख्या दर्ज करें और तुरंत WhatsApp पर कोटेशन पाएं",
+        lblBrickType: "ईंट का प्रकार चुनें",
+        lblQty: "कितनी ईंटें चाहिए? (संख्या)",
+        lblLoc: "आपका गांव / साइट का पता",
+        calcEst: "अनुमानित कुल राशि",
+        calcNote: "*परिवहन खर्च दूरी के अनुसार रहेगा।",
+        calcSendBtn: "💬 WhatsApp पर ऑर्डर भेजें",
+        locTitle: "हमारा पता और संपर्क",
+        locSub: "आप सीधे कारखाने आकर ईंटों की गुणवत्ता देख सकते हैं या फोन पर ऑर्डर दे सकते हैं।",
+        locPlantTitle: "स्थान:",
+        locOfficeTitle: "ऑफिस:",
+        locPartnersTitle: "पार्टनर:",
+        mapText: "राह - धानेरा हाईवे, हनुमान डेयरी के पास, मु.पो. राह, थराद",
+        mapBtn: "🗺️ गूगल मैप पर रास्ता देखें",
+        footerBrand: "शिवशक्ति ब्रिक्स & ब्लॉक",
+        footerText: "राह - धानेरा हाईवे, ता. थराद (जि. बनासकांठा) • संपर्क: +91 97371 17981",
+        mobileCall: "📞 कॉल: 97371 17981",
+        mobileWa: "💬 WhatsApp"
+      },
+      en: {
+        topAddress: "📍 Rah - Dhanera Highway, Beside Hanuman Dairy, Rah, Taluka Tharad, Dist. Banaskantha - 385310",
+        topOffice: "📞 Office: +91 97371 17981",
+        brandTitle: "Shivshakti Bricks & Block",
+        brandSub: "SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)",
+        navProducts: "Our Bricks",
+        navCalc: "Price Calculator",
+        navContacts: "Contact",
+        navLocation: "Location",
+        navOrderBtn: "Order Now",
+        plantLabel: "🏭 Plant:",
+        plantAddress: "Rah - Dhanera Highway, Beside Hanuman Dairy, Rah, Taluka Tharad, Dist. Banaskantha - 385310",
+        heroBadge: "🌟 Trusted & High-Strength Quality",
+        heroHeading: "Build Stronger Foundations With <span class='highlight'>Shivshakti Bricks & Block</span>",
+        heroQuote: '"All sizes of bricks made from cement, sand, gravel & hydraulic pressure, as well as premium red kiln bricks."',
+        heroLead: "High compressive strength, exact dimensions, and wholesale rates direct from the manufacturing plant. Fast fleet vehicle delivery across Tharad, Dhanera, Vav, and all of Banaskantha.",
+        heroWhatsApp: "💬 Order on WhatsApp",
+        heroCall: "📞 Office: +91 97371 17981",
+        cardTitle: "Direct Order Inquiries",
+        cardSub: "Call any partner directly to confirm delivery and rates",
+        p1Name: "Gautambhai P. Prajapati",
+        p1Tag: "Office No.",
+        p2Name: "Ashokbhai B. Od",
+        p2Tag: "Partner",
+        p3Name: "A. Prajapati",
+        p3Tag: "Partner",
+        prodSubTag: "Our Products",
+        prodTitle: "Quality Bricks For Every Construction",
+        prodSub: "Engineered for homes, commercial warehouses, compound walls, and paving",
+        badgeP1: "Hydraulic Pressure",
+        p1Title: "Hydraulic Cement & Kapchi Bricks",
+        p1Desc: "Made with precise proportions of cement, sand, and gravel under heavy hydraulic press. All sizes available.",
+        p1List: "<li>✅ Solid finish & high load capacity</li><li>✅ Standard sizes readily available</li><li>✅ Saves plastering mortar costs</li>",
+        badgeP2: "Kiln Fired Red",
+        p2Title: "No. 1 Red Clay Kiln Bricks",
+        p2Desc: "Traditional kiln-fired red clay bricks baked under controlled high temperatures for maximum durability.",
+        p2List: "<li>✅ Ringing metallic tone on strike</li><li>✅ Natural thermal insulation</li><li>✅ Ideal for structural walls & pillars</li>",
+        badgeP3: "Concrete Block",
+        p3Title: "Concrete Solid Blocks",
+        p3Desc: "Large dimension high-density blocks that accelerate wall construction and reduce labor costs.",
+        p3List: "<li>✅ Faster construction timeline</li><li>✅ Best for boundary walls & factories</li><li>✅ Crack-free uniform geometry</li>",
+        orderBtn: "Order This Brick",
+        calcSubTag: "Price Estimator",
+        calcTitle: "Calculate Your Requirement & Cost",
+        calcSub: "Enter your required piece count and generate an instant WhatsApp quote",
+        lblBrickType: "Select Brick Type",
+        lblQty: "Quantity Needed (Pieces)",
+        lblLoc: "Delivery Location / Site",
+        calcEst: "Estimated Total",
+        calcNote: "*Freight charges depend on delivery distance.",
+        calcSendBtn: "💬 Send Order Inquiry via WhatsApp",
+        locTitle: "Factory Location & Contact",
+        locSub: "You are welcome to inspect brick quality at our plant in Rah or order directly over the phone.",
+        locPlantTitle: "Location:",
+        locOfficeTitle: "Office:",
+        locPartnersTitle: "Partners:",
+        mapText: "Rah - Dhanera Highway, Near Hanuman Dairy, Rah, Tharad",
+        mapBtn: "🗺️ Open on Google Maps",
+        footerBrand: "Shivshakti Bricks & Block",
+        footerText: "Rah - Dhanera Highway, Taluka Tharad (Dist. Banaskantha) • Contact: +91 97371 17981",
+        mobileCall: "📞 Call: 97371 17981",
+        mobileWa: "💬 WhatsApp"
+      }
+    };
+
+    let currentLang = localStorage.getItem('shiv_shakti_lang') || 'gu';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('shiv_shakti_lang', lang);
+
+      // Update button active state
+      document.getElementById('btnLangGu').classList.toggle('active', lang === 'gu');
+      document.getElementById('btnLangHi').classList.toggle('active', lang === 'hi');
+      document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+
+      const t = translations[lang];
+
+      // Update text elements
+      document.getElementById('topAddressText').innerText = t.topAddress;
+      document.getElementById('topOfficeCall').innerText = t.topOffice;
+      document.getElementById('brandTitle').innerText = t.brandTitle;
+      document.getElementById('brandSub').innerText = t.brandSub;
+      document.getElementById('navProducts').innerText = t.navProducts;
+      document.getElementById('navCalc').innerText = t.navCalc;
+      document.getElementById('navContacts').innerText = t.navContacts;
+      document.getElementById('navLocation').innerText = t.navLocation;
+      document.getElementById('navOrderBtn').innerText = t.navOrderBtn;
+
+      document.getElementById('plantLabel').innerText = t.plantLabel;
+      document.getElementById('plantAddress').innerText = t.plantAddress;
+
+      document.getElementById('heroBadge').innerText = t.heroBadge;
+      document.getElementById('heroHeading').innerHTML = t.heroHeading;
+      document.getElementById('heroQuote').innerText = t.heroQuote;
+      document.getElementById('heroLead').innerText = t.heroLead;
+      document.getElementById('heroWhatsAppBtn').innerText = t.heroWhatsApp;
+      document.getElementById('heroCallBtn').innerText = t.heroCall;
+
+      document.getElementById('cardHeaderTitle').innerText = t.cardTitle;
+      document.getElementById('cardHeaderSub').innerText = t.cardSub;
+      document.getElementById('p1Name').innerText = t.p1Name;
+      document.getElementById('p1Tag').innerText = t.p1Tag;
+      document.getElementById('p2Name').innerText = t.p2Name;
+      document.getElementById('p2Tag').innerText = t.p2Tag;
+      document.getElementById('p3Name').innerText = t.p3Name;
+      document.getElementById('p3Tag').innerText = t.p3Tag;
+
+      document.getElementById('prodSubTag').innerText = t.prodSubTag;
+      document.getElementById('prodSectionTitle').innerText = t.prodTitle;
+      document.getElementById('prodSectionSub').innerText = t.prodSub;
+
+      document.getElementById('badgeP1').innerText = t.badgeP1;
+      document.getElementById('p1Title').innerText = t.p1Title;
+      document.getElementById('p1Desc').innerText = t.p1Desc;
+      document.getElementById('p1List').innerHTML = t.p1List;
+
+      document.getElementById('badgeP2').innerText = t.badgeP2;
+      document.getElementById('p2Title').innerText = t.p2Title;
+      document.getElementById('p2Desc').innerText = t.p2Desc;
+      document.getElementById('p2List').innerHTML = t.p2List;
+
+      document.getElementById('badgeP3').innerText = t.badgeP3;
+      document.getElementById('p3Title').innerText = t.p3Title;
+      document.getElementById('p3Desc').innerText = t.p3Desc;
+      document.getElementById('p3List').innerHTML = t.p3List;
+
+      document.querySelectorAll('.orderBtnText').forEach(el => el.innerText = t.orderBtn);
+
+      document.getElementById('calcSubTag').innerText = t.calcSubTag;
+      document.getElementById('calcSectionTitle').innerText = t.calcTitle;
+      document.getElementById('calcSectionSub').innerText = t.calcSub;
+      document.getElementById('lblBrickType').innerText = t.lblBrickType;
+      document.getElementById('lblQuantity').innerText = t.lblQty;
+      document.getElementById('lblLocation').innerText = t.lblLoc;
+      document.getElementById('calcEstimatedLabel').innerText = t.calcEst;
+      document.getElementById('calcNote').innerText = t.calcNote;
+      document.getElementById('calcSendBtnText').innerText = t.calcSendBtn;
+
+      document.getElementById('locSectionTitle').innerText = t.locTitle;
+      document.getElementById('locSectionSub').innerText = t.locSub;
+      document.getElementById('locPlantTitle').innerText = t.locPlantTitle;
+      document.getElementById('locOfficeTitle').innerText = t.locOfficeTitle;
+      document.getElementById('locPartnersTitle').innerText = t.locPartnersTitle;
+      document.getElementById('mapText').innerText = t.mapText;
+      document.getElementById('btnGoogleMap').innerText = t.mapBtn;
+
+      document.getElementById('footerBrand').innerText = t.footerBrand;
+      document.getElementById('footerText').innerText = t.footerText;
+      document.getElementById('mobileCallBtn').innerText = t.mobileCall;
+      document.getElementById('mobileWaBtn').innerText = t.mobileWa;
+
+      // Update options in calculator dropdown
+      const sel = document.getElementById('brickType');
+      for (let opt of sel.options) {
+        const rate = opt.value;
+        const nameKey = 'data-name-' + lang;
+        const name = opt.getAttribute(nameKey) || opt.getAttribute('data-name-gu');
+        opt.text = `${name} (₹${rate})`;
+      }
+    }
 
     function calcTotal() {
       const rate = parseFloat(document.getElementById('brickType').value);
@@ -559,21 +1251,38 @@
 
     function sendWhatsAppOrder() {
       const select = document.getElementById('brickType');
-      const brickName = select.options[select.selectedIndex].getAttribute('data-name');
+      const nameKey = 'data-name-' + currentLang;
+      const brickName = select.options[select.selectedIndex].getAttribute(nameKey) || select.options[select.selectedIndex].getAttribute('data-name-gu');
       const qty = document.getElementById('brickQty').value;
-      const site = document.getElementById('siteLocation').value || "રાહ / થરાદ વિસ્તાર";
+      const site = document.getElementById('siteLocation').value || "Rah / Tharad Area";
       const total = document.getElementById('totalAmount').innerText;
 
-      const message = `*નવો ઈંટોનો ઓર્ડર / પૂછપરછ (શિવશક્તિ બ્રિક્સ & બ્લોક)*\n\n- ઈંટનો પ્રકાર: ${brickName}\n- જરૂરિયાત: ${qty} નંગ\n- ડિલિવરી સ્થળ: ${site}\n- અંદાજિત રકમ: ${total}\n\nકૃપા કરીને ડિલિવરી સમય અને ચોક્કસ ભાવ જણાવશો.`;
+      let message = "";
+      if (currentLang === 'gu') {
+        message = `*નવો ઈંટોનો ઓર્ડર / પૂછપરછ (શિવશક્તિ બ્રિક્સ & બ્લોક)*\n\n- ઈંટનો પ્રકાર: ${brickName}\n- જરૂરિયાત: ${qty} નંગ\n- ડિલિવરી સ્થળ: ${site}\n- અંદાજિત રકમ: ${total}\n\nકૃપા કરીને ડિલિવરી સમય અને ચોક્કસ ભાવ જણાવશો.`;
+      } else if (currentLang === 'hi') {
+        message = `*नया ईंट ऑर्डर / पूछताछ (शिवशक्ति ब्रिक्स & ब्लॉक)*\n\n- ईंट का प्रकार: ${brickName}\n- आवश्यकता: ${qty} नग\n- डिलीवरी स्थान: ${site}\n- अनुमानित राशि: ${total}\n\nकृपया डिलीवरी समय और अंतिम थोक भाव बताएं।`;
+      } else {
+        message = `*New Brick Order Inquiry (Shivshakti Bricks & Block)*\n\n- Brick Type: ${brickName}\n- Quantity: ${qty} pcs\n- Delivery Location: ${site}\n- Estimated Cost: ${total}\n\nPlease confirm availability and freight schedule.`;
+      }
 
       window.open(`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(message)}`, '_blank');
     }
 
     function orderItem(name) {
-      const msg = `નમસ્તે શિવશક્તિ બ્રિક્સ, મારે *${name}* નો ભાવ અને ડિલિવરી વિશે પૂછવું છે.`;
+      let msg = "";
+      if (currentLang === 'gu') {
+        msg = `નમસ્તે શિવશક્તિ બ્રિક્સ, મારે *${name}* નો ભાવ અને ડિલિવરી વિશે પૂછવું છે.`;
+      } else if (currentLang === 'hi') {
+        msg = `नमस्ते शिवशक्ति ब्रिक्स, मुझे *${name}* का भाव और डिलीवरी की जानकारी चाहिए।`;
+      } else {
+        msg = `Hello Shivshakti Bricks, I would like to inquire about current rates and delivery for *${name}*.`;
+      }
       window.open(`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
+    // Initialize with saved or default language
+    setLanguage(currentLang);
     calcTotal();
   </script>
 </body>
