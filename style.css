@@ -125,6 +125,10 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
 
     /* Top Auspicious Bar */
     .spiritual-bar {
@@ -536,7 +540,7 @@
     /* Product Grid & Technical Spec Cards */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
       gap: 24px;
     }
 
@@ -671,7 +675,7 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 22px;
     }
 
@@ -1021,7 +1025,7 @@
 
     .testimonials-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 24px;
     }
 
@@ -1169,20 +1173,278 @@
       border-radius: 10px;
     }
 
-    @media (max-width: 900px) {
-      .hero-container, .calc-cols, .location-container {
-        grid-template-columns: 1fr;
-      }
+    /* ==========================================================================
+       RESPONSIVE DESIGN SYSTEM (Mobile, Tablet, Desktop)
+       ========================================================================== */
+
+    /* --- Tablet & Medium Screens (max-width: 1024px) --- */
+    @media (max-width: 1024px) {
       .nav-links {
         display: none;
+      }
+      .nav-container {
+        padding: 10px 16px;
+      }
+      .hero-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .hero {
+        padding: 48px 20px 40px;
+      }
+      .hero h2 {
+        font-size: clamp(2rem, 4.5vw, 2.7rem);
+      }
+      .calc-cols {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .location-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .section-global {
+        padding: 50px 20px;
+      }
+      .section-title-wrap {
+        margin-bottom: 32px;
+      }
+      .section-title-wrap h2 {
+        font-size: clamp(1.6rem, 3.5vw, 2.1rem);
       }
       .mobile-bar {
         display: flex;
       }
       body {
-        padding-bottom: 60px;
+        padding-bottom: calc(65px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* --- Phablet & Small Tablets (max-width: 768px) --- */
+    @media (max-width: 768px) {
+      .spiritual-bar {
+        font-size: 0.85rem;
+        gap: 16px;
+        padding: 6px 12px;
+      }
+      .contact-strip {
+        font-size: 0.8rem;
+        padding: 8px 16px;
+        flex-direction: column;
+        text-align: center;
+        gap: 6px;
+      }
+      .address-strip {
+        padding: 14px 16px;
+      }
+      .address-strip-container {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 12px;
+      }
+      #plantCallBtn {
+        width: 100%;
+        justify-content: center;
+      }
+      .brand-text h1 {
+        font-size: 1.25rem;
+      }
+      .brand-text span {
+        font-size: 0.7rem;
+      }
+      .logo-badge {
+        width: 44px;
+        height: 44px;
+      }
+      .contacts-card {
+        padding: 24px 20px;
+      }
+      .products-grid,
+      .gallery-grid,
+      .testimonials-grid {
+        gap: 18px;
+      }
+      .product-img-wrap,
+      .gallery-thumb {
+        height: 200px;
+      }
+      .lightbox-content {
+        max-width: 95vw;
+      }
+      .lightbox-img-wrap {
+        height: clamp(220px, 40vh, 340px);
+      }
+      .lightbox-body {
+        padding: 16px 20px;
+      }
+      .map-box {
+        padding: 26px 20px;
+      }
+    }
+
+    /* --- Mobile Phones (max-width: 640px) --- */
+    @media (max-width: 640px) {
+      .btn-nav-order {
+        display: none;
+      }
+      .nav-right-wrap {
+        gap: 8px;
+      }
+      .hero {
+        padding: 32px 16px 28px;
+      }
+      .hero-tag {
+        font-size: 0.8rem;
+        padding: 5px 12px;
       }
       .hero h2 {
-        font-size: 2.2rem;
+        font-size: clamp(1.65rem, 6.5vw, 2.15rem);
+      }
+      .hero-quote-card {
+        padding: 14px 16px;
+        font-size: 0.92rem;
+        margin-bottom: 18px;
+      }
+      .hero p.lead-text {
+        font-size: 0.92rem;
+        margin-bottom: 20px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 20px;
+      }
+      .section-global {
+        padding: 40px 16px;
+      }
+      .section-title-wrap h2 {
+        font-size: 1.6rem;
+      }
+      .calc-price {
+        font-size: clamp(2.2rem, 8vw, 2.8rem);
+      }
+      .calc-summary-card {
+        padding: 24px 16px;
+      }
+      .fleet-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .fleet-item {
+        padding: 14px;
+      }
+      .fleet-title {
+        font-size: 0.98rem;
+      }
+      .location-wrap {
+        padding: 45px 16px;
+      }
+      .btn-copy-address {
+        width: 100%;
+        justify-content: center;
+      }
+      #btnGoogleMapLink {
+        width: 100%;
+        justify-content: center;
+      }
+      footer {
+        padding: 20px 16px calc(75px + env(safe-area-inset-bottom, 0px));
+        font-size: 0.84rem;
+      }
+      .mobile-bar {
+        padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+        gap: 8px;
+      }
+      .mobile-bar a {
+        padding: 11px 8px;
+        font-size: 0.88rem;
+      }
+    }
+
+    /* --- Small Mobile Phones (max-width: 480px) --- */
+    @media (max-width: 480px) {
+      .spiritual-bar {
+        font-size: 0.88rem;
+        gap: 12px;
+        padding: 6px 10px;
+      }
+      .logo-badge {
+        width: 42px;
+        height: 42px;
+        font-size: 1.35rem;
+        border-radius: 10px;
+      }
+      .brand-text h1 {
+        font-size: 1.25rem;
+      }
+      .brand-text span {
+        font-size: 0.75rem;
+      }
+      .lang-btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        min-height: 40px;
+        min-width: 38px;
+      }
+      .contacts-card {
+        padding: 20px 14px;
+      }
+      .contacts-card-header h3 {
+        font-size: 1.2rem;
+      }
+      .contact-person-row {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .person-name {
+        font-size: 0.95rem;
+      }
+      .person-phone-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 12px;
+        font-size: 0.88rem;
+      }
+      .wall-inputs-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .calc-tabs {
+        padding: 4px;
+        gap: 4px;
+      }
+      .calc-tab-btn {
+        padding: 8px 10px;
+        font-size: 0.84rem;
+        gap: 4px;
+      }
+      .qty-presets {
+        gap: 6px;
+      }
+      .preset-btn {
+        flex: 1 1 calc(50% - 6px);
+        text-align: center;
+        padding: 7px 10px;
+        font-size: 0.82rem;
+      }
+      .testimonial-card {
+        padding: 20px 16px;
+      }
+      .map-box {
+        padding: 22px 16px;
+      }
+      .lightbox-body {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .lightbox-body .btn-whatsapp {
+        width: 100%;
+        justify-content: center;
       }
     }
