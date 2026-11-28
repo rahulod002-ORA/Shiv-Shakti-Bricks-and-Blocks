@@ -7,7 +7,7 @@
   <meta name="description" content="શિવશક્તિ બ્રિક્સ & બ્લોક - સિમેન્ટ, રેતી, કપચી અને હાઇડ્રોલિક પ્રેશરથી બનાવેલ તમામ સાઈઝની ઈંટો તથા લાલ ઈંટો. રાહ - ધાનેરા હાઈવે, તા. થરાદ, જી. બનાસકાંઠા." />
   <meta name="keywords" content="શિવશક્તિ બ્રિક્સ, ઈંટો, થરાદ, ધાનેરા, રાહ, બનાસકાંઠા, સિમેન્ટ ઈંટો, લાલ ઈંટો, સોલિડ બ્લોક, Shiv Shakti Bricks, Tharad Bricks, Dhanera Bricks, Rah Bricks, Hydraulic Bricks, Cement Bricks Banaskantha" />
   <link rel="canonical" href="https://shiv-shakti-bricks.vercel.app" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='5' width='28' height='9' rx='2' fill='%23B91C1C'/%3E%3Crect x='2' y='17' width='13' height='9' rx='2' fill='%23991B1B'/%3E%3Crect x='17' y='17' width='13' height='9' rx='2' fill='%23B91C1C'/%3E%3C/svg%3E" />
 
   <!-- OpenGraph Social Preview Tags for WhatsApp, Facebook, LinkedIn -->
   <meta property="og:type" content="business.business" />
@@ -150,6 +150,103 @@
       --shadow-lg: 0 16px 32px -8px rgba(15, 23, 42, 0.12);
       --radius: 16px;
       --radius-sm: 10px;
+    }
+
+    /* Icon System & UI Utility Styling */
+    .ui-icon {
+      width: 1.15em;
+      height: 1.15em;
+      display: inline-block;
+      vertical-align: -0.18em;
+      flex-shrink: 0;
+      stroke: currentColor;
+    }
+    .ui-icon-brand {
+      width: 1.2em;
+      height: 1.2em;
+      display: inline-block;
+      vertical-align: -0.2em;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+    .btn .ui-icon, .btn .ui-icon-brand {
+      margin-right: 8px;
+    }
+    .star-icon {
+      width: 18px;
+      height: 18px;
+      color: #F59E0B;
+      display: inline-block;
+      vertical-align: middle;
+      fill: currentColor;
+    }
+    .icon-text-wrap, .icon-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .text-amber {
+      color: #FBBF24;
+    }
+    .btn-copy-address {
+      margin-top: 14px;
+      background: #1E293B;
+      color: #E2E8F0;
+      border: 1px solid #334155;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-copy-address:hover {
+      background: #334155;
+      color: #FFFFFF;
+      border-color: #475569;
+    }
+    .map-pin-pulse {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 6px rgba(248, 113, 113, 0.06);
+    }
+    .qty-presets {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .preset-btn {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #FEF2F2;
+    }
+    .preset-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1235,11 +1332,15 @@
 
   <!-- Top Contact Strip -->
   <div class="contact-strip">
-    <div id="topAddressText">
-      📍 રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મુ.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા
+    <div class="icon-text-wrap">
+      <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+      <span id="topAddressText">રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મુ.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા</span>
     </div>
     <div>
-      <a href="tel:9737117981" id="topOfficeCall">📞 ઓફીસ: 97371 17981</a>
+      <a href="tel:9737117981" class="icon-text-wrap" id="topOfficeLink">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <span id="topOfficeCall">ઓફીસ: 97371 17981</span>
+      </a>
     </div>
   </div>
 
@@ -1247,7 +1348,14 @@
   <header>
     <div class="nav-container">
       <a href="#" class="brand-logo">
-        <div class="logo-badge">🧱</div>
+        <div class="logo-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="5" rx="1"></rect>
+            <rect x="2" y="10" width="9" height="5" rx="1"></rect>
+            <rect x="13" y="10" width="9" height="5" rx="1"></rect>
+            <rect x="2" y="17" width="20" height="5" rx="1"></rect>
+          </svg>
+        </div>
         <div class="brand-text">
           <h1 id="brandTitle">શિવશક્તિ બ્રિક્સ & બ્લોક</h1>
           <span id="brandSub">SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)</span>
@@ -1279,11 +1387,15 @@
   <!-- Location Banner Strip -->
   <div class="address-strip">
     <div class="address-strip-container">
-      <div>
-        <strong style="color: #FBBF24;" id="plantLabel">🏭 કારખાનું:</strong>
+      <div class="icon-text-wrap">
+        <svg class="ui-icon text-amber" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"></path><path d="M6 20V10l6 4V4l8 6v10"></path><path d="M18 14h.01"></path><path d="M18 17h.01"></path><path d="M10 17h.01"></path><path d="M14 17h.01"></path></svg>
+        <strong style="color: #FBBF24;" id="plantLabel">કારખાનું:</strong>
         <span id="plantAddress">રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મું.પો.રાહ, તા.થરાદ, જી.બનાસકાંઠા - ૩૮૫૩૧૦</span>
       </div>
-      <a href="tel:9737117981" class="btn btn-call" style="padding: 6px 16px; font-size: 0.85rem;" id="plantCallBtn">📞 97371 17981</a>
+      <a href="tel:9737117981" class="btn btn-call" style="padding: 6px 16px; font-size: 0.85rem;" id="plantCallBtn">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <span>97371 17981</span>
+      </a>
     </div>
   </div>
 
@@ -1291,7 +1403,10 @@
   <section class="hero">
     <div class="hero-container">
       <div>
-        <div class="hero-tag" id="heroBadge">🌟 ભરોસાપાત્ર અને મજબૂત ક્વોલિટી</div>
+        <div class="hero-tag">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span id="heroBadge">ભરોસાપાત્ર અને મજબૂત ક્વોલિટી</span>
+        </div>
         <h2 id="heroHeading">
           મજબૂત બાંધકામ માટે પસંદ કરો
           <span class="highlight">શિવશક્તિ બ્રિક્સ & બ્લોક</span>
@@ -1306,11 +1421,13 @@
         </p>
 
         <div class="hero-actions">
-          <a href="https://wa.me/919737117981?text=નમસ્તે%20શિવશક્તિ%20બ્રિક્સ,%20મારે%20ઈંટોનો%20ઓર્ડર%20આપવો%20છે." class="btn btn-whatsapp" target="_blank" id="heroWhatsAppBtn">
-            💬 WhatsApp પર ઓર્ડર કરો
+          <a href="https://wa.me/919737117981?text=નમસ્તે%20શિવશક્તિ%20બ્રિક્સ,%20મારે%20ઈંટોનો%20ઓર્ડર%20આપવો%20છે." class="btn btn-whatsapp" target="_blank" id="heroWhatsAppLink">
+            <svg class="ui-icon-brand" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span id="heroWhatsAppBtn">WhatsApp પર ઓર્ડર કરો</span>
           </a>
-          <a href="tel:9737117981" class="btn btn-call" id="heroCallBtn">
-            📞 ઓફીસ: 97371 17981
+          <a href="tel:9737117981" class="btn btn-call" id="heroCallLink">
+            <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span id="heroCallBtn">ઓફીસ: 97371 17981</span>
           </a>
         </div>
       </div>
@@ -1328,7 +1445,10 @@
             <div class="person-name" id="p1Name">ગૌતમભાઈ પી. પ્રજાપતિ</div>
             <span class="person-tag" style="background:#FEE2E2; color:var(--primary);" id="p1Tag">ઓફીસ નંબર</span>
           </div>
-          <a href="tel:9737117981" class="person-phone-btn">📞 97371 17981</a>
+          <a href="tel:9737117981" class="person-phone-btn">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>97371 17981</span>
+          </a>
         </div>
 
         <!-- Ashokbhai -->
@@ -1337,7 +1457,10 @@
             <div class="person-name" id="p2Name">અશોકભાઈ બી. ઓડ</div>
             <span class="person-tag" style="background:#E0F2FE; color:#0369A1;" id="p2Tag">પાર્ટનર</span>
           </div>
-          <a href="tel:6353813958" class="person-phone-btn" style="background:#0369A1;">📞 63538 13958</a>
+          <a href="tel:6353813958" class="person-phone-btn" style="background:#0369A1;">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>63538 13958</span>
+          </a>
         </div>
 
         <!-- Prajapati bhai -->
@@ -1346,7 +1469,10 @@
             <div class="person-name" id="p3Name">એ. પ્રજાપતિ</div>
             <span class="person-tag" style="background:#FEF3C7; color:#92400E;" id="p3Tag">પાર્ટનર</span>
           </div>
-          <a href="tel:9574603511" class="person-phone-btn" style="background:#B45309;">📞 95746 03511</a>
+          <a href="tel:9574603511" class="person-phone-btn" style="background:#B45309;">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>95746 03511</span>
+          </a>
         </div>
       </div>
     </div>
@@ -1510,7 +1636,10 @@
       <div class="gallery-card" onclick="openLightbox(0)">
         <div class="gallery-thumb">
           <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="હાઇડ્રોલિક મશીન વર્ક" loading="lazy" decoding="async" width="800" height="530" />
-          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+          <div class="gallery-zoom-badge">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <span class="txtClickZoom">ક્લિક કરીને જુઓ</span>
+          </div>
         </div>
         <div class="gallery-card-info">
           <h3 id="g1Title">હાઇડ્રોલિક મશીન પ્રેસિંગ</h3>
@@ -1522,7 +1651,10 @@
       <div class="gallery-card" onclick="openLightbox(1)">
         <div class="gallery-thumb">
           <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="સિમેન્ટ બ્લોક યાર્ડ" loading="lazy" decoding="async" width="800" height="530" />
-          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+          <div class="gallery-zoom-badge">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <span class="txtClickZoom">ક્લિક કરીને જુઓ</span>
+          </div>
         </div>
         <div class="gallery-card-info">
           <h3 id="g2Title">સિમેન્ટ ઈંટોનો સ્ટોકયાર્ડ</h3>
@@ -1534,7 +1666,10 @@
       <div class="gallery-card" onclick="openLightbox(2)">
         <div class="gallery-thumb">
           <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80" alt="વોટર ક્યોરિંગ" loading="lazy" decoding="async" width="800" height="530" />
-          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+          <div class="gallery-zoom-badge">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <span class="txtClickZoom">ક્લિક કરીને જુઓ</span>
+          </div>
         </div>
         <div class="gallery-card-info">
           <h3 id="g3Title">પાણી ક્યોરિંગ અને સુકવણી</h3>
@@ -1546,7 +1681,10 @@
       <div class="gallery-card" onclick="openLightbox(3)">
         <div class="gallery-thumb">
           <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=800&q=80" alt="ભઠ્ઠામાં પકાવકામ" loading="lazy" decoding="async" width="800" height="530" />
-          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+          <div class="gallery-zoom-badge">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <span class="txtClickZoom">ક્લિક કરીને જુઓ</span>
+          </div>
         </div>
         <div class="gallery-card-info">
           <h3 id="g4Title">ભઠ્ઠામાં લાલ ઈંટોનું પકાવકામ</h3>
@@ -1558,7 +1696,10 @@
       <div class="gallery-card" onclick="openLightbox(4)">
         <div class="gallery-thumb">
           <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80" alt="ક્વોલિટી ટેસ્ટિંગ" loading="lazy" decoding="async" width="800" height="530" />
-          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+          <div class="gallery-zoom-badge">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <span class="txtClickZoom">ક્લિક કરીને જુઓ</span>
+          </div>
         </div>
         <div class="gallery-card-info">
           <h3 id="g5Title">ગુણવત્તા અને રણકાર ચકાસણી</h3>
@@ -1570,7 +1711,10 @@
       <div class="gallery-card" onclick="openLightbox(5)">
         <div class="gallery-thumb">
           <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="વાહન ડિલિવરી" loading="lazy" decoding="async" width="800" height="530" />
-          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+          <div class="gallery-zoom-badge">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <span class="txtClickZoom">ક્લિક કરીને જુઓ</span>
+          </div>
         </div>
         <div class="gallery-card-info">
           <h3 id="g6Title">ટ્રેક્ટર & ટ્રક સાઈટ ડિલિવરી</h3>
@@ -1593,7 +1737,8 @@
           <p id="lightboxDesc" style="color:var(--text-muted); font-size:0.95rem;">Description</p>
         </div>
         <a href="https://wa.me/919737117981?text=નમસ્તે%20શિવશક્તિ%20બ્રિક્સ,%20મારે%20કારખાને%20રૂબરૂ%20આવવું%20છે." target="_blank" class="btn btn-whatsapp" style="padding:10px 20px; font-size:0.9rem;">
-          💬 સાઈટ વિઝિટ માટે મેસેજ કરો
+          <svg class="ui-icon-brand" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <span id="lightboxWaText">સાઈટ વિઝિટ માટે મેસેજ કરો</span>
         </a>
       </div>
     </div>
@@ -1610,10 +1755,12 @@
       <!-- Calculator Mode Switch Tabs -->
       <div class="calc-tabs">
         <button type="button" class="calc-tab-btn active" id="tabBtnQty" onclick="switchCalcTab('qty')">
-          🔢 <span id="lblTabQty">સીધા નંગ મુજબ</span>
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span id="lblTabQty">સીધા નંગ મુજબ</span>
         </button>
         <button type="button" class="calc-tab-btn" id="tabBtnWall" onclick="switchCalcTab('wall')">
-          📐 <span id="lblTabWall">દીવાલ / રૂમના માપ મુજબ</span>
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0l12.6 12.6z"></path><line x1="14.5" y1="5.5" x2="18.5" y2="9.5"></line><line x1="10" y1="10" x2="12" y2="12"></line><line x1="7" y1="13" x2="9" y2="15"></line></svg>
+          <span id="lblTabWall">દીવાલ / રૂમના માપ મુજબ</span>
         </button>
       </div>
 
@@ -1635,6 +1782,12 @@
             <div class="form-group">
               <label id="lblQuantity">કેટલી ઈંટો જોઈએ છે? (નંગ)</label>
               <input type="number" id="brickQty" class="form-control" value="3000" min="500" step="500" oninput="onDirectQtyInput()" />
+              <div class="qty-presets">
+                <button type="button" class="preset-btn" onclick="setPresetQty(2000)">2,000</button>
+                <button type="button" class="preset-btn active" onclick="setPresetQty(3000)">3,000</button>
+                <button type="button" class="preset-btn" onclick="setPresetQty(5000)">5,000</button>
+                <button type="button" class="preset-btn" onclick="setPresetQty(10000)">10,000</button>
+              </div>
             </div>
           </div>
 
@@ -1666,7 +1819,10 @@
             </div>
 
             <div class="wall-calc-hint" id="wallCalcHint">
-              💡 <span>ચોખ્ખું ક્ષેત્રફળ: <strong><span id="hintNetArea">260</span> ચોરસ ફૂટ</strong> | જરૂરી ઈંટો: <strong><span id="hintBrickCount">2,620</span> નંગ</strong> (૫% વેસ્ટેજ સાથે)</span>
+              <span class="icon-text-wrap">
+                <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>ચોખ્ખું ક્ષેત્રફળ: <strong><span id="hintNetArea">260</span> ચોરસ ફૂટ</strong> | જરૂરી ઈંટો: <strong><span id="hintBrickCount">2,620</span> નંગ</strong> (૫% વેસ્ટેજ સાથે)</span>
+              </span>
             </div>
           </div>
 
@@ -1689,21 +1845,26 @@
           </p>
 
           <button class="btn btn-whatsapp" style="width: 100%;" onclick="sendWhatsAppOrder()">
-            <span id="calcSendBtnText">💬 WhatsApp પર ઓર્ડર મેસેજ મોકલો</span>
+            <svg class="ui-icon-brand" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span id="calcSendBtnText">WhatsApp પર ઓર્ડર મેસેજ મોકલો</span>
           </button>
         </div>
       </div>
 
       <!-- Fleet Logistics & Vehicle Breakdown Card -->
       <div class="fleet-box">
-        <div class="fleet-title" id="fleetHeaderTitle">
-          🚚 વાહન ટ્રાન્સપોર્ટ અને ફેરાનો અંદાજ (Vehicle Trip Planner)
+        <div class="fleet-title">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          <span id="fleetHeaderTitle">વાહન ટ્રાન્સપોર્ટ અને ફેરાનો અંદાજ (Vehicle Trip Planner)</span>
         </div>
         <div class="fleet-grid">
           <!-- Option 1: Tractor-Trolley -->
           <div class="fleet-item recommended" id="fleetTractorCard">
             <div class="fleet-header">
-              <span class="fleet-name" id="fleetTractorName">🚜 ટ્રેક્ટર - ટ્રોલી</span>
+              <span class="fleet-name icon-text-wrap">
+                <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="15" r="5"></circle><circle cx="18" cy="16" r="3"></circle><path d="M7 10h4l2-4h5v8h-3"></path><path d="M4 15V8h3"></path></svg>
+                <span id="fleetTractorName">ટ્રેક્ટર - ટ્રોલી</span>
+              </span>
               <span class="fleet-badge" id="badgeTractorRec">ભલામણ કરેલ</span>
             </div>
             <div class="fleet-trips" id="trolleyTripsText">૧ ફેરો (Trip)</div>
@@ -1715,7 +1876,10 @@
           <!-- Option 2: Heavy Truck -->
           <div class="fleet-item" id="fleetTruckCard">
             <div class="fleet-header">
-              <span class="fleet-name" id="fleetTruckName">🚛 મોટો ડમ્પર / ટ્રક</span>
+              <span class="fleet-name icon-text-wrap">
+                <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg>
+                <span id="fleetTruckName">મોટો ડમ્પર / ટ્રક</span>
+              </span>
               <span class="fleet-badge" id="badgeTruckRec">મોટા જથ્થા માટે</span>
             </div>
             <div class="fleet-trips" id="truckTripsText">૧ ફેરો (Trip)</div>
@@ -1739,7 +1903,13 @@
       <!-- Testimonial 1 -->
       <div class="testimonial-card">
         <div>
-          <div class="testi-stars">★★★★★</div>
+          <div class="testi-stars" aria-label="5 out of 5 stars">
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+          </div>
           <p class="testi-text" id="testiText1">
             "શિવશક્તિની હાઇડ્રોલિક સિમેન્ટ ઈંટોની કિનારીઓ અને માપ એકદમ ચોરસ હોય છે. ચણતરમાં પ્લાસ્ટરનો ૨૫% સિમેન્ટ બચી જાય છે અને દીવાલ એકદમ સીધી બને છે."
           </p>
@@ -1749,7 +1919,10 @@
           <div class="testi-meta">
             <h3 id="testiAuthor1">પ્રવીણભાઈ પટેલ</h3>
             <p id="testiRole1">બિલ્ડિંગ કોન્ટ્રાક્ટર, થરાદ</p>
-            <span class="testi-verified" id="testiVer1">✓ વેરિફાઇડ ખરીદદાર</span>
+            <span class="testi-verified">
+              <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              <span id="testiVer1">વેરિફાઇડ ખરીદદાર</span>
+            </span>
           </div>
         </div>
       </div>
@@ -1757,7 +1930,13 @@
       <!-- Testimonial 2 -->
       <div class="testimonial-card">
         <div>
-          <div class="testi-stars">★★★★★</div>
+          <div class="testi-stars" aria-label="5 out of 5 stars">
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+          </div>
           <p class="testi-text" id="testiText2">
             "ભઠ્ઠાની અવ્વલ નંબર ૧ લાલ ઈંટોનો રણકાર અને મજબૂતી લાજવાબ છે. રાહ-ધાનેરા હાઈવે પર પ્લાન્ટ હોવાથી સાઈટ પર ખૂબ ઓછી તૂટફૂટ સાથે સમયસર ડિલિવરી મળી ગઈ."
           </p>
@@ -1767,7 +1946,10 @@
           <div class="testi-meta">
             <h3 id="testiAuthor2">દિનેશભાઈ ચૌધરી</h3>
             <p id="testiRole2">બંગલો & ફાર્મહાઉસ ડેવલપર, ધાનેરા</p>
-            <span class="testi-verified" id="testiVer2">✓ વેરિફાઇડ ખરીદદાર</span>
+            <span class="testi-verified">
+              <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              <span id="testiVer2">વેરિફાઇડ ખરીદદાર</span>
+            </span>
           </div>
         </div>
       </div>
@@ -1775,7 +1957,13 @@
       <!-- Testimonial 3 -->
       <div class="testimonial-card">
         <div>
-          <div class="testi-stars">★★★★★</div>
+          <div class="testi-stars" aria-label="5 out of 5 stars">
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+            <svg class="star-icon" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+          </div>
           <p class="testi-text" id="testiText3">
             "મોટી બાઉન્ડ્રી વોલ અને કમ્પાઉન્ડ માટે અમે ફક્ત શિવશક્તિના સોલિડ બ્લોક્સ પસંદ કરીએ છીએ. કામ ૩ ગણું ઝડપી પૂરું થાય છે અને મજૂરી ખર્ચમાં મોટો ફાયદો થાય છે."
           </p>
@@ -1785,7 +1973,10 @@
           <div class="testi-meta">
             <h3 id="testiAuthor3">જગદીશભાઈ પ્રજાપતિ</h3>
             <p id="testiRole3">સિવિલ કન્સ્ટ્રક્શન, વાવ / રાહ</p>
-            <span class="testi-verified" id="testiVer3">✓ વેરિફાઇડ ખરીદદાર</span>
+            <span class="testi-verified">
+              <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              <span id="testiVer3">વેરિફાઇડ ખરીદદાર</span>
+            </span>
           </div>
         </div>
       </div>
@@ -1799,25 +1990,39 @@
         <h3 style="color: #F87171; font-size: 2rem; margin-bottom: 14px;" id="locSectionTitle">અમારું સરનામું અને સંપર્ક</h3>
         <p style="color: #9CA3AF; margin-bottom: 20px;" id="locSectionSub">તમે રૂબરૂ આવીને ઈંટોની ગુણવત્તા જોઈ શકો છો અથવા ફોન પર સીધો ઓર્ડર આપી શકો છો.</p>
 
-        <p style="font-size: 1.05rem; margin-bottom: 12px;">
-          📍 <strong id="locPlantTitle">સ્થળ:</strong> <span id="locPlantFull">રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મું.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા - ૩૮૫૩૧૦</span>
+        <p style="font-size: 1.05rem; margin-bottom: 12px;" class="icon-text-wrap">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span><strong id="locPlantTitle">સ્થળ:</strong> <span id="locPlantFull">રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મું.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા - ૩૮૫૩૧૦</span></span>
         </p>
-        <p style="font-size: 1.05rem; margin-bottom: 12px;">
-          📞 <strong id="locOfficeTitle">ઓફીસ:</strong> ૯૭૩૭૧ ૧૭૯૮૧ (ગૌતમભાઈ)
+        <p style="font-size: 1.05rem; margin-bottom: 12px;" class="icon-text-wrap">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <span><strong id="locOfficeTitle">ઓફીસ:</strong> ૯૭૩૭૧ ૧૭૯૮૧ (ગૌતમભાઈ)</span>
         </p>
-        <p style="font-size: 1.05rem; margin-bottom: 12px;">
-          📞 <strong id="locPartnersTitle">પાર્ટનર:</strong> ૬૩૫૩૮ ૧૩૯૫૮ (અશોકભાઈ) / ૯૫૭૪૬ ૦૩૫૧૧ (પ્રજાપતિ)
+        <p style="font-size: 1.05rem; margin-bottom: 12px;" class="icon-text-wrap">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span><strong id="locPartnersTitle">પાર્ટનર:</strong> ૬૩૫૩૮ ૧૩૯૫૮ (અશોકભાઈ) / ૯૫૭૪૬ ૦૩૫૧૧ (પ્રજાપતિ)</span>
         </p>
+
+        <button type="button" class="btn-copy-address" onclick="copyAddress(this)" aria-label="Copy plant address">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+          <span class="copy-text">સરનામું કોપી કરો (Copy Address)</span>
+        </button>
       </div>
 
       <div class="map-box">
-        <div style="font-size: 3rem; margin-bottom: 10px;">📍</div>
-        <h4 style="color: #F87171; font-size: 1.3rem; margin-bottom: 8px;">શિવશક્તિ બ્રિક્સ & બ્લોક</h4>
+        <div class="map-pin-pulse" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <h4 style="color: #F87171; font-size: 1.35rem; margin-bottom: 8px;">શિવશક્તિ બ્રિક્સ & બ્લોક</h4>
         <p style="color: #D1D5DB; font-size: 0.95rem; margin-bottom: 20px;" id="mapText">
           રાહ - ધાનેરા હાઈવે, હનુમાન ડેરી પાસે, મુ.પો. રાહ, થરાદ
         </p>
-        <a href="https://maps.app.goo.gl/SEQ94nwGX8nm4Xui6?g_st=aw" target="_blank" class="btn btn-call" id="btnGoogleMap">
-          🗺️ ગૂગલ મેપ પર રસ્તો જુઓ
+        <a href="https://maps.app.goo.gl/SEQ94nwGX8nm4Xui6?g_st=aw" target="_blank" class="btn btn-call" id="btnGoogleMapLink">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          <span id="btnGoogleMap">ગૂગલ મેપ પર રસ્તો જુઓ</span>
         </a>
       </div>
     </div>
@@ -1830,11 +2035,13 @@
 
   <!-- Mobile Sticky Bar -->
   <div class="mobile-bar">
-    <a href="tel:9737117981" class="btn btn-call" id="mobileCallBtn">
-      📞 કોલ: 97371 17981
+    <a href="tel:9737117981" class="btn btn-call" id="mobileCallBtnLink">
+      <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      <span id="mobileCallBtn">કોલ: 97371 17981</span>
     </a>
-    <a href="https://wa.me/919737117981?text=નમસ્તે%20શિવશક્તિ%20બ્રિક્સ,%20મારે%20ઈંટોની%20પૂછપરછ%20કરવી%20છે." class="btn btn-whatsapp" target="_blank" id="mobileWaBtn">
-      💬 WhatsApp
+    <a href="https://wa.me/919737117981?text=નમસ્તે%20શિવશક્તિ%20બ્રિક્સ,%20મારે%20ઈંટોની%20પૂછપરછ%20કરવી%20છે." class="btn btn-whatsapp" target="_blank" id="mobileWaBtnLink">
+      <svg class="ui-icon-brand" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      <span id="mobileWaBtn">WhatsApp</span>
     </a>
   </div>
 
@@ -1882,8 +2089,8 @@
 
     const translations = {
       gu: {
-        topAddress: "📍 રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મુ.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા",
-        topOffice: "📞 ઓફીસ: 97371 17981",
+        topAddress: "રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મુ.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા",
+        topOffice: "ઓફીસ: 97371 17981",
         brandTitle: "શિવશક્તિ બ્રિક્સ & બ્લોક",
         brandSub: "SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)",
         navProducts: "અમારી બનાવટો",
@@ -1893,14 +2100,14 @@
         navContacts: "સંપર્ક",
         navLocation: "સરનામું",
         navOrderBtn: "ઓર્ડર કરો",
-        plantLabel: "🏭 કારખાનું:",
+        plantLabel: "કારખાનું:",
         plantAddress: "રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મું.પો.રાહ, તા.થરાદ, જી.બનાસકાંઠા - ૩૮૫૩૧૦",
-        heroBadge: "🌟 ભરોસાપાત્ર અને મજબૂત ક્વોલિટી",
+        heroBadge: "ભરોસાપાત્ર અને મજબૂત ક્વોલિટી",
         heroHeading: "મજબૂત બાંધકામ માટે પસંદ કરો <span class='highlight'>શિવશક્તિ બ્રિક્સ & બ્લોક</span>",
         heroQuote: '"અમારે ત્યાં સિમેન્ટ, રેતી, કપચી અને હાઇડ્રોલિક પ્રેશરથી બનાવેલ તમામ સાઈઝની ઈંટો તથા લાલ ઈંટો મળશે."',
         heroLead: "હાઇડ્રોલિક પ્રેશરથી તૈયાર થયેલ સચોટ માપ, શ્રેષ્ઠ વજન સહન ક્ષમતા અને કિફાયતી ભાવે ઈંટો મેળવો સીધા કારખાનેથી. થરાદ, ધાનેરા, વાવ અને સમગ્ર બનાસકાંઠામાં વાહન ડિલિવરી ઉપલબ્ધ.",
-        heroWhatsApp: "💬 WhatsApp પર ઓર્ડર કરો",
-        heroCall: "📞 ઓફીસ: 97371 17981",
+        heroWhatsApp: "WhatsApp પર ઓર્ડર કરો",
+        heroCall: "ઓફીસ: 97371 17981",
         cardTitle: "ઓર્ડર માટે સીધો સંપર્ક કરો",
         cardSub: "કોઈપણ નંબર પર કોલ કરીને ઓર્ડર બુક કરાવો",
         p1Name: "ગૌતમભાઈ પી. પ્રજાપતિ",
@@ -1946,20 +2153,20 @@
         lblLoc: "તમારું ગામ / સાઈટનું સ્થળ",
         calcEst: "અંદાજિત રકમ",
         calcNote: "*ટ્રાન્સપોર્ટ અંતર મુજબ ગણાશે.",
-        calcSendBtn: "💬 WhatsApp પર ઓર્ડર મેસેજ મોકલો",
-        fleetHeader: "🚚 વાહન ટ્રાન્સપોર્ટ અને ફેરાનો અંદાજ (Vehicle Trip Planner)",
-        fleetTractor: "🚜 ટ્રેક્ટર - ટ્રોલી",
+        calcSendBtn: "WhatsApp પર ઓર્ડર મેસેજ મોકલો",
+        fleetHeader: "વાહન ટ્રાન્સપોર્ટ અને ફેરાનો અંદાજ (Vehicle Trip Planner)",
+        fleetTractor: "ટ્રેક્ટર - ટ્રોલી",
         badgeTractorRec: "ભલામણ કરેલ",
         badgeTruckRec: "મોટા જથ્થા માટે",
         trolleyNote: "ક્ષમતા: ૨,૫૦૦ - ૩,૦૦૦ ઈંટો પ્રતિ ફેરો. ખેતર, સાંકડા રસ્તા અને રહેણાંક પાયા માટે અનુકૂળ.",
-        fleetTruck: "🚛 મોટો ડમ્પર / ટ્રક",
+        fleetTruck: "મોટો ડમ્પર / ટ્રક",
         truckNote: "ક્ષમતા: ૬,૦૦૦ - ૮,૦૦૦ ઈંટો પ્રતિ ફેરો. મોટી બાઉન્ડ્રી વોલ, વેરહાઉસ અને ઝડપી અનલોડિંગ માટે.",
         tripWord: "ફેરો",
         tripsWord: "ફેરા",
         testiSubTag: "ગ્રાહક પ્રતિસાદ & ભરોસો",
         testiTitle: "સ્થાનિક બિલ્ડરો અને કોન્ટ્રાક્ટરોનો વિશ્વાસ",
         testiSub: "બનાસકાંઠા, થરાદ, ધાનેરા અને વાવ પંથકમાં મકાન બનાવતા અનુભવી કારીગરોના અભિપ્રાય",
-        testiVer: "✓ વેરિફાઇડ ખરીદદાર",
+        testiVer: "વેરિફાઇડ ખરીદદાર",
         testiText1: '"શિવશક્તિની હાઇડ્રોલિક સિમેન્ટ ઈંટોની કિનારીઓ અને માપ એકદમ ચોરસ હોય છે. ચણતરમાં પ્લાસ્ટરનો ૨૫% સિમેન્ટ બચી જાય છે અને દીવાલ એકદમ સીધી બને છે."',
         testiAuthor1: "પ્રવીણભાઈ પટેલ",
         testiRole1: "બિલ્ડિંગ કોન્ટ્રાક્ટર, થરાદ",
@@ -1975,15 +2182,15 @@
         locOfficeTitle: "ઓફીસ:",
         locPartnersTitle: "પાર્ટનર:",
         mapText: "રાહ - ધાનેરા હાઈવે, હનુમાન ડેરી પાસે, મુ.પો. રાહ, થરાદ",
-        mapBtn: "🗺️ ગૂગલ મેપ પર રસ્તો જુઓ",
+        mapBtn: "ગૂગલ મેપ પર રસ્તો જુઓ",
         footerBrand: "શિવશક્તિ બ્રિક્સ & બ્લોક",
         footerText: "રાહ - ધાનેરા હાઈવે, તા. થરાદ (જી. બનાસકાંઠા) • સંપર્ક: +91 97371 17981",
-        mobileCall: "📞 કોલ: 97371 17981",
-        mobileWa: "💬 WhatsApp"
+        mobileCall: "કોલ: 97371 17981",
+        mobileWa: "WhatsApp"
       },
       hi: {
-        topAddress: "📍 राह - धानेरा हाईवे, हनुमान डेयरी के पास, मु.पो. राह, ता. थराद, जि. बनासकांठा",
-        topOffice: "📞 ऑफिस: 97371 17981",
+        topAddress: "राह - धानेरा हाईवे, हनुमान डेयरी के पास, मु.पो. राह, ता. थराद, जि. बनासकांठा",
+        topOffice: "ऑफिस: 97371 17981",
         brandTitle: "शिवशक्ति ब्रिक्स & ब्लॉक",
         brandSub: "SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)",
         navProducts: "हमारे उत्पाद",
@@ -1993,14 +2200,14 @@
         navContacts: "संपर्क",
         navLocation: "पता",
         navOrderBtn: "ऑर्डर करें",
-        plantLabel: "🏭 कारखाना:",
+        plantLabel: "कारखाना:",
         plantAddress: "राह - धानेरा हाईवे, हनुमान डेयरी के पास, मु.पो. राह, ता. थराद, जि. बनासकांठा - 385310",
-        heroBadge: "🌟 भरोसेमंद और मजबूत क्वालिटी",
+        heroBadge: "भरोसेमंद और मजबूत क्वालिटी",
         heroHeading: "मजबूत निर्माण के लिए चुनें <span class='highlight'>शिवशक्ति ब्रिक्स & ब्लॉक</span>",
         heroQuote: '"हमारे यहां सीमेंट, रेत, कपची और हाइड्रोलिक प्रेशर से बनी सभी साइज की ईंटें तथा लाल ईंटें मिलेंगी।"',
         heroLead: "हाइड्रोलिक प्रेशर से निर्मित सटीक माप, उच्च भार क्षमता और किफायती थोक दरों पर ईंटें सीधे कारखाने से प्राप्त करें। थराद, धानेरा, वाव और पूरे बनासकांठा में वाहन डिलीवरी उपलब्ध।",
-        heroWhatsApp: "💬 WhatsApp पर ऑर्डर करें",
-        heroCall: "📞 ऑफिस: 97371 17981",
+        heroWhatsApp: "WhatsApp पर ऑर्डर करें",
+        heroCall: "ऑफिस: 97371 17981",
         cardTitle: "ऑर्डर के लिए सीधा संपर्क करें",
         cardSub: "किसी भी नंबर पर कॉल करके अपना ऑर्डर बुक कराएं",
         p1Name: "गौतमभाई पी. प्रजापति",
@@ -2046,20 +2253,20 @@
         lblLoc: "आपका गांव / साइट का पता",
         calcEst: "अनुमानित कुल राशि",
         calcNote: "*परिवहन खर्च दूरी के अनुसार रहेगा।",
-        calcSendBtn: "💬 WhatsApp पर ऑर्डर भेजें",
-        fleetHeader: "🚚 वाहन परिवहन और ट्रिप अनुमान (Vehicle Trip Planner)",
-        fleetTractor: "🚜 ट्रैक्टर - ट्रॉली",
+        calcSendBtn: "WhatsApp पर ऑर्डर भेजें",
+        fleetHeader: "वाहन परिवहन और ट्रिप अनुमान (Vehicle Trip Planner)",
+        fleetTractor: "ट्रैक्टर - ट्रॉली",
         badgeTractorRec: "अनुशंसित",
         badgeTruckRec: "थोक मात्रा के लिए",
         trolleyNote: "क्षमता: २,५०० - ३,००० ईंटें प्रति चक्कर। खेत, संकरे रास्ते और आवासीय नींव के लिए उत्तम।",
-        fleetTruck: "🚛 बड़ा डंपर / ट्रक",
+        fleetTruck: "बड़ा डंपर / ट्रक",
         truckNote: "क्षमता: ६,००० - ८,००० ईंटें प्रति चक्कर। बड़ी बाउंड्री वॉल, गोदाम और तेज अनलोडिंग के लिए।",
         tripWord: "चक्कर",
         tripsWord: "चक्कर",
         testiSubTag: "ग्राहक प्रतिक्रिया और विश्वास",
         testiTitle: "स्थानीय बिल्डरों और ठेकेदारों का भरोसा",
         testiSub: "बनासकांठा, थराद, धानेरा और वाव क्षेत्र में अनुभवी निर्माणकर्ताओं के विचार",
-        testiVer: "✓ सत्यापित ग्राहक",
+        testiVer: "सत्यापित ग्राहक",
         testiText1: '"शिवशक्ति की हाइड्रोलिक सीमेंट ईंटों के किनारे और माप एकदम सटीक होते हैं। चिनाई में प्लास्टर का 25% सीमेंट बचता है और दीवार बिल्कुल सीधी बनती है।"',
         testiAuthor1: "प्रवीणभाई पटेल",
         testiRole1: "बिल्डिंग ठेकेदार, थराद",
@@ -2075,15 +2282,15 @@
         locOfficeTitle: "ऑफिस:",
         locPartnersTitle: "पार्टनर:",
         mapText: "राह - धानेरा हाईवे, हनुमान डेयरी के पास, मु.पो. राह, थराद",
-        mapBtn: "🗺️ गूगल मैप पर रास्ता देखें",
+        mapBtn: "गूगल मैप पर रास्ता देखें",
         footerBrand: "शिवशक्ति ब्रिक्स & ब्लॉक",
         footerText: "राह - धानेरा हाईवे, ता. थराद (जि. बनासकांठा) • संपर्क: +91 97371 17981",
-        mobileCall: "📞 कॉल: 97371 17981",
-        mobileWa: "💬 WhatsApp"
+        mobileCall: "कॉल: 97371 17981",
+        mobileWa: "WhatsApp"
       },
       en: {
-        topAddress: "📍 Rah - Dhanera Highway, Beside Hanuman Dairy, Rah, Taluka Tharad, Dist. Banaskantha - 385310",
-        topOffice: "📞 Office: +91 97371 17981",
+        topAddress: "Rah - Dhanera Highway, Beside Hanuman Dairy, Rah, Taluka Tharad, Dist. Banaskantha - 385310",
+        topOffice: "Office: +91 97371 17981",
         brandTitle: "Shivshakti Bricks & Block",
         brandSub: "SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)",
         navProducts: "Our Products",
@@ -2093,14 +2300,14 @@
         navContacts: "Contact",
         navLocation: "Location",
         navOrderBtn: "Order Now",
-        plantLabel: "🏭 Plant:",
+        plantLabel: "Plant:",
         plantAddress: "Rah - Dhanera Highway, Beside Hanuman Dairy, Rah, Taluka Tharad, Dist. Banaskantha - 385310",
-        heroBadge: "🌟 Trusted & High-Strength Quality",
+        heroBadge: "Trusted & High-Strength Quality",
         heroHeading: "Build Stronger Foundations With <span class='highlight'>Shivshakti Bricks & Block</span>",
         heroQuote: '"All sizes of bricks made from cement, sand, gravel & hydraulic pressure, as well as premium red kiln bricks."',
         heroLead: "High compressive strength, exact dimensions, and wholesale rates direct from the manufacturing plant. Fast fleet vehicle delivery across Tharad, Dhanera, Vav, and all of Banaskantha.",
-        heroWhatsApp: "💬 Order on WhatsApp",
-        heroCall: "📞 Office: +91 97371 17981",
+        heroWhatsApp: "Order on WhatsApp",
+        heroCall: "Office: +91 97371 17981",
         cardTitle: "Direct Order Inquiries",
         cardSub: "Call any partner directly to confirm delivery and rates",
         p1Name: "Gautambhai P. Prajapati",
@@ -2146,20 +2353,20 @@
         lblLoc: "Delivery Location / Site",
         calcEst: "Estimated Total",
         calcNote: "*Freight charges depend on delivery distance.",
-        calcSendBtn: "💬 Send Order Inquiry via WhatsApp",
-        fleetHeader: "🚚 Fleet Logistics & Vehicle Trip Planner",
-        fleetTractor: "🚜 Tractor - Trolley",
+        calcSendBtn: "Send Order Inquiry via WhatsApp",
+        fleetHeader: "Fleet Logistics & Vehicle Trip Planner",
+        fleetTractor: "Tractor - Trolley",
         badgeTractorRec: "Recommended",
         badgeTruckRec: "For Bulk Loads",
         trolleyNote: "Capacity: 2,500 - 3,000 bricks per trip. Best for rural farms, narrow roads, and home sites.",
-        fleetTruck: "🚛 Heavy Truck / Dumper",
+        fleetTruck: "Heavy Truck / Dumper",
         truckNote: "Capacity: 6,000 - 8,000 bricks per trip. Ideal for boundary walls, commercial builds, and quick unloading.",
         tripWord: "Trip",
         tripsWord: "Trips",
         testiSubTag: "Builder Trust & Reviews",
         testiTitle: "Trusted by Local Builders & Contractors",
         testiSub: "What contractors across Banaskantha, Tharad, Dhanera, and Vav say about our quality",
-        testiVer: "✓ Verified Buyer",
+        testiVer: "Verified Buyer",
         testiText1: '"Shivshakti hydraulic cement bricks have razor-sharp 90° edges and uniform size. We save up to 25% plaster cement on every wall with zero curvature."',
         testiAuthor1: "Pravinbhai Patel",
         testiRole1: "Building Contractor, Tharad",
@@ -2175,11 +2382,11 @@
         locOfficeTitle: "Office:",
         locPartnersTitle: "Partners:",
         mapText: "Rah - Dhanera Highway, Near Hanuman Dairy, Rah, Tharad",
-        mapBtn: "🗺️ Open on Google Maps",
+        mapBtn: "Open on Google Maps",
         footerBrand: "Shivshakti Bricks & Block",
         footerText: "Rah - Dhanera Highway, Taluka Tharad (Dist. Banaskantha) • Contact: +91 97371 17981",
-        mobileCall: "📞 Call: 97371 17981",
-        mobileWa: "💬 WhatsApp"
+        mobileCall: "Call: 97371 17981",
+        mobileWa: "WhatsApp"
       }
     };
 
@@ -2236,7 +2443,44 @@
     }
 
     function onDirectQtyInput() {
+      const val = parseInt(document.getElementById('brickQty').value) || 0;
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.innerText.replace(/,/g, '')) === val);
+      });
       calcTotal();
+    }
+
+    function setPresetQty(qty) {
+      document.getElementById('brickQty').value = qty;
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.innerText.replace(/,/g, '')) === qty);
+      });
+      calcTotal();
+    }
+
+    function copyAddress(btn) {
+      const addr = document.getElementById('locPlantFull').innerText;
+      function showSuccess() {
+        const span = btn.querySelector('.copy-text');
+        if (!span) return;
+        const orig = span.innerText;
+        span.innerText = currentLang === 'gu' ? 'કોપી થઈ ગયું!' : (currentLang === 'hi' ? 'कॉपी हो गया!' : 'Copied!');
+        setTimeout(() => { span.innerText = orig; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(showSuccess).catch(fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        const ta = document.createElement('textarea');
+        ta.value = addr;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showSuccess();
+      }
     }
 
     function onBrickOrWallChange() {
