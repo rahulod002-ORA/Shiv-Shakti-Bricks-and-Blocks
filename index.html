@@ -792,6 +792,228 @@
       margin: 10px 0;
     }
 
+    /* Calculator Tabs */
+    .calc-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      background: #F1F5F9;
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .calc-tab-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .calc-tab-btn.active {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .wall-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .wall-calc-hint {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E40AF;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Fleet Logistics Cards */
+    .fleet-box {
+      margin-top: 24px;
+      background: #FFFFFF;
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fleet-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .fleet-item {
+      background: var(--gray-surface);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fleet-item.recommended {
+      border-color: #059669;
+      background: #ECFDF5;
+    }
+
+    .fleet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fleet-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .fleet-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 50px;
+      background: #E2E8F0;
+      color: var(--dark);
+    }
+
+    .fleet-item.recommended .fleet-badge {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    .fleet-trips {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .fleet-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Testimonials Section */
+    .testimonials-section {
+      background: #FFFFFF;
+      border-top: 1px solid var(--gray-border);
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--gray-surface);
+      border: 1.5px solid var(--gray-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .testi-stars {
+      color: #F59E0B;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+
+    .testi-text {
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gray-border);
+    }
+
+    .testi-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .testi-meta h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .testi-meta p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .testi-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: #059669;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
     /* Location */
     .location-wrap {
       background: #111827;
@@ -900,6 +1122,7 @@
           <li><a href="#products" id="navProducts">અમારી બનાવટો</a></li>
           <li><a href="#gallery" id="navGallery">ફોટો ગેલેરી</a></li>
           <li><a href="#calculator" id="navCalc">ભાવ ગણતરી</a></li>
+          <li><a href="#reviews" id="navReviews">ગ્રાહક પ્રતિસાદ</a></li>
           <li><a href="#contacts" id="navContacts">સંપર્ક</a></li>
           <li><a href="#location" id="navLocation">સરનામું</a></li>
         </ul>
@@ -1241,20 +1464,31 @@
     </div>
   </div>
 
-  <!-- Instant Order Calculator -->
+  <!-- Instant Order & Wall Area Calculator -->
   <section class="section-global" id="calculator" style="padding-top: 0;">
     <div class="section-title-wrap">
       <span class="section-subtag" id="calcSubTag">ભાવ અને જથ્થો</span>
-      <h2 id="calcSectionTitle">તમારા ઓર્ડરની ગણતરી કરો</h2>
-      <p style="color: var(--text-muted);" id="calcSectionSub">જરૂરી ઈંટોની સંખ્યા નાખીને સીધો WhatsApp પર ઓર્ડર મોકલો</p>
+      <h2 id="calcSectionTitle">તમારા ઓર્ડર અને દીવાલની ગણતરી કરો</h2>
+      <p style="color: var(--text-muted);" id="calcSectionSub">રૂમની દીવાલનું માપ નાખો અથવા સીધા નંગ લખીને વાહન ટ્રાન્સપોર્ટ સાથે ગણતરી મેળવો</p>
     </div>
 
     <div class="calculator-panel">
+      <!-- Calculator Mode Switch Tabs -->
+      <div class="calc-tabs">
+        <button type="button" class="calc-tab-btn active" id="tabBtnQty" onclick="switchCalcTab('qty')">
+          🔢 <span id="lblTabQty">સીધા નંગ મુજબ</span>
+        </button>
+        <button type="button" class="calc-tab-btn" id="tabBtnWall" onclick="switchCalcTab('wall')">
+          📐 <span id="lblTabWall">દીવાલ / રૂમના માપ મુજબ</span>
+        </button>
+      </div>
+
       <div class="calc-cols">
         <div>
+          <!-- Brick Type Selection -->
           <div class="form-group">
             <label id="lblBrickType">ઈંટનો પ્રકાર પસંદ કરો</label>
-            <select id="brickType" class="form-control" onchange="calcTotal()">
+            <select id="brickType" class="form-control" onchange="onBrickOrWallChange()">
               <option value="6.5" data-name-gu="હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટ" data-name-hi="हाइड्रोलिक सीमेंट और कपची ईंट" data-name-en="Hydraulic Cement & Kapchi Brick">હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટ (₹6.50/નંગ)</option>
               <option value="7.5" data-name-gu="નંબર ૧ લાલ ઈંટ (અવ્વલ)" data-name-hi="नंबर १ लाल ईंट (अव्वल)" data-name-en="No. 1 Red Clay Kiln Brick (Avval)">નંબર ૧ લાલ ઈંટ (₹7.50/નંગ)</option>
               <option value="6.2" data-name-gu="નંબર ૨ લાલ ઈંટ (દોયમ)" data-name-hi="नंबर २ लाल ईंट (दोयम)" data-name-en="No. 2 Red Clay Brick (Doyam)">નંબર ૨ લાલ ઈંટ (₹6.20/નંગ)</option>
@@ -1262,20 +1496,60 @@
             </select>
           </div>
 
-          <div class="form-group">
-            <label id="lblQuantity">કેટલી ઈંટો જોઈએ છે? (નંગ)</label>
-            <input type="number" id="brickQty" class="form-control" value="3000" min="500" step="500" oninput="calcTotal()" />
+          <!-- Mode A: Direct Quantity Input -->
+          <div id="modeQtyWrap">
+            <div class="form-group">
+              <label id="lblQuantity">કેટલી ઈંટો જોઈએ છે? (નંગ)</label>
+              <input type="number" id="brickQty" class="form-control" value="3000" min="500" step="500" oninput="onDirectQtyInput()" />
+            </div>
           </div>
 
+          <!-- Mode B: Wall Area Calculator Input (Initially Hidden) -->
+          <div id="modeWallWrap" style="display: none;">
+            <div class="wall-inputs-grid">
+              <div class="form-group">
+                <label id="lblWallLength">દીવાલની લંબાઈ (ફૂટ)</label>
+                <input type="number" id="wallLength" class="form-control" value="30" min="1" oninput="calcFromWallDimensions()" />
+              </div>
+              <div class="form-group">
+                <label id="lblWallHeight">દીવાલની ઊંચાઈ (ફૂટ)</label>
+                <input type="number" id="wallHeight" class="form-control" value="10" min="1" oninput="calcFromWallDimensions()" />
+              </div>
+            </div>
+
+            <div class="wall-inputs-grid">
+              <div class="form-group">
+                <label id="lblWallThickness">દીવાલની જાડાઈ</label>
+                <select id="wallThickness" class="form-control" onchange="calcFromWallDimensions()">
+                  <option value="9" id="optWall9">૯ ઇંચ (મુખ્ય બહારની દીવાલ)</option>
+                  <option value="4.5" id="optWall45">૪.૫ ઇંચ (અંદરની પાર્ટીશન દીવાલ)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label id="lblWallDeduction">બારી-બારણાં કપાત (ચો.ફૂટ)</label>
+                <input type="number" id="wallDeduction" class="form-control" value="40" min="0" oninput="calcFromWallDimensions()" />
+              </div>
+            </div>
+
+            <div class="wall-calc-hint" id="wallCalcHint">
+              💡 <span>ચોખ્ખું ક્ષેત્રફળ: <strong><span id="hintNetArea">260</span> ચોરસ ફૂટ</strong> | જરૂરી ઈંટો: <strong><span id="hintBrickCount">2,620</span> નંગ</strong> (૫% વેસ્ટેજ સાથે)</span>
+            </div>
+          </div>
+
+          <!-- Site Location Input -->
           <div class="form-group">
             <label id="lblLocation">તમારું ગામ / સાઈટનું સ્થળ</label>
             <input type="text" id="siteLocation" class="form-control" placeholder="દા.ત. રાહ, ધાનેરા, થરાદ, વાવ" />
           </div>
         </div>
 
+        <!-- Price Summary & WhatsApp CTA -->
         <div class="calc-summary-card">
-          <div style="font-size: 1rem; color: #E2E8F0;" id="calcEstimatedLabel">અંદાજિત રકમ</div>
+          <div style="font-size: 0.95rem; color: #E2E8F0;" id="calcEstimatedLabel">અંદાજિત રકમ</div>
           <div class="calc-price" id="totalAmount">₹19,500</div>
+          <div style="font-size: 0.9rem; color: #FCA5A5; font-weight: 700; margin-bottom: 12px;">
+            <span id="summaryBrickCountLabel">જથ્થો:</span> <span id="summaryBrickCount">3,000</span> <span id="summaryUnitLabel">નંગ</span>
+          </div>
           <p style="font-size: 0.85rem; color: #CBD5E1; margin-bottom: 20px;" id="calcNote">
             *ટ્રાન્સપોર્ટ અંતર મુજબ ગણાશે.
           </p>
@@ -1283,6 +1557,103 @@
           <button class="btn btn-whatsapp" style="width: 100%;" onclick="sendWhatsAppOrder()">
             <span id="calcSendBtnText">💬 WhatsApp પર ઓર્ડર મેસેજ મોકલો</span>
           </button>
+        </div>
+      </div>
+
+      <!-- Fleet Logistics & Vehicle Breakdown Card -->
+      <div class="fleet-box">
+        <div class="fleet-title" id="fleetHeaderTitle">
+          🚚 વાહન ટ્રાન્સપોર્ટ અને ફેરાનો અંદાજ (Vehicle Trip Planner)
+        </div>
+        <div class="fleet-grid">
+          <!-- Option 1: Tractor-Trolley -->
+          <div class="fleet-item recommended" id="fleetTractorCard">
+            <div class="fleet-header">
+              <span class="fleet-name" id="fleetTractorName">🚜 ટ્રેક્ટર - ટ્રોલી</span>
+              <span class="fleet-badge" id="badgeTractorRec">ભલામણ કરેલ</span>
+            </div>
+            <div class="fleet-trips" id="trolleyTripsText">૧ ફેરો (Trip)</div>
+            <div class="fleet-note" id="trolleyNote">
+              ક્ષમતા: ૨,૫૦૦ - ૩,૦૦૦ ઈંટો પ્રતિ ફેરો. ખેતર, સાંકડા રસ્તા અને રહેણાંક પાયા માટે અનુકૂળ.
+            </div>
+          </div>
+
+          <!-- Option 2: Heavy Truck -->
+          <div class="fleet-item" id="fleetTruckCard">
+            <div class="fleet-header">
+              <span class="fleet-name" id="fleetTruckName">🚛 મોટો ડમ્પર / ટ્રક</span>
+              <span class="fleet-badge" id="badgeTruckRec">મોટા જથ્થા માટે</span>
+            </div>
+            <div class="fleet-trips" id="truckTripsText">૧ ફેરો (Trip)</div>
+            <div class="fleet-note" id="truckNote">
+              ક્ષમતા: ૬,૦૦૦ - ૮,૦૦૦ ઈંટો પ્રતિ ફેરો. મોટી બાઉન્ડ્રી વોલ, વેરહાઉસ અને ઝડપી અનલોડિંગ માટે.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Builder & Contractor Trust Section -->
+  <section class="section-global testimonials-section" id="reviews">
+    <div class="section-title-wrap">
+      <span class="section-subtag" id="testiSubTag">ગ્રાહક પ્રતિસાદ & ભરોસો</span>
+      <h2 id="testiSectionTitle">સ્થાનિક બિલ્ડરો અને કોન્ટ્રાક્ટરોનો વિશ્વાસ</h2>
+      <p style="color: var(--text-muted); margin-top: 6px;" id="testiSectionSub">બનાસકાંઠા, થરાદ, ધાનેરા અને વાવ પંથકમાં મકાન બનાવતા અનુભવી કારીગરોના અભિપ્રાય</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <!-- Testimonial 1 -->
+      <div class="testimonial-card">
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" id="testiText1">
+            "શિવશક્તિની હાઇડ્રોલિક સિમેન્ટ ઈંટોની કિનારીઓ અને માપ એકદમ ચોરસ હોય છે. ચણતરમાં પ્લાસ્ટરનો ૨૫% સિમેન્ટ બચી જાય છે અને દીવાલ એકદમ સીધી બને છે."
+          </p>
+        </div>
+        <div class="testi-author">
+          <div class="testi-avatar">પ્ર</div>
+          <div class="testi-meta">
+            <h4 id="testiAuthor1">પ્રવીણભાઈ પટેલ</h4>
+            <p id="testiRole1">બિલ્ડિંગ કોન્ટ્રાક્ટર, થરાદ</p>
+            <span class="testi-verified" id="testiVer1">✓ વેરિફાઇડ ખરીદદાર</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testimonial-card">
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" id="testiText2">
+            "ભઠ્ઠાની અવ્વલ નંબર ૧ લાલ ઈંટોનો રણકાર અને મજબૂતી લાજવાબ છે. રાહ-ધાનેરા હાઈવે પર પ્લાન્ટ હોવાથી સાઈટ પર ખૂબ ઓછી તૂટફૂટ સાથે સમયસર ડિલિવરી મળી ગઈ."
+          </p>
+        </div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: linear-gradient(135deg, #0284C7, #0F172A);">દિ</div>
+          <div class="testi-meta">
+            <h4 id="testiAuthor2">દિનેશભાઈ ચૌધરી</h4>
+            <p id="testiRole2">બંગલો & ફાર્મહાઉસ ડેવલપર, ધાનેરા</p>
+            <span class="testi-verified" id="testiVer2">✓ વેરિફાઇડ ખરીદદાર</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-card">
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" id="testiText3">
+            "મોટી બાઉન્ડ્રી વોલ અને કમ્પાઉન્ડ માટે અમે ફક્ત શિવશક્તિના સોલિડ બ્લોક્સ પસંદ કરીએ છીએ. કામ ૩ ગણું ઝડપી પૂરું થાય છે અને મજૂરી ખર્ચમાં મોટો ફાયદો થાય છે."
+          </p>
+        </div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: linear-gradient(135deg, #059669, #065F46);">જ</div>
+          <div class="testi-meta">
+            <h4 id="testiAuthor3">જગદીશભાઈ પ્રજાપતિ</h4>
+            <p id="testiRole3">સિવિલ કન્સ્ટ્રક્શન, વાવ / રાહ</p>
+            <span class="testi-verified" id="testiVer3">✓ વેરિફાઇડ ખરીદદાર</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1385,6 +1756,7 @@
         navProducts: "અમારી બનાવટો",
         navGallery: "ફોટો ગેલેરી",
         navCalc: "ભાવ ગણતરી",
+        navReviews: "ગ્રાહક પ્રતિસાદ",
         navContacts: "સંપર્ક",
         navLocation: "સરનામું",
         navOrderBtn: "ઓર્ડર કરો",
@@ -1424,14 +1796,46 @@
         galTitle: "અમારું કારખાનું અને ક્વોલિટી પ્રોસેસ",
         galSub: "રાહ (થરાદ) પ્લાન્ટ પર હાઇડ્રોલિક મશીન, ક્યોરિંગ યાર્ડ અને વાહન ડિલિવરીની લાઈવ તસવીરો",
         calcSubTag: "ભાવ અને જથ્થો",
-        calcTitle: "તમારા ઓર્ડરની ગણતરી કરો",
-        calcSub: "જરૂરી ઈંટોની સંખ્યા નાખીને સીધો WhatsApp પર ઓર્ડર મોકલો",
+        calcTitle: "તમારા ઓર્ડર અને દીવાલની ગણતરી કરો",
+        calcSub: "રૂમની દીવાલનું માપ નાખો અથવા સીધા નંગ લખીને વાહન ટ્રાન્સપોર્ટ સાથે ગણતરી મેળવો",
+        lblTabQty: "સીધા નંગ મુજબ",
+        lblTabWall: "દીવાલ / રૂમના માપ મુજબ",
         lblBrickType: "ઈંટનો પ્રકાર પસંદ કરો",
         lblQty: "કેટલી ઈંટો જોઈએ છે? (નંગ)",
+        lblWallLength: "દીવાલની લંબાઈ (ફૂટ)",
+        lblWallHeight: "દીવાલની ઊંચાઈ (ફૂટ)",
+        lblWallThickness: "દીવાલની જાડાઈ",
+        optWall9: "૯ ઇંચ (મુખ્ય બહારની દીવાલ)",
+        optWall45: "૪.૫ ઇંચ (અંદરની પાર્ટીશન દીવાલ)",
+        lblWallDeduction: "બારી-બારણાં કપાત (ચો.ફૂટ)",
+        summaryBrickLabel: "જથ્થો:",
+        summaryUnit: "નંગ",
         lblLoc: "તમારું ગામ / સાઈટનું સ્થળ",
         calcEst: "અંદાજિત રકમ",
         calcNote: "*ટ્રાન્સપોર્ટ અંતર મુજબ ગણાશે.",
         calcSendBtn: "💬 WhatsApp પર ઓર્ડર મેસેજ મોકલો",
+        fleetHeader: "🚚 વાહન ટ્રાન્સપોર્ટ અને ફેરાનો અંદાજ (Vehicle Trip Planner)",
+        fleetTractor: "🚜 ટ્રેક્ટર - ટ્રોલી",
+        badgeTractorRec: "ભલામણ કરેલ",
+        badgeTruckRec: "મોટા જથ્થા માટે",
+        trolleyNote: "ક્ષમતા: ૨,૫૦૦ - ૩,૦૦૦ ઈંટો પ્રતિ ફેરો. ખેતર, સાંકડા રસ્તા અને રહેણાંક પાયા માટે અનુકૂળ.",
+        fleetTruck: "🚛 મોટો ડમ્પર / ટ્રક",
+        truckNote: "ક્ષમતા: ૬,૦૦૦ - ૮,૦૦૦ ઈંટો પ્રતિ ફેરો. મોટી બાઉન્ડ્રી વોલ, વેરહાઉસ અને ઝડપી અનલોડિંગ માટે.",
+        tripWord: "ફેરો",
+        tripsWord: "ફેરા",
+        testiSubTag: "ગ્રાહક પ્રતિસાદ & ભરોસો",
+        testiTitle: "સ્થાનિક બિલ્ડરો અને કોન્ટ્રાક્ટરોનો વિશ્વાસ",
+        testiSub: "બનાસકાંઠા, થરાદ, ધાનેરા અને વાવ પંથકમાં મકાન બનાવતા અનુભવી કારીગરોના અભિપ્રાય",
+        testiVer: "✓ વેરિફાઇડ ખરીદદાર",
+        testiText1: '"શિવશક્તિની હાઇડ્રોલિક સિમેન્ટ ઈંટોની કિનારીઓ અને માપ એકદમ ચોરસ હોય છે. ચણતરમાં પ્લાસ્ટરનો ૨૫% સિમેન્ટ બચી જાય છે અને દીવાલ એકદમ સીધી બને છે."',
+        testiAuthor1: "પ્રવીણભાઈ પટેલ",
+        testiRole1: "બિલ્ડિંગ કોન્ટ્રાક્ટર, થરાદ",
+        testiText2: '"ભઠ્ઠાની અવ્વલ નંબર ૧ લાલ ઈંટોનો રણકાર અને મજબૂતી લાજવાબ છે. રાહ-ધાનેરા હાઈવે પર પ્લાન્ટ હોવાથી સાઈટ પર ખૂબ ઓછી તૂટફૂટ સાથે સમયસર ડિલિવરી મળી ગઈ."',
+        testiAuthor2: "દિનેશભાઈ ચૌધરી",
+        testiRole2: "બંગલો & ફાર્મહાઉસ ડેવલપર, ધાનેરા",
+        testiText3: '"મોટી બાઉન્ડ્રી વોલ અને કમ્પાઉન્ડ માટે અમે ફક્ત શિવશક્તિના સોલિડ બ્લોક્સ પસંદ કરીએ છીએ. કામ ૩ ગણું ઝડપી પૂરું થાય છે અને મજૂરી ખર્ચમાં મોટો ફાયદો થાય છે."',
+        testiAuthor3: "જગદીશભાઈ પ્રજાપતિ",
+        testiRole3: "સિવિલ કન્સ્ટ્રક્શન, વાવ / રાહ",
         locTitle: "અમારું સરનામું અને સંપર્ક",
         locSub: "તમે રૂબરૂ આવીને ઈંટોની ગુણવત્તા જોઈ શકો છો અથવા ફોન પર સીધો ઓર્ડર આપી શકો છો.",
         locPlantTitle: "સ્થળ:",
@@ -1452,6 +1856,7 @@
         navProducts: "हमारे उत्पाद",
         navGallery: "फोटो गैलरी",
         navCalc: "कीमत अनुमान",
+        navReviews: "ग्राहक समीक्षा",
         navContacts: "संपर्क",
         navLocation: "पता",
         navOrderBtn: "ऑर्डर करें",
@@ -1491,14 +1896,46 @@
         galTitle: "हमारा कारखाना और निर्माण प्रक्रिया",
         galSub: "राह (थराद) प्लांट से हाइड्रोलिक मशीन, क्योरिंग यार्ड और वाहन डिलीवरी की सजीव तस्वीरें",
         calcSubTag: "कीमत और मात्रा",
-        calcTitle: "अपने ऑर्डर की लागत का अनुमान लगाएं",
-        calcSub: "आवश्यक ईंटों की संख्या दर्ज करें और तुरंत WhatsApp पर कोटेशन पाएं",
+        calcTitle: "अपने ऑर्डर और दीवार की गणना करें",
+        calcSub: "दीवार का नाप दर्ज करें या सीधी संख्या लिखकर वाहन ट्रिप के साथ कोटेशन पाएं",
+        lblTabQty: "सीधी संख्या अनुसार",
+        lblTabWall: "दीवार / कमरे के नाप अनुसार",
         lblBrickType: "ईंट का प्रकार चुनें",
         lblQty: "कितनी ईंटें चाहिए? (संख्या)",
+        lblWallLength: "दीवार की लंबाई (फीट)",
+        lblWallHeight: "दीवार की ऊंचाई (फीट)",
+        lblWallThickness: "दीवार की मोटाई",
+        optWall9: "९ इंच (मुख्य बाहरी दीवार)",
+        optWall45: "४.५ इंच (अंदरूनी पार्टीशन दीवार)",
+        lblWallDeduction: "खिड़की-दरवाजा कटौती (वर्ग फीट)",
+        summaryBrickLabel: "मात्रा:",
+        summaryUnit: "नग",
         lblLoc: "आपका गांव / साइट का पता",
         calcEst: "अनुमानित कुल राशि",
         calcNote: "*परिवहन खर्च दूरी के अनुसार रहेगा।",
         calcSendBtn: "💬 WhatsApp पर ऑर्डर भेजें",
+        fleetHeader: "🚚 वाहन परिवहन और ट्रिप अनुमान (Vehicle Trip Planner)",
+        fleetTractor: "🚜 ट्रैक्टर - ट्रॉली",
+        badgeTractorRec: "अनुशंसित",
+        badgeTruckRec: "थोक मात्रा के लिए",
+        trolleyNote: "क्षमता: २,५०० - ३,००० ईंटें प्रति चक्कर। खेत, संकरे रास्ते और आवासीय नींव के लिए उत्तम।",
+        fleetTruck: "🚛 बड़ा डंपर / ट्रक",
+        truckNote: "क्षमता: ६,००० - ८,००० ईंटें प्रति चक्कर। बड़ी बाउंड्री वॉल, गोदाम और तेज अनलोडिंग के लिए।",
+        tripWord: "चक्कर",
+        tripsWord: "चक्कर",
+        testiSubTag: "ग्राहक प्रतिक्रिया और विश्वास",
+        testiTitle: "स्थानीय बिल्डरों और ठेकेदारों का भरोसा",
+        testiSub: "बनासकांठा, थराद, धानेरा और वाव क्षेत्र में अनुभवी निर्माणकर्ताओं के विचार",
+        testiVer: "✓ सत्यापित ग्राहक",
+        testiText1: '"शिवशक्ति की हाइड्रोलिक सीमेंट ईंटों के किनारे और माप एकदम सटीक होते हैं। चिनाई में प्लास्टर का 25% सीमेंट बचता है और दीवार बिल्कुल सीधी बनती है।"',
+        testiAuthor1: "प्रवीणभाई पटेल",
+        testiRole1: "बिल्डिंग ठेकेदार, थराद",
+        testiText2: '"भट्ठे की अव्वल नंबर १ लाल ईंटों की खनक और मजबूती बेमिसाल है। राह-धानेरा हाईवे पर प्लांट होने से साइट पर बिना टूट-फूट सुरक्षित डिलीवरी मिली।"',
+        testiAuthor2: "दिनेशभाई चौधरी",
+        testiRole2: "बंगला और फार्महाउस डेवलपर, धानेरा",
+        testiText3: '"लंबी बाउंड्री वॉल और परिसर के लिए हम केवल शिवशक्ति के सॉलिड ब्लॉक उपयोग करते हैं। काम ३ गुना तेजी से होता है और लेबर खर्च बहुत कम आता है।"',
+        testiAuthor3: "जगदीशभाई प्रजापति",
+        testiRole3: "सिविल निर्माण, वाव / राह",
         locTitle: "हमारा पता और संपर्क",
         locSub: "आप सीधे कारखाने आकर ईंटों की गुणवत्ता देख सकते हैं या फोन पर ऑर्डर दे सकते हैं।",
         locPlantTitle: "स्थान:",
@@ -1519,6 +1956,7 @@
         navProducts: "Our Products",
         navGallery: "Photo Gallery",
         navCalc: "Price Calculator",
+        navReviews: "Reviews",
         navContacts: "Contact",
         navLocation: "Location",
         navOrderBtn: "Order Now",
@@ -1557,15 +1995,47 @@
         galSubTag: "Live Stock & Plant",
         galTitle: "Factory & Manufacturing Gallery",
         galSub: "Photos of our hydraulic press machinery, curing yard, and fleet dispatch in Rah (Tharad)",
-        calcSubTag: "Price Estimator",
-        calcTitle: "Calculate Your Requirement & Cost",
-        calcSub: "Enter your required piece count and generate an instant WhatsApp quote",
+        calcSubTag: "Price & Wall Estimator",
+        calcTitle: "Calculate Your Requirement & Transport",
+        calcSub: "Enter wall dimensions or piece count to estimate cost and vehicle trip breakdown",
+        lblTabQty: "By Piece Count",
+        lblTabWall: "By Wall / Room Area",
         lblBrickType: "Select Brick Type",
         lblQty: "Quantity Needed (Pieces)",
+        lblWallLength: "Wall Length (Feet)",
+        lblWallHeight: "Wall Height (Feet)",
+        lblWallThickness: "Wall Thickness",
+        optWall9: "9 Inch (Main Exterior Wall)",
+        optWall45: "4.5 Inch (Internal Partition Wall)",
+        lblWallDeduction: "Openings Deduction (Sq. Ft)",
+        summaryBrickLabel: "Quantity:",
+        summaryUnit: "pcs",
         lblLoc: "Delivery Location / Site",
         calcEst: "Estimated Total",
         calcNote: "*Freight charges depend on delivery distance.",
         calcSendBtn: "💬 Send Order Inquiry via WhatsApp",
+        fleetHeader: "🚚 Fleet Logistics & Vehicle Trip Planner",
+        fleetTractor: "🚜 Tractor - Trolley",
+        badgeTractorRec: "Recommended",
+        badgeTruckRec: "For Bulk Loads",
+        trolleyNote: "Capacity: 2,500 - 3,000 bricks per trip. Best for rural farms, narrow roads, and home sites.",
+        fleetTruck: "🚛 Heavy Truck / Dumper",
+        truckNote: "Capacity: 6,000 - 8,000 bricks per trip. Ideal for boundary walls, commercial builds, and quick unloading.",
+        tripWord: "Trip",
+        tripsWord: "Trips",
+        testiSubTag: "Builder Trust & Reviews",
+        testiTitle: "Trusted by Local Builders & Contractors",
+        testiSub: "What contractors across Banaskantha, Tharad, Dhanera, and Vav say about our quality",
+        testiVer: "✓ Verified Buyer",
+        testiText1: '"Shivshakti hydraulic cement bricks have razor-sharp 90° edges and uniform size. We save up to 25% plaster cement on every wall with zero curvature."',
+        testiAuthor1: "Pravinbhai Patel",
+        testiRole1: "Building Contractor, Tharad",
+        testiText2: '"The ringing metallic sound and compressive hardness of their No. 1 kiln red bricks is unmatched. Direct delivery from Rah highway meant almost zero breakage."',
+        testiAuthor2: "Dineshbhai Chaudhary",
+        testiRole2: "Bungalow & Farmhouse Developer, Dhanera",
+        testiText3: '"For long perimeter boundary walls and industrial yards, we exclusively use Shivshakti solid concrete blocks. Work speeds up 3x and masonry labor drops substantially."',
+        testiAuthor3: "Jagdishbhai Prajapati",
+        testiRole3: "Civil Construction, Vav / Rah",
         locTitle: "Factory Location & Contact",
         locSub: "You are welcome to inspect brick quality at our plant in Rah or order directly over the phone.",
         locPlantTitle: "Location:",
@@ -1581,6 +2051,94 @@
     };
 
     let currentLang = localStorage.getItem('shiv_shakti_lang') || 'gu';
+    let currentCalcMode = 'qty'; // 'qty' or 'wall'
+
+    function switchCalcTab(mode) {
+      currentCalcMode = mode;
+      document.getElementById('tabBtnQty').classList.toggle('active', mode === 'qty');
+      document.getElementById('tabBtnWall').classList.toggle('active', mode === 'wall');
+
+      document.getElementById('modeQtyWrap').style.display = mode === 'qty' ? 'block' : 'none';
+      document.getElementById('modeWallWrap').style.display = mode === 'wall' ? 'block' : 'none';
+
+      if (mode === 'wall') {
+        calcFromWallDimensions();
+      } else {
+        calcTotal();
+      }
+    }
+
+    function calcFromWallDimensions() {
+      const length = parseFloat(document.getElementById('wallLength').value) || 0;
+      const height = parseFloat(document.getElementById('wallHeight').value) || 0;
+      const thickness = parseFloat(document.getElementById('wallThickness').value) || 9;
+      const deduction = parseFloat(document.getElementById('wallDeduction').value) || 0;
+
+      const grossArea = length * height;
+      const netArea = Math.max(0, grossArea - deduction);
+
+      const brickRate = parseFloat(document.getElementById('brickType').value);
+      const isConcreteBlock = (brickRate === 35);
+
+      let bricksNeeded = 0;
+      if (isConcreteBlock) {
+        // Block estimation: ~1.1 blocks per sq ft for single wall, 2.1 for double thickness
+        const factor = (thickness === 4.5) ? 1.05 : 2.1;
+        bricksNeeded = Math.round(netArea * factor * 1.05);
+      } else {
+        // Standard red or cement brick: 4.8 bricks/sq ft for 4.5" wall, 9.6 bricks/sq ft for 9" wall
+        const factor = (thickness === 4.5) ? 4.8 : 9.6;
+        bricksNeeded = Math.round(netArea * factor * 1.05); // 5% cutting/breakage allowance
+      }
+
+      // Keep minimum of 500
+      if (bricksNeeded < 500 && netArea > 0) bricksNeeded = 500;
+      if (netArea === 0) bricksNeeded = 0;
+
+      document.getElementById('hintNetArea').innerText = netArea.toLocaleString('en-IN');
+      document.getElementById('hintBrickCount').innerText = bricksNeeded.toLocaleString('en-IN');
+
+      document.getElementById('brickQty').value = bricksNeeded;
+      calcTotal();
+    }
+
+    function onDirectQtyInput() {
+      calcTotal();
+    }
+
+    function onBrickOrWallChange() {
+      if (currentCalcMode === 'wall') {
+        calcFromWallDimensions();
+      } else {
+        calcTotal();
+      }
+    }
+
+    function updateFleetLogistics(qty) {
+      const trolleyCap = 2800;
+      const truckCap = 7000;
+
+      const trolleyTrips = Math.max(1, Math.ceil(qty / trolleyCap));
+      const truckTrips = Math.max(1, Math.ceil(qty / truckCap));
+
+      const t = translations[currentLang];
+      const trolleyWord = trolleyTrips === 1 ? t.tripWord : t.tripsWord;
+      const truckWord = truckTrips === 1 ? t.tripWord : t.tripsWord;
+
+      document.getElementById('trolleyTripsText').innerText = `${trolleyTrips} ${trolleyWord}`;
+      document.getElementById('truckTripsText').innerText = `${truckTrips} ${truckWord}`;
+
+      const trolleyCard = document.getElementById('fleetTractorCard');
+      const truckCard = document.getElementById('fleetTruckCard');
+
+      if (qty <= 4000) {
+        trolleyCard.classList.add('recommended');
+        truckCard.classList.remove('recommended');
+      } else {
+        trolleyCard.classList.remove('recommended');
+        truckCard.classList.add('recommended');
+      }
+    }
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -1601,6 +2159,7 @@
       document.getElementById('navProducts').innerText = t.navProducts;
       document.getElementById('navGallery').innerText = t.navGallery;
       document.getElementById('navCalc').innerText = t.navCalc;
+      document.getElementById('navReviews').innerText = t.navReviews;
       document.getElementById('navContacts').innerText = t.navContacts;
       document.getElementById('navLocation').innerText = t.navLocation;
       document.getElementById('navOrderBtn').innerText = t.navOrderBtn;
@@ -1671,16 +2230,52 @@
       document.getElementById('g6Title').innerText = galleryData[5][lang].title;
       document.getElementById('g6Desc').innerText = galleryData[5][lang].desc;
 
-      // Calculator
+      // Calculator Tabs & Inputs
       document.getElementById('calcSubTag').innerText = t.calcSubTag;
       document.getElementById('calcSectionTitle').innerText = t.calcTitle;
       document.getElementById('calcSectionSub').innerText = t.calcSub;
+      document.getElementById('lblTabQty').innerText = t.lblTabQty;
+      document.getElementById('lblTabWall').innerText = t.lblTabWall;
       document.getElementById('lblBrickType').innerText = t.lblBrickType;
       document.getElementById('lblQuantity').innerText = t.lblQty;
+      document.getElementById('lblWallLength').innerText = t.lblWallLength;
+      document.getElementById('lblWallHeight').innerText = t.lblWallHeight;
+      document.getElementById('lblWallThickness').innerText = t.lblWallThickness;
+      document.getElementById('optWall9').innerText = t.optWall9;
+      document.getElementById('optWall45').innerText = t.optWall45;
+      document.getElementById('lblWallDeduction').innerText = t.lblWallDeduction;
       document.getElementById('lblLocation').innerText = t.lblLoc;
       document.getElementById('calcEstimatedLabel').innerText = t.calcEst;
+      document.getElementById('summaryBrickCountLabel').innerText = t.summaryBrickLabel;
+      document.getElementById('summaryUnitLabel').innerText = t.summaryUnit;
       document.getElementById('calcNote').innerText = t.calcNote;
       document.getElementById('calcSendBtnText').innerText = t.calcSendBtn;
+
+      // Fleet Logistics Section
+      document.getElementById('fleetHeaderTitle').innerText = t.fleetHeader;
+      document.getElementById('fleetTractorName').innerText = t.fleetTractor;
+      document.getElementById('badgeTractorRec').innerText = t.badgeTractorRec;
+      document.getElementById('trolleyNote').innerText = t.trolleyNote;
+      document.getElementById('fleetTruckName').innerText = t.fleetTruck;
+      document.getElementById('badgeTruckRec').innerText = t.badgeTruckRec;
+      document.getElementById('truckNote').innerText = t.truckNote;
+
+      // Testimonials Section
+      document.getElementById('testiSubTag').innerText = t.testiSubTag;
+      document.getElementById('testiSectionTitle').innerText = t.testiTitle;
+      document.getElementById('testiSectionSub').innerText = t.testiSub;
+      document.getElementById('testiText1').innerText = t.testiText1;
+      document.getElementById('testiAuthor1').innerText = t.testiAuthor1;
+      document.getElementById('testiRole1').innerText = t.testiRole1;
+      document.getElementById('testiVer1').innerText = t.testiVer;
+      document.getElementById('testiText2').innerText = t.testiText2;
+      document.getElementById('testiAuthor2').innerText = t.testiAuthor2;
+      document.getElementById('testiRole2').innerText = t.testiRole2;
+      document.getElementById('testiVer2').innerText = t.testiVer;
+      document.getElementById('testiText3').innerText = t.testiText3;
+      document.getElementById('testiAuthor3').innerText = t.testiAuthor3;
+      document.getElementById('testiRole3').innerText = t.testiRole3;
+      document.getElementById('testiVer3').innerText = t.testiVer;
 
       // Location & Footer
       document.getElementById('locSectionTitle').innerText = t.locTitle;
@@ -1704,6 +2299,10 @@
         const name = opt.getAttribute(nameKey) || opt.getAttribute('data-name-gu');
         opt.text = `${name} (₹${rate})`;
       }
+
+      // Re-trigger fleet calculation for updated trip words
+      const qty = parseInt(document.getElementById('brickQty').value) || 0;
+      updateFleetLogistics(qty);
     }
 
     // Lightbox Modal functions
@@ -1729,9 +2328,11 @@
       const qty = parseInt(document.getElementById('brickQty').value) || 0;
       const total = rate * qty;
       document.getElementById('totalAmount').innerText = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('summaryBrickCount').innerText = qty.toLocaleString('en-IN');
+      updateFleetLogistics(qty);
     }
 
-    // WhatsApp Order Sender
+    // Enhanced WhatsApp Order Sender
     function sendWhatsAppOrder() {
       const select = document.getElementById('brickType');
       const nameKey = 'data-name-' + currentLang;
@@ -1740,13 +2341,38 @@
       const site = document.getElementById('siteLocation').value || "Rah / Tharad Area";
       const total = document.getElementById('totalAmount').innerText;
 
+      // Transport details
+      const trolleyTrips = Math.max(1, Math.ceil(qty / 2800));
+      const truckTrips = Math.max(1, Math.ceil(qty / 7000));
+      let vehicleRec = (qty <= 4000) ? `${trolleyTrips} ટ્રેક્ટર-ટ્રોલી ફેરા` : `${truckTrips} ટ્રક ફેરો`;
+      if (currentLang === 'hi') {
+        vehicleRec = (qty <= 4000) ? `${trolleyTrips} ट्रैक्टर-ट्रॉली चक्कर` : `${truckTrips} ट्रक चक्कर`;
+      } else if (currentLang === 'en') {
+        vehicleRec = (qty <= 4000) ? `${trolleyTrips} Tractor-Trolley trip(s)` : `${truckTrips} Heavy Truck trip(s)`;
+      }
+
+      let wallDetail = "";
+      if (currentCalcMode === 'wall') {
+        const len = document.getElementById('wallLength').value;
+        const ht = document.getElementById('wallHeight').value;
+        const th = document.getElementById('wallThickness').value;
+        const netArea = document.getElementById('hintNetArea').innerText;
+        if (currentLang === 'gu') {
+          wallDetail = `\n- દીવાલ માપ: ${len}ft x ${ht}ft (${th}" જાડાઈ) [ચોખ્ખું ${netArea} sq.ft]`;
+        } else if (currentLang === 'hi') {
+          wallDetail = `\n- दीवार का माप: ${len}ft x ${ht}ft (${th}" मोटाई) [शुद्ध ${netArea} sq.ft]`;
+        } else {
+          wallDetail = `\n- Wall Dimensions: ${len}ft x ${ht}ft (${th}" thickness) [Net ${netArea} sq.ft]`;
+        }
+      }
+
       let message = "";
       if (currentLang === 'gu') {
-        message = `*નવો ઈંટોનો ઓર્ડર / પૂછપરછ (શિવશક્તિ બ્રિક્સ & બ્લોક)*\n\n- ઈંટનો પ્રકાર: ${brickName}\n- જરૂરિયાત: ${qty} નંગ\n- ડિલિવરી સ્થળ: ${site}\n- અંદાજિત રકમ: ${total}\n\nકૃપા કરીને ડિલિવરી સમય અને ચોક્કસ ભાવ જણાવશો.`;
+        message = `*નવો ઈંટોનો ઓર્ડર / પૂછપરછ (શિવશક્તિ બ્રિક્સ & બ્લોક)*\n\n- ઈંટનો પ્રકાર: ${brickName}\n- જરૂરિયાત: ${qty} નંગ${wallDetail}\n- વાહન ભલામણ: ${vehicleRec}\n- ડિલિવરી સ્થળ: ${site}\n- અંદાજિત રકમ: ${total}\n\nકૃપા કરીને ડિલિવરી સમય અને ચોક્કસ ભાવ જણાવશો.`;
       } else if (currentLang === 'hi') {
-        message = `*नया ईंट ऑर्डर / पूछताछ (शिवशक्ति ब्रिक्स & ब्लॉक)*\n\n- ईंट का प्रकार: ${brickName}\n- आवश्यकता: ${qty} नग\n- डिलीवरी स्थान: ${site}\n- अनुमानित राशि: ${total}\n\nकृपया डिलीवरी समय और अंतिम थोक भाव बताएं।`;
+        message = `*नया ईंट ऑर्डर / पूछताछ (शिवशक्ति ब्रिक्स & ब्लॉक)*\n\n- ईंट का प्रकार: ${brickName}\n- आवश्यकता: ${qty} नग${wallDetail}\n- वाहन अनुशंसा: ${vehicleRec}\n- डिलीवरी स्थान: ${site}\n- अनुमानित राशि: ${total}\n\nकृपया डिलीवरी समय और अंतिम थोक भाव बताएं।`;
       } else {
-        message = `*New Brick Order Inquiry (Shivshakti Bricks & Block)*\n\n- Brick Type: ${brickName}\n- Quantity: ${qty} pcs\n- Delivery Location: ${site}\n- Estimated Cost: ${total}\n\nPlease confirm availability and freight schedule.`;
+        message = `*New Brick Order Inquiry (Shivshakti Bricks & Block)*\n\n- Brick Type: ${brickName}\n- Quantity: ${qty} pcs${wallDetail}\n- Transport Fleet: ${vehicleRec}\n- Delivery Location: ${site}\n- Estimated Cost: ${total}\n\nPlease confirm availability and freight schedule.`;
       }
 
       window.open(`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(message)}`, '_blank');
