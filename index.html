@@ -145,12 +145,12 @@
     .nav-right-wrap {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .nav-links {
       display: flex;
-      gap: 22px;
+      gap: 20px;
       align-items: center;
       list-style: none;
     }
@@ -411,7 +411,7 @@
 
     /* Section Global */
     .section-global {
-      padding: 65px 20px;
+      padding: 70px 20px;
       max-width: 1240px;
       margin: 0 auto;
     }
@@ -436,13 +436,13 @@
 
     .section-title-wrap h2 {
       font-family: 'Outfit', sans-serif;
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       font-weight: 800;
       color: var(--dark);
       line-height: 1.25;
     }
 
-    /* Product Grid */
+    /* Product Grid & Technical Spec Cards */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -462,12 +462,12 @@
 
     .product-box:hover {
       transform: translateY(-6px);
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-lg);
       border-color: rgba(185, 28, 28, 0.4);
     }
 
     .product-img {
-      height: 200px;
+      height: 210px;
       background: #CBD5E1;
       position: relative;
       overflow: hidden;
@@ -498,7 +498,7 @@
     }
 
     .product-body {
-      padding: 22px;
+      padding: 24px;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
@@ -510,20 +510,224 @@
       margin-bottom: 8px;
     }
 
-    .feature-list {
-      list-style: none;
-      font-size: 0.9rem;
-      border-top: 1px dashed var(--gray-border);
-      padding-top: 12px;
-      margin: 14px 0 20px;
+    .product-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
     }
 
-    .feature-list li {
-      margin-bottom: 6px;
+    /* Technical Spec Table */
+    .spec-table {
+      width: 100%;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+      border-collapse: collapse;
+      background: var(--gray-surface);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--gray-border);
+    }
+
+    .spec-table tr:not(:last-child) {
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .spec-table td {
+      padding: 7px 12px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .spec-val {
+      font-weight: 700;
+      color: var(--dark);
+      text-align: right;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--gray-border);
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-pill {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .price-pill span {
+      font-size: 0.75rem;
       color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      background: var(--gray-surface);
+      border-top: 1px solid var(--gray-border);
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-border);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .gallery-thumb {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-card:hover .gallery-thumb img {
+      transform: scale(1.08);
+    }
+
+    .gallery-zoom-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--white);
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    .gallery-card-info {
+      padding: 16px 18px;
+    }
+
+    .gallery-card-info h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .gallery-card-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 10000;
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-modal.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      background: var(--white);
+      max-width: 800px;
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      position: relative;
+      animation: modalFade 0.25s ease;
+    }
+
+    @keyframes modalFade {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .lightbox-img-wrap {
+      width: 100%;
+      height: 420px;
+      background: #000;
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lightbox-body {
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--white);
+      border: none;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+
+    .lightbox-close-btn:hover {
+      background: var(--primary);
     }
 
     /* Calculator */
@@ -670,7 +874,7 @@
     <span>॥ શ્રી કુળદેવી માતાય નમઃ ॥</span>
   </div>
 
-  <!-- Top Contact -->
+  <!-- Top Contact Strip -->
   <div class="contact-strip">
     <div id="topAddressText">
       📍 રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મુ.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા
@@ -680,7 +884,7 @@
     </div>
   </div>
 
-  <!-- Header -->
+  <!-- Header & Navigation -->
   <header>
     <div class="nav-container">
       <a href="#" class="brand-logo">
@@ -693,7 +897,8 @@
 
       <div class="nav-right-wrap">
         <ul class="nav-links">
-          <li><a href="#products" id="navProducts">અમારી ઈંટો</a></li>
+          <li><a href="#products" id="navProducts">અમારી બનાવટો</a></li>
+          <li><a href="#gallery" id="navGallery">ફોટો ગેલેરી</a></li>
           <li><a href="#calculator" id="navCalc">ભાવ ગણતરી</a></li>
           <li><a href="#contacts" id="navContacts">સંપર્ક</a></li>
           <li><a href="#location" id="navLocation">સરનામું</a></li>
@@ -711,7 +916,7 @@
     </div>
   </header>
 
-  <!-- Location Strip -->
+  <!-- Location Banner Strip -->
   <div class="address-strip">
     <div class="address-strip-container">
       <div>
@@ -750,7 +955,7 @@
         </div>
       </div>
 
-      <!-- Partners Card -->
+      <!-- Partners Direct Call Card -->
       <div class="contacts-card" id="contacts">
         <div class="contacts-card-header">
           <h3 id="cardHeaderTitle">ઓર્ડર માટે સીધો સંપર્ક કરો</h3>
@@ -787,16 +992,16 @@
     </div>
   </section>
 
-  <!-- Products Section -->
+  <!-- Technical Product Catalog Section -->
   <section class="section-global" id="products">
     <div class="section-title-wrap">
-      <span class="section-subtag" id="prodSubTag">અમારી બનાવટો</span>
+      <span class="section-subtag" id="prodSubTag">ટેકનિકલ સ્પેસિફિકેશન</span>
       <h2 id="prodSectionTitle">દરેક બાંધકામ માટે તમામ પ્રકારની ઈંટો</h2>
-      <p style="color: var(--text-muted); margin-top: 6px;" id="prodSectionSub">ઘર, બંગલા, ગોડાઉન કે કમ્પાઉન્ડ દીવાલ માટે શ્રેષ્ઠ ક્વોલિટી</p>
+      <p style="color: var(--text-muted); margin-top: 6px;" id="prodSectionSub">લેબ-ટેસ્ટેડ મજબૂતી, એકસમાન માપ અને વ્યાજબી હોલસેલ રેટ</p>
     </div>
 
     <div class="products-grid">
-      <!-- 1: Hydraulic Cement Bricks -->
+      <!-- Product 1: Hydraulic Cement & Kapchi -->
       <div class="product-box">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=700&q=80" alt="હાઇડ્રોલિક પ્રેશર સિમેન્ટ ઈંટો" />
@@ -804,59 +1009,237 @@
         </div>
         <div class="product-body">
           <h3 id="p1Title">હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટો</h3>
-          <p id="p1Desc">સિમેન્ટ, રેતી, કપચીનું સપ્રમાણ મિશ્રણ અને મશીન પ્રેશરથી બનાવેલ. તમામ સાઈઝમાં ઉપલબ્ધ.</p>
-          <ul class="feature-list" id="p1List">
-            <li>✅ મજબૂત અને વજનદાર ફિનિશિંગ</li>
-            <li>✅ તમામ સ્ટાન્ડર્ડ સાઈઝ ઉપલબ્ધ</li>
-            <li>✅ પ્લાસ્ટરમાં સિમેન્ટનો ઓછો ખર્ચ</li>
-          </ul>
-          <button class="btn btn-call" style="width: 100%; margin-top: auto;" onclick="orderItem(translations[currentLang].p1Title)">
-            <span class="orderBtnText">આ ઈંટ મંગાવો</span>
-          </button>
+          <p class="product-desc" id="p1Desc">સિમેન્ટ, રેતી, કપચીનું સપ્રમાણ મિશ્રણ અને હાઇ-પ્રેશર મશીનથી બનાવેલ. તમામ સાઈઝમાં ઉપલબ્ધ.</p>
+
+          <table class="spec-table">
+            <tr>
+              <td class="spec-label" id="lblSpecP1Str">તાકાત (Strength):</td>
+              <td class="spec-val">10.5 - 12.0 N/mm²</td>
+            </tr>
+            <tr>
+              <td class="spec-label" id="lblSpecP1Size">સ્ટાન્ડર્ડ સાઈઝ:</td>
+              <td class="spec-val">9" x 4.25" x 3" & કસ્ટમ</td>
+            </tr>
+            <tr>
+              <td class="spec-label" id="lblSpecP1Savings">પ્લાસ્ટર બચત:</td>
+              <td class="spec-val">૨૫% સુધી સિમેન્ટ બચત</td>
+            </tr>
+          </table>
+
+          <div class="product-footer">
+            <div class="price-pill">₹6.50 <span>/ નંગથી</span></div>
+            <button class="btn btn-call" style="padding: 9px 18px; font-size: 0.88rem;" onclick="orderSpecificProduct(translations[currentLang].p1Title)">
+              <span class="orderBtnText">આ ઈંટ મંગાવો</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- 2: Red Bricks -->
+      <!-- Product 2: No 1 Red Clay Kiln Bricks -->
       <div class="product-box">
         <div class="product-img">
-          <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=700&q=80" alt="લાલ ઈંટો" />
+          <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=700&q=80" alt="નંબર ૧ લાલ ઈંટો" />
           <span class="product-badge" id="badgeP2">ભઠ્ઠાની લાલ ઈંટો</span>
         </div>
         <div class="product-body">
-          <h3 id="p2Title">નંબર ૧ લાલ ઈંટો (Red Bricks)</h3>
-          <p id="p2Desc">ઉચ્ચ ગુણવત્તાવાળી માટી અને ભઠ્ઠામાં યોગ્ય તાપમાને પાકેલી પરંપરાગત લાલ ઈંટો.</p>
-          <ul class="feature-list" id="p2List">
-            <li>✅ પાકી અને રણકારવાળી લાલ ઈંટ</li>
-            <li>✅ કુદરતી ઠંડક અને મજબૂતી</li>
-            <li>✅ પાયા અને દીવાલ માટે અનુકૂળ</li>
-          </ul>
-          <button class="btn btn-call" style="width: 100%; margin-top: auto;" onclick="orderItem(translations[currentLang].p2Title)">
-            <span class="orderBtnText">આ ઈંટ મંગાવો</span>
-          </button>
+          <h3 id="p2Title">નંબર ૧ લાલ ઈંટો (Avval)</h3>
+          <p class="product-desc" id="p2Desc">ઉચ્ચ ગુણવત્તાવાળી માટી અને ભઠ્ઠામાં ૧૦૦૦°C તાપમાને પાકેલી પરંપરાગત લાલ ઈંટો.</p>
+
+          <table class="spec-table">
+            <tr>
+              <td class="spec-label" id="lblSpecP2Str">તાકાત (Strength):</td>
+              <td class="spec-val">10.5+ N/mm² (અવ્વલ)</td>
+            </tr>
+            <tr>
+              <td class="spec-label" id="lblSpecP2Water">પાણી શોષણ:</td>
+              <td class="spec-val">&lt; 15% (સંપૂર્ણ પાકી)</td>
+            </tr>
+            <tr>
+              <td class="spec-label" id="lblSpecP2Sound">અવાજ:</td>
+              <td class="spec-val">તાંબા જેવો રણકાર</td>
+            </tr>
+          </table>
+
+          <div class="product-footer">
+            <div class="price-pill">₹7.50 <span>/ નંગથી</span></div>
+            <button class="btn btn-call" style="padding: 9px 18px; font-size: 0.88rem;" onclick="orderSpecificProduct(translations[currentLang].p2Title)">
+              <span class="orderBtnText">આ ઈંટ મંગાવો</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- 3: Solid Cement Blocks -->
+      <!-- Product 3: No 2 Red Clay Bricks -->
+      <div class="product-box">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1584463699042-3e33c66f281e?auto=format&fit=crop&w=700&q=80" alt="દોયમ લાલ ઈંટો" />
+          <span class="product-badge" id="badgeP3">દોયમ લાલ ઈંટ</span>
+        </div>
+        <div class="product-body">
+          <h3 id="p3Title">નંબર ૨ લાલ ઈંટો (Doyam)</h3>
+          <p class="product-desc" id="p3Desc">કમ્પાઉન્ડ દીવાલ, પાયા અને અંદરની પાર્ટીશન દીવાલ માટે સૌથી સસ્તી અને મજબૂત પસંદગી.</p>
+
+          <table class="spec-table">
+            <tr>
+              <td class="spec-label" id="lblSpecP3Str">તાકાત (Strength):</td>
+              <td class="spec-val">7.5 - 8.5 N/mm²</td>
+            </tr>
+            <tr>
+              <td class="spec-label" id="lblSpecP3Use">ઉપયોગ:</td>
+              <td class="spec-val">કમ્પાઉન્ડ & પાયો</td>
+            </tr>
+            <tr>
+              <td class="spec-label" id="lblSpecP3Rate">કિંમત:</td>
+              <td class="spec-val">ખૂબ જ કિફાયતી</td>
+            </tr>
+          </table>
+
+          <div class="product-footer">
+            <div class="price-pill">₹6.20 <span>/ નંગથી</span></div>
+            <button class="btn btn-call" style="padding: 9px 18px; font-size: 0.88rem;" onclick="orderSpecificProduct(translations[currentLang].p3Title)">
+              <span class="orderBtnText">આ ઈંટ મંગાવો</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4: Solid Concrete Blocks & Pavers -->
       <div class="product-box">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80" alt="સિમેન્ટ સોલિડ બ્લોક" />
-          <span class="product-badge" id="badgeP3">સિમેન્ટ બ્લોક</span>
+          <span class="product-badge" id="badgeP4">સોલિડ બ્લોક & પેવર</span>
         </div>
         <div class="product-body">
-          <h3 id="p3Title">સિમેન્ટ સોલિડ બ્લોક્સ</h3>
-          <p id="p3Desc">મોટી સાઈઝના ભારે સિમેન્ટ બ્લોક જેનાથી દીવાલ ઝડપથી બને છે અને સમય-મજૂરી બચે છે.</p>
-          <ul class="feature-list" id="p3List">
-            <li>✅ ઝડપી ચણતર કાર્ય</li>
-            <li>✅ કમ્પાઉન્ડ દીવાલ અને ફેક્ટરી માટે બેસ્ટ</li>
-            <li>✅ ઓછી તિરાડો અને એકસરખું માપ</li>
-          </ul>
-          <button class="btn btn-call" style="width: 100%; margin-top: auto;" onclick="orderItem(translations[currentLang].p3Title)">
-            <span class="orderBtnText">આ બ્લોક મંગાવો</span>
-          </button>
+          <h3 id="p4Title">સિમેન્ટ સોલિડ બ્લોક & પેવર</h3>
+          <p class="product-desc" id="p4Desc">મોટી સાઈઝના વજનદાર સિમેન્ટ બ્લોક્સ અને ડ્રાઈવ-વે માટે હાઇ-ડેન્સિટી પેવર ટાઇલ્સ.</p>
+
+          <table class="spec-table">
+            <tr>
+              <td class="spec-label" id="lblSpecP4Grade">ગ્રેડ:</td>
+              <td class="spec-val">M30 - M40 હેવી ડ્યુટી</td>
+            </tr>
+            <tr>
+              <td class="spec-label" id="lblSpecP4Thick">જાડાઈ:</td>
+              <td class="spec-val">60mm / 80mm</td>
+            </tr>
+            <tr>
+              <td class="spec-label" id="lblSpecP4Speed">બાંધકામ સ્પીડ:</td>
+              <td class="spec-val">૩ ગણી ઝડપી દીવાલ</td>
+            </tr>
+          </table>
+
+          <div class="product-footer">
+            <div class="price-pill">₹35.00 <span>/ નંગથી</span></div>
+            <button class="btn btn-call" style="padding: 9px 18px; font-size: 0.88rem;" onclick="orderSpecificProduct(translations[currentLang].p4Title)">
+              <span class="orderBtnText">આ બ્લોક મંગાવો</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Factory & Manufacturing Photo Gallery Section -->
+  <section class="section-global gallery-section" id="gallery">
+    <div class="section-title-wrap">
+      <span class="section-subtag" id="galSubTag">લાઈવ સ્ટોક & કારખાનું</span>
+      <h2 id="galSectionTitle">અમારું કારખાનું અને ક્વોલિટી પ્રોસેસ</h2>
+      <p style="color: var(--text-muted); margin-top: 6px;" id="galSectionSub">રાહ (થરાદ) પ્લાન્ટ પર હાઇડ્રોલિક મશીન, ક્યોરિંગ યાર્ડ અને વાહન ડિલિવરીની લાઈવ તસવીરો</p>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Item 1: Hydraulic Press Machine -->
+      <div class="gallery-card" onclick="openLightbox(0)">
+        <div class="gallery-thumb">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="હાઇડ્રોલિક મશીન વર્ક" />
+          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+        </div>
+        <div class="gallery-card-info">
+          <h4 id="g1Title">હાઇડ્રોલિક મશીન પ્રેસિંગ</h4>
+          <p id="g1Desc">રેતી, કપચી અને સિમેન્ટનું ભારે હાઇડ્રોલિક પ્રેશરથી કોમ્પેક્શન</p>
+        </div>
+      </div>
+
+      <!-- Item 2: Stacking and Yard -->
+      <div class="gallery-card" onclick="openLightbox(1)">
+        <div class="gallery-thumb">
+          <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="સિમેન્ટ બ્લોક યાર્ડ" />
+          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+        </div>
+        <div class="gallery-card-info">
+          <h4 id="g2Title">સિમેન્ટ ઈંટોનો સ્ટોકયાર્ડ</h4>
+          <p id="g2Desc">ચોક્કસ માપ સાથે પેલેટ્સ પર ગોઠવાયેલ હાઇ-ફિનિશ ઈંટો</p>
+        </div>
+      </div>
+
+      <!-- Item 3: Water Curing Yard -->
+      <div class="gallery-card" onclick="openLightbox(2)">
+        <div class="gallery-thumb">
+          <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80" alt="વોટર ક્યોરિંગ" />
+          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+        </div>
+        <div class="gallery-card-info">
+          <h4 id="g3Title">પાણી ક્યોરિંગ અને સુકવણી</h4>
+          <p id="g3Desc">મહત્તમ મજબૂતી માટે નિયમિત પાણી છંટકાવ અને કુદરતી પાકવણી</p>
+        </div>
+      </div>
+
+      <!-- Item 4: Kiln Firing -->
+      <div class="gallery-card" onclick="openLightbox(3)">
+        <div class="gallery-thumb">
+          <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=800&q=80" alt="ભઠ્ઠામાં પકાવકામ" />
+          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+        </div>
+        <div class="gallery-card-info">
+          <h4 id="g4Title">ભઠ્ઠામાં લાલ ઈંટોનું પકાવકામ</h4>
+          <p id="g4Desc">૧૦૦૦°C તાપમાને કોલસા અને ઈંધણથી પાકેલી રણકાર ઈંટો</p>
+        </div>
+      </div>
+
+      <!-- Item 5: Quality Inspection -->
+      <div class="gallery-card" onclick="openLightbox(4)">
+        <div class="gallery-thumb">
+          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80" alt="ક્વોલિટી ટેસ્ટિંગ" />
+          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+        </div>
+        <div class="gallery-card-info">
+          <h4 id="g5Title">ગુણવત્તા અને રણકાર ચકાસણી</h4>
+          <p id="g5Desc">દરેક લોટનું વજન અને ઘાટ ટેસ્ટ કરીને ગ્રેડ મુજબ વર્ગીકરણ</p>
+        </div>
+      </div>
+
+      <!-- Item 6: Fleet Loading -->
+      <div class="gallery-card" onclick="openLightbox(5)">
+        <div class="gallery-thumb">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="વાહન ડિલિવરી" />
+          <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
+        </div>
+        <div class="gallery-card-info">
+          <h4 id="g6Title">ટ્રેક્ટર & ટ્રક સાઈટ ડિલિવરી</h4>
+          <p id="g6Desc">ઓછા નુકસાન સાથે સાઈટ પર સીધું હાથ-ઉતારણ અને પહોંચાડવું</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close-btn" onclick="closeLightbox()">&times;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="Factory Preview" />
+      </div>
+      <div class="lightbox-body">
+        <div>
+          <h3 id="lightboxTitle" style="font-family:'Outfit'; font-size:1.4rem; color:var(--dark); margin-bottom:4px;">Title</h3>
+          <p id="lightboxDesc" style="color:var(--text-muted); font-size:0.95rem;">Description</p>
+        </div>
+        <a href="https://wa.me/919737117981?text=નમસ્તે%20શિવશક્તિ%20બ્રિક્સ,%20મારે%20કારખાને%20રૂબરૂ%20આવવું%20છે." target="_blank" class="btn btn-whatsapp" style="padding:10px 20px; font-size:0.9rem;">
+          💬 સાઈટ વિઝિટ માટે મેસેજ કરો
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- Instant Order Calculator -->
   <section class="section-global" id="calculator" style="padding-top: 0;">
@@ -873,7 +1256,8 @@
             <label id="lblBrickType">ઈંટનો પ્રકાર પસંદ કરો</label>
             <select id="brickType" class="form-control" onchange="calcTotal()">
               <option value="6.5" data-name-gu="હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટ" data-name-hi="हाइड्रोलिक सीमेंट और कपची ईंट" data-name-en="Hydraulic Cement & Kapchi Brick">હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટ (₹6.50/નંગ)</option>
-              <option value="7.5" data-name-gu="નંબર ૧ લાલ ઈંટ" data-name-hi="नंबर १ लाल ईंट" data-name-en="No. 1 Red Clay Kiln Brick">નંબર ૧ લાલ ઈંટ (₹7.50/નંગ)</option>
+              <option value="7.5" data-name-gu="નંબર ૧ લાલ ઈંટ (અવ્વલ)" data-name-hi="नंबर १ लाल ईंट (अव्वल)" data-name-en="No. 1 Red Clay Kiln Brick (Avval)">નંબર ૧ લાલ ઈંટ (₹7.50/નંગ)</option>
+              <option value="6.2" data-name-gu="નંબર ૨ લાલ ઈંટ (દોયમ)" data-name-hi="नंबर २ लाल ईंट (दोयम)" data-name-en="No. 2 Red Clay Brick (Doyam)">નંબર ૨ લાલ ઈંટ (₹6.20/નંગ)</option>
               <option value="35" data-name-gu="સિમેન્ટ સોલિડ બ્લોક" data-name-hi="सीमेंट सॉलिड ब्लॉक" data-name-en="Concrete Solid Block">સિમેન્ટ સોલિડ બ્લોક (₹35.00/નંગ)</option>
             </select>
           </div>
@@ -953,13 +1337,53 @@
   <script>
     const OFFICE_PHONE = "919737117981";
 
+    const galleryData = [
+      {
+        img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85",
+        gu: { title: "હાઇડ્રોલિક મશીન પ્રેસિંગ વર્ક", desc: "સિમેન્ટ, રેતી અને કપચીનું ભારે હાઇડ્રોલિક દબાણ આપીને ઉચ્ચ મજબૂતીની ઈંટો તૈયાર કરવામાં આવે છે." },
+        hi: { title: "हाइड्रोलिक मशीन प्रेसिंग कार्य", desc: "सीमेंट, रेत और कपची को भारी हाइड्रोलिक दबाव देकर उच्च गुणवत्ता की मजबूत ईंटें बनाई जाती हैं।" },
+        en: { title: "Hydraulic Machine Pressing", desc: "Heavy hydraulic vibration pressing compacts cement, washed sand, and gravel for maximum strength." }
+      },
+      {
+        img: "https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=1200&q=85",
+        gu: { title: "સિમેન્ટ ઈંટોનો વિશાળ સ્ટોકયાર્ડ", desc: "ચોક્કસ 90° ખૂણા અને સુંવાળી સપાટી ધરાવતી ઈંટો જે ચણતરમાં પ્લાસ્ટરનો ખર્ચ ૨૫% ઘટાડે છે." },
+        hi: { title: "सीमेंट ईंटों का विशाल स्टॉकयार्ड", desc: "सटीक 90° किनारों वाली ईंटें जो चिनाई के समय सीमेंट-मसाले और प्लास्टर का खर्च 25% तक बचाती हैं।" },
+        en: { title: "Finished Stockyard Ready For Dispatch", desc: "Uniform 90-degree edges and smooth texture that saves up to 25% on wall plaster mortar." }
+      },
+      {
+        img: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1200&q=85",
+        gu: { title: "વોટર ક્યોરિંગ અને પ્રાકૃતિક પાકવણી", desc: "ઈંટની મહત્તમ લોડ સહન ક્ષમતા હાંસલ કરવા માટે નિયમિત ૭ થી ૧૦ દિવસ પાણી છંટકાવ કરવામાં આવે છે." },
+        hi: { title: "वॉटर क्योरिंग और प्राकृतिक तराई", desc: "अधिकतम भार क्षमता और टिकाऊपन के लिए ईंटों को 7 से 10 दिनों तक नियमित पानी से पकाया जाता है।" },
+        en: { title: "Water Curing & Sun Hydration Yard", desc: "Dedicated 7 to 10 days of continuous water curing to achieve complete structural compressive hardness." }
+      },
+      {
+        img: "https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=1200&q=85",
+        gu: { title: "ભઠ્ઠામાં લાલ ઈંટોનું પકાવકામ", desc: "ઉચ્ચ ગુણવત્તાવાળી માટીમાંથી બનેલી ઈંટોને સતત ચાલતા ભઠ્ઠામાં ૧૦૦૦°C તાપમાને પકવવામાં આવે છે." },
+        hi: { title: "भट्ठे में लाल ईंटों की पकाई", desc: "उच्च गुणवत्ता वाली चिकनी मिट्टी से बनी ईंटों को निरंतर चलने वाले भट्ठे में 1000°C पर पकाया जाता है।" },
+        en: { title: "Continuous High-Heat Kiln Firing", desc: "Traditional red alluvial clay bricks baked at 1000°C for superior weather resistance." }
+      },
+      {
+        img: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=85",
+        gu: { title: "રણકાર અવાજ અને ક્વોલિટી ચેક", desc: "બે ઈંટો અથડાવતા તાંબા જેવો રણકાર થાય તેવી ૧૦૦% પાકી અવ્વલ ઈંટોનું હાથેથી વર્ગીકરણ." },
+        hi: { title: "खनकदार आवाज और क्वालिटी जांच", desc: "दो ईंटों को आपस में टकराने पर धातु जैसी खनक देने वाली 100% पक्की अव्वल ईंटों की छंटाई।" },
+        en: { title: "Bell Tone Strike & Quality Inspection", desc: "Hand-tested for the characteristic ringing metallic sound that guarantees first-class structural brick." }
+      },
+      {
+        img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",
+        gu: { title: "ટ્રેક્ટર-ટ્રોલી અને ટ્રક ડિલિવરી", desc: "બનાસકાંઠા, થરાદ, ધાનેરા અને વાવ પંથકમાં સાઈટ પર ઓછામાં ઓછી તૂટફૂટ સાથે સમયસર ડિલિવરી." },
+        hi: { title: "ट्रैक्टर-ट्रॉली और ट्रक द्वारा डिलीवरी", desc: "बनासकांठा, थराद, धानेरा और वाव क्षेत्र में न्यूनतम टूट-फूट के साथ समय पर सुरक्षित डिलीवरी।" },
+        en: { title: "Fleet Dispatch to Construction Sites", desc: "Fast tractor-trolley and heavy truck transport directly to your foundation site with low breakage." }
+      }
+    ];
+
     const translations = {
       gu: {
         topAddress: "📍 રાહ - ધાનેરા હાઈવે, હનુમાન ડેરીની બાજુમાં, મુ.પો. રાહ, તા. થરાદ, જી. બનાસકાંઠા",
         topOffice: "📞 ઓફીસ: 97371 17981",
         brandTitle: "શિવશક્તિ બ્રિક્સ & બ્લોક",
         brandSub: "SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)",
-        navProducts: "અમારી ઈંટો",
+        navProducts: "અમારી બનાવટો",
+        navGallery: "ફોટો ગેલેરી",
         navCalc: "ભાવ ગણતરી",
         navContacts: "સંપર્ક",
         navLocation: "સરનામું",
@@ -980,22 +1404,25 @@
         p2Tag: "પાર્ટનર",
         p3Name: "એ. પ્રજાપતિ",
         p3Tag: "પાર્ટનર",
-        prodSubTag: "અમારી બનાવટો",
+        prodSubTag: "ટેકનિકલ સ્પેસિફિકેશન",
         prodTitle: "દરેક બાંધકામ માટે તમામ પ્રકારની ઈંટો",
-        prodSub: "ઘર, બંગલા, ગોડાઉન કે કમ્પાઉન્ડ દીવાલ માટે શ્રેષ્ઠ ક્વોલિટી",
+        prodSub: "લેબ-ટેસ્ટેડ મજબૂતી, એકસમાન માપ અને વ્યાજબી હોલસેલ રેટ",
         badgeP1: "હાઇડ્રોલિક પ્રેશર",
         p1Title: "હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટો",
-        p1Desc: "સિમેન્ટ, રેતી, કપચીનું સપ્રમાણ મિશ્રણ અને મશીન પ્રેશરથી બનાવેલ. તમામ સાઈઝમાં ઉપલબ્ધ.",
-        p1List: "<li>✅ મજબૂત અને વજનદાર ફિનિશિંગ</li><li>✅ તમામ સ્ટાન્ડર્ડ સાઈઝ ઉપલબ્ધ</li><li>✅ પ્લાસ્ટરમાં સિમેન્ટનો ઓછો ખર્ચ</li>",
+        p1Desc: "સિમેન્ટ, રેતી, કપચીનું સપ્રમાણ મિશ્રણ અને હાઇ-પ્રેશર મશીનથી બનાવેલ. તમામ સાઈઝમાં ઉપલબ્ધ.",
         badgeP2: "ભઠ્ઠાની લાલ ઈંટો",
-        p2Title: "નંબર ૧ લાલ ઈંટો (Red Bricks)",
-        p2Desc: "ઉચ્ચ ગુણવત્તાવાળી માટી અને ભઠ્ઠામાં યોગ્ય તાપમાને પાકેલી પરંપરાગત લાલ ઈંટો.",
-        p2List: "<li>✅ પાકી અને રણકારવાળી લાલ ઈંટ</li><li>✅ કુદરતી ઠંડક અને મજબૂતી</li><li>✅ પાયા અને દીવાલ માટે અનુકૂળ</li>",
-        badgeP3: "સિમેન્ટ બ્લોક",
-        p3Title: "સિમેન્ટ સોલિડ બ્લોક્સ",
-        p3Desc: "મોટી સાઈઝના ભારે સિમેન્ટ બ્લોક જેનાથી દીવાલ ઝડપથી બને છે અને સમય-મજૂરી બચે છે.",
-        p3List: "<li>✅ ઝડપી ચણતર કાર્ય</li><li>✅ કમ્પાઉન્ડ દીવાલ અને ફેક્ટરી માટે બેસ્ટ</li><li>✅ ઓછી તિરાડો અને એકસરખું માપ</li>",
+        p2Title: "નંબર ૧ લાલ ઈંટો (Avval)",
+        p2Desc: "ઉચ્ચ ગુણવત્તાવાળી માટી અને ભઠ્ઠામાં ૧૦૦૦°C તાપમાને પાકેલી પરંપરાગત લાલ ઈંટો.",
+        badgeP3: "દોયમ લાલ ઈંટ",
+        p3Title: "નંબર ૨ લાલ ઈંટો (Doyam)",
+        p3Desc: "કમ્પાઉન્ડ દીવાલ, પાયા અને અંદરની પાર્ટીશન દીવાલ માટે સૌથી સસ્તી અને મજબૂત પસંદગી.",
+        badgeP4: "સોલિડ બ્લોક & પેવર",
+        p4Title: "સિમેન્ટ સોલિડ બ્લોક & પેવર",
+        p4Desc: "મોટી સાઈઝના વજનદાર સિમેન્ટ બ્લોક્સ અને ડ્રાઈવ-વે માટે હાઇ-ડેન્સિટી પેવર ટાઇલ્સ.",
         orderBtn: "આ ઈંટ મંગાવો",
+        galSubTag: "લાઈવ સ્ટોક & કારખાનું",
+        galTitle: "અમારું કારખાનું અને ક્વોલિટી પ્રોસેસ",
+        galSub: "રાહ (થરાદ) પ્લાન્ટ પર હાઇડ્રોલિક મશીન, ક્યોરિંગ યાર્ડ અને વાહન ડિલિવરીની લાઈવ તસવીરો",
         calcSubTag: "ભાવ અને જથ્થો",
         calcTitle: "તમારા ઓર્ડરની ગણતરી કરો",
         calcSub: "જરૂરી ઈંટોની સંખ્યા નાખીને સીધો WhatsApp પર ઓર્ડર મોકલો",
@@ -1022,7 +1449,8 @@
         topOffice: "📞 ऑफिस: 97371 17981",
         brandTitle: "शिवशक्ति ब्रिक्स & ब्लॉक",
         brandSub: "SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)",
-        navProducts: "हमारी ईंटें",
+        navProducts: "हमारे उत्पाद",
+        navGallery: "फोटो गैलरी",
         navCalc: "कीमत अनुमान",
         navContacts: "संपर्क",
         navLocation: "पता",
@@ -1043,22 +1471,25 @@
         p2Tag: "पार्टनर",
         p3Name: "ए. प्रजापति",
         p3Tag: "पार्टनर",
-        prodSubTag: "हमारे उत्पाद",
+        prodSubTag: "तकनीकी विवरण (Specs)",
         prodTitle: "हर निर्माण के लिए सभी प्रकार की ईंटें",
-        prodSub: "मकान, दुकान, गोदाम या बाउंड्री दीवार के लिए सबसे मजबूत ईंटें",
+        prodSub: "लैब-परीक्षित मजबूती, सटीक माप और सबसे किफायती थोक दरें",
         badgeP1: "हाइड्रोलिक प्रेशर",
         p1Title: "हाइड्रोलिक सीमेंट & कपची ईंटें",
         p1Desc: "सीमेंट, रेत और कपची के उत्तम अनुपात से हाइड्रोलिक प्रेशर मशीन द्वारा निर्मित। सभी साइज उपलब्ध।",
-        p1List: "<li>✅ भारी और मजबूत फिनिशिंग</li><li>✅ सभी स्टैंडर्ड साइज उपलब्ध</li><li>✅ प्लास्टर में सीमेंट की बचत</li>",
         badgeP2: "भट्ठे की लाल ईंटें",
-        p2Title: "नंबर १ लाल ईंटें (Red Bricks)",
-        p2Desc: "उच्च गुणवत्ता वाली मिट्टी से विशेष भट्ठे में पकाई गई पारंपरिक टिकाऊ लाल ईंटें।",
-        p2List: "<li>✅ पक्की और खनकदार लाल ईंट</li><li>✅ प्राकृतिक ठंडक और मजबूती</li><li>✅ नींव और दीवारों के लिए उत्तम</li>",
-        badgeP3: "सीमेंट ब्लॉक",
-        p3Title: "सीमेंट सॉलिड ब्लॉक्स",
-        p3Desc: "बड़े साइज के भारी सीमेंट ब्लॉक जिससे दीवारें जल्दी बनती हैं और मजदूरी खर्च बचता है।",
-        p3List: "<li>✅ तेज चिनाई का काम</li><li>✅ बाउंड्री वाल और गोदाम के लिए बेस्ट</li><li>✅ दरारों से मुक्त व एकसमान माप</li>",
+        p2Title: "नंबर १ लाल ईंटें (अव्वल)",
+        p2Desc: "उच्च गुणवत्ता वाली मिट्टी से विशेष भट्ठे में 1000°C पर पकाई गई पारंपरिक टिकाऊ लाल ईंटें।",
+        badgeP3: "दोयम लाल ईंट",
+        p3Title: "नंबर २ लाल ईंटें (दोयम)",
+        p3Desc: "बाउंड्री वाल, नींव और अंदरूनी दीवारों के लिए सबसे किफायती और मजबूत लाल ईंटें।",
+        badgeP4: "सॉलिड ब्लॉक & पेवर",
+        p4Title: "सीमेंट सॉलिड ब्लॉक & पेवर",
+        p4Desc: "भारी वजनदार कंक्रीट ब्लॉक और ड्राइव-वे व पार्किंग के लिए उच्च घनत्व वाली पेवर टाइलें।",
         orderBtn: "यह ईंट मंगवाएं",
+        galSubTag: "लाइव स्टॉक और कारखाना",
+        galTitle: "हमारा कारखाना और निर्माण प्रक्रिया",
+        galSub: "राह (थराद) प्लांट से हाइड्रोलिक मशीन, क्योरिंग यार्ड और वाहन डिलीवरी की सजीव तस्वीरें",
         calcSubTag: "कीमत और मात्रा",
         calcTitle: "अपने ऑर्डर की लागत का अनुमान लगाएं",
         calcSub: "आवश्यक ईंटों की संख्या दर्ज करें और तुरंत WhatsApp पर कोटेशन पाएं",
@@ -1085,7 +1516,8 @@
         topOffice: "📞 Office: +91 97371 17981",
         brandTitle: "Shivshakti Bricks & Block",
         brandSub: "SHIVSHAKTI BRICKS & BLOCK • RAH (THARAD)",
-        navProducts: "Our Bricks",
+        navProducts: "Our Products",
+        navGallery: "Photo Gallery",
         navCalc: "Price Calculator",
         navContacts: "Contact",
         navLocation: "Location",
@@ -1106,22 +1538,25 @@
         p2Tag: "Partner",
         p3Name: "A. Prajapati",
         p3Tag: "Partner",
-        prodSubTag: "Our Products",
+        prodSubTag: "Technical Specifications",
         prodTitle: "Quality Bricks For Every Construction",
-        prodSub: "Engineered for homes, commercial warehouses, compound walls, and paving",
+        prodSub: "Lab-tested compressive strength, sharp edges, and direct factory rates",
         badgeP1: "Hydraulic Pressure",
         p1Title: "Hydraulic Cement & Kapchi Bricks",
         p1Desc: "Made with precise proportions of cement, sand, and gravel under heavy hydraulic press. All sizes available.",
-        p1List: "<li>✅ Solid finish & high load capacity</li><li>✅ Standard sizes readily available</li><li>✅ Saves plastering mortar costs</li>",
         badgeP2: "Kiln Fired Red",
-        p2Title: "No. 1 Red Clay Kiln Bricks",
-        p2Desc: "Traditional kiln-fired red clay bricks baked under controlled high temperatures for maximum durability.",
-        p2List: "<li>✅ Ringing metallic tone on strike</li><li>✅ Natural thermal insulation</li><li>✅ Ideal for structural walls & pillars</li>",
-        badgeP3: "Concrete Block",
-        p3Title: "Concrete Solid Blocks",
-        p3Desc: "Large dimension high-density blocks that accelerate wall construction and reduce labor costs.",
-        p3List: "<li>✅ Faster construction timeline</li><li>✅ Best for boundary walls & factories</li><li>✅ Crack-free uniform geometry</li>",
+        p2Title: "No. 1 Red Clay Kiln Bricks (Avval)",
+        p2Desc: "Traditional kiln-fired red clay bricks baked at 1000°C under controlled heat for maximum durability.",
+        badgeP3: "Doyam Red Brick",
+        p3Title: "No. 2 Red Clay Bricks (Doyam)",
+        p3Desc: "Economical choice for boundary walls, deep foundations, and non-load-bearing internal partitions.",
+        badgeP4: "Solid Block & Paver",
+        p4Title: "Concrete Solid Blocks & Pavers",
+        p4Desc: "High-density vibrated concrete blocks and heavy-duty anti-skid paver tiles for driveways and yards.",
         orderBtn: "Order This Brick",
+        galSubTag: "Live Stock & Plant",
+        galTitle: "Factory & Manufacturing Gallery",
+        galSub: "Photos of our hydraulic press machinery, curing yard, and fleet dispatch in Rah (Tharad)",
         calcSubTag: "Price Estimator",
         calcTitle: "Calculate Your Requirement & Cost",
         calcSub: "Enter your required piece count and generate an instant WhatsApp quote",
@@ -1151,19 +1586,20 @@
       currentLang = lang;
       localStorage.setItem('shiv_shakti_lang', lang);
 
-      // Update button active state
+      // Button active states
       document.getElementById('btnLangGu').classList.toggle('active', lang === 'gu');
       document.getElementById('btnLangHi').classList.toggle('active', lang === 'hi');
       document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
 
       const t = translations[lang];
 
-      // Update text elements
+      // Header & top
       document.getElementById('topAddressText').innerText = t.topAddress;
       document.getElementById('topOfficeCall').innerText = t.topOffice;
       document.getElementById('brandTitle').innerText = t.brandTitle;
       document.getElementById('brandSub').innerText = t.brandSub;
       document.getElementById('navProducts').innerText = t.navProducts;
+      document.getElementById('navGallery').innerText = t.navGallery;
       document.getElementById('navCalc').innerText = t.navCalc;
       document.getElementById('navContacts').innerText = t.navContacts;
       document.getElementById('navLocation').innerText = t.navLocation;
@@ -1172,6 +1608,7 @@
       document.getElementById('plantLabel').innerText = t.plantLabel;
       document.getElementById('plantAddress').innerText = t.plantAddress;
 
+      // Hero
       document.getElementById('heroBadge').innerText = t.heroBadge;
       document.getElementById('heroHeading').innerHTML = t.heroHeading;
       document.getElementById('heroQuote').innerText = t.heroQuote;
@@ -1179,6 +1616,7 @@
       document.getElementById('heroWhatsAppBtn').innerText = t.heroWhatsApp;
       document.getElementById('heroCallBtn').innerText = t.heroCall;
 
+      // Partners
       document.getElementById('cardHeaderTitle').innerText = t.cardTitle;
       document.getElementById('cardHeaderSub').innerText = t.cardSub;
       document.getElementById('p1Name').innerText = t.p1Name;
@@ -1188,6 +1626,7 @@
       document.getElementById('p3Name').innerText = t.p3Name;
       document.getElementById('p3Tag').innerText = t.p3Tag;
 
+      // Products
       document.getElementById('prodSubTag').innerText = t.prodSubTag;
       document.getElementById('prodSectionTitle').innerText = t.prodTitle;
       document.getElementById('prodSectionSub').innerText = t.prodSub;
@@ -1195,20 +1634,44 @@
       document.getElementById('badgeP1').innerText = t.badgeP1;
       document.getElementById('p1Title').innerText = t.p1Title;
       document.getElementById('p1Desc').innerText = t.p1Desc;
-      document.getElementById('p1List').innerHTML = t.p1List;
 
       document.getElementById('badgeP2').innerText = t.badgeP2;
       document.getElementById('p2Title').innerText = t.p2Title;
       document.getElementById('p2Desc').innerText = t.p2Desc;
-      document.getElementById('p2List').innerHTML = t.p2List;
 
       document.getElementById('badgeP3').innerText = t.badgeP3;
       document.getElementById('p3Title').innerText = t.p3Title;
       document.getElementById('p3Desc').innerText = t.p3Desc;
-      document.getElementById('p3List').innerHTML = t.p3List;
+
+      document.getElementById('badgeP4').innerText = t.badgeP4;
+      document.getElementById('p4Title').innerText = t.p4Title;
+      document.getElementById('p4Desc').innerText = t.p4Desc;
 
       document.querySelectorAll('.orderBtnText').forEach(el => el.innerText = t.orderBtn);
 
+      // Gallery section
+      document.getElementById('galSubTag').innerText = t.galSubTag;
+      document.getElementById('galSectionTitle').innerText = t.galTitle;
+      document.getElementById('galSectionSub').innerText = t.galSub;
+      document.querySelectorAll('.txtClickZoom').forEach(el => {
+        el.innerText = lang === 'gu' ? 'ક્લિક કરીને જુઓ' : (lang === 'hi' ? 'क्लिक करके देखें' : 'Click to zoom');
+      });
+
+      // Gallery items
+      document.getElementById('g1Title').innerText = galleryData[0][lang].title;
+      document.getElementById('g1Desc').innerText = galleryData[0][lang].desc;
+      document.getElementById('g2Title').innerText = galleryData[1][lang].title;
+      document.getElementById('g2Desc').innerText = galleryData[1][lang].desc;
+      document.getElementById('g3Title').innerText = galleryData[2][lang].title;
+      document.getElementById('g3Desc').innerText = galleryData[2][lang].desc;
+      document.getElementById('g4Title').innerText = galleryData[3][lang].title;
+      document.getElementById('g4Desc').innerText = galleryData[3][lang].desc;
+      document.getElementById('g5Title').innerText = galleryData[4][lang].title;
+      document.getElementById('g5Desc').innerText = galleryData[4][lang].desc;
+      document.getElementById('g6Title').innerText = galleryData[5][lang].title;
+      document.getElementById('g6Desc').innerText = galleryData[5][lang].desc;
+
+      // Calculator
       document.getElementById('calcSubTag').innerText = t.calcSubTag;
       document.getElementById('calcSectionTitle').innerText = t.calcTitle;
       document.getElementById('calcSectionSub').innerText = t.calcSub;
@@ -1219,6 +1682,7 @@
       document.getElementById('calcNote').innerText = t.calcNote;
       document.getElementById('calcSendBtnText').innerText = t.calcSendBtn;
 
+      // Location & Footer
       document.getElementById('locSectionTitle').innerText = t.locTitle;
       document.getElementById('locSectionSub').innerText = t.locSub;
       document.getElementById('locPlantTitle').innerText = t.locPlantTitle;
@@ -1232,7 +1696,7 @@
       document.getElementById('mobileCallBtn').innerText = t.mobileCall;
       document.getElementById('mobileWaBtn').innerText = t.mobileWa;
 
-      // Update options in calculator dropdown
+      // Dropdown option updates
       const sel = document.getElementById('brickType');
       for (let opt of sel.options) {
         const rate = opt.value;
@@ -1242,6 +1706,24 @@
       }
     }
 
+    // Lightbox Modal functions
+    function openLightbox(index) {
+      const item = galleryData[index];
+      document.getElementById('lightboxImg').src = item.img;
+      document.getElementById('lightboxTitle').innerText = item[currentLang].title;
+      document.getElementById('lightboxDesc').innerText = item[currentLang].desc;
+      document.getElementById('lightboxModal').classList.add('active');
+    }
+
+    function closeLightbox(e) {
+      document.getElementById('lightboxModal').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Dynamic Price Calculator
     function calcTotal() {
       const rate = parseFloat(document.getElementById('brickType').value);
       const qty = parseInt(document.getElementById('brickQty').value) || 0;
@@ -1249,6 +1731,7 @@
       document.getElementById('totalAmount').innerText = '₹' + total.toLocaleString('en-IN');
     }
 
+    // WhatsApp Order Sender
     function sendWhatsAppOrder() {
       const select = document.getElementById('brickType');
       const nameKey = 'data-name-' + currentLang;
@@ -1269,7 +1752,8 @@
       window.open(`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(message)}`, '_blank');
     }
 
-    function orderItem(name) {
+    // Specific Product Card Order
+    function orderSpecificProduct(name) {
       let msg = "";
       if (currentLang === 'gu') {
         msg = `નમસ્તે શિવશક્તિ બ્રિક્સ, મારે *${name}* નો ભાવ અને ડિલિવરી વિશે પૂછવું છે.`;

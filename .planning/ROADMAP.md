@@ -14,9 +14,9 @@ Structured 4-phase roadmap to transform the Shiv Shakti Bricks web presence into
 
 ### Phase 2: Technical Product Catalog & Factory Gallery
 *Focus: Comprehensive specifications and visual proof of quality.*
-- [ ] Expand product grid with technical spec sheets: compressive strength, absorption, standard sizes (`PROD-01`, `PROD-02`)
-- [ ] Integrate 1-tap WhatsApp order buttons for each individual product tier (`PROD-03`)
-- [ ] Build interactive photo gallery with responsive view of hydraulic pressing, kiln curing, and stockyard stacks (`GALL-01`, `GALL-02`)
+- [x] Expand product grid with technical spec sheets: compressive strength, absorption, standard sizes (`PROD-01`, `PROD-02`)
+- [x] Integrate 1-tap WhatsApp order buttons for each individual product tier (`PROD-03`)
+- [x] Build interactive photo gallery with responsive view of hydraulic pressing, kiln curing, and stockyard stacks (`GALL-01`, `GALL-02`)
 
 ### Phase 3: Logistics Estimator & Builder Trust
 *Focus: Conversion optimization and friction-free order quoting.*
