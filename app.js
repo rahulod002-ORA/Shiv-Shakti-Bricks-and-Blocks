@@ -361,31 +361,43 @@ const OFFICE_PHONE = "919274484130";
     }
 
     function calcFromWallDimensions() {
-      const length = parseFloat(document.getElementById('wallLength').value) || 0;
-      const height = parseFloat(document.getElementById('wallHeight').value) || 0;
-      const thickness = parseFloat(document.getElementById('wallThickness').value) || 9;
-      const deduction = parseFloat(document.getElementById('wallDeduction').value) || 0;
+      const lenInput = document.getElementById('wallLength');
+      const htInput = document.getElementById('wallHeight');
+      const dedInput = document.getElementById('wallDeduction');
 
-      const grossArea = length * height;
+      let length = Math.max(0, parseFloat(lenInput.value) || 0);
+      let height = Math.max(0, parseFloat(htInput.value) || 0);
+      let deduction = Math.max(0, parseFloat(dedInput.value) || 0);
+
+      if (parseFloat(lenInput.value) < 0) lenInput.value = 0;
+      if (parseFloat(htInput.value) < 0) htInput.value = 0;
+      if (parseFloat(dedInput.value) < 0) dedInput.value = 0;
+
+      const thickness = parseFloat(document.getElementById('wallThickness').value) || 9;
+
+      const grossArea = Math.max(0, length * height);
       const netArea = Math.max(0, grossArea - deduction);
 
       const brickRate = parseFloat(document.getElementById('brickType').value);
       const isConcreteBlock = (brickRate === 35);
 
       let bricksNeeded = 0;
-      if (isConcreteBlock) {
-        // Block estimation: ~1.1 blocks per sq ft for single wall, 2.1 for double thickness
-        const factor = (thickness === 4.5) ? 1.05 : 2.1;
-        bricksNeeded = Math.round(netArea * factor * 1.05);
+      if (netArea > 0) {
+        if (isConcreteBlock) {
+          // Block estimation: ~1.1 blocks per sq ft for single wall, 2.1 for double thickness
+          const factor = (thickness === 4.5) ? 1.05 : 2.1;
+          bricksNeeded = Math.round(netArea * factor * 1.05);
+        } else {
+          // Standard red or cement brick: 4.8 bricks/sq ft for 4.5" wall, 9.6 bricks/sq ft for 9" wall
+          const factor = (thickness === 4.5) ? 4.8 : 9.6;
+          bricksNeeded = Math.round(netArea * factor * 1.05); // 5% cutting/breakage allowance
+        }
+        if (bricksNeeded < 500) bricksNeeded = 500;
       } else {
-        // Standard red or cement brick: 4.8 bricks/sq ft for 4.5" wall, 9.6 bricks/sq ft for 9" wall
-        const factor = (thickness === 4.5) ? 4.8 : 9.6;
-        bricksNeeded = Math.round(netArea * factor * 1.05); // 5% cutting/breakage allowance
+        bricksNeeded = 0;
       }
 
-      // Keep minimum of 500
-      if (bricksNeeded < 500 && netArea > 0) bricksNeeded = 500;
-      if (netArea === 0) bricksNeeded = 0;
+      bricksNeeded = Math.max(0, bricksNeeded);
 
       document.getElementById('hintNetArea').innerText = netArea.toLocaleString('en-IN');
       document.getElementById('hintBrickCount').innerText = bricksNeeded.toLocaleString('en-IN');
@@ -395,17 +407,23 @@ const OFFICE_PHONE = "919274484130";
     }
 
     function onDirectQtyInput() {
-      const val = parseInt(document.getElementById('brickQty').value) || 0;
+      const input = document.getElementById('brickQty');
+      let val = parseInt(input.value, 10);
+      if (isNaN(val) || val < 0) {
+        val = 0;
+        input.value = 0;
+      }
       document.querySelectorAll('.preset-btn').forEach(btn => {
-        btn.classList.toggle('active', parseInt(btn.innerText.replace(/,/g, '')) === val);
+        btn.classList.toggle('active', parseInt(btn.innerText.replace(/,/g, ''), 10) === val);
       });
       calcTotal();
     }
 
     function setPresetQty(qty) {
+      qty = Math.max(0, parseInt(qty, 10) || 0);
       document.getElementById('brickQty').value = qty;
       document.querySelectorAll('.preset-btn').forEach(btn => {
-        btn.classList.toggle('active', parseInt(btn.innerText.replace(/,/g, '')) === qty);
+        btn.classList.toggle('active', parseInt(btn.innerText.replace(/,/g, ''), 10) === qty);
       });
       calcTotal();
     }
@@ -444,11 +462,12 @@ const OFFICE_PHONE = "919274484130";
     }
 
     function updateFleetLogistics(qty) {
+      const validQty = Math.max(0, parseInt(qty, 10) || 0);
       const trolleyCap = 2800;
       const truckCap = 7000;
 
-      const trolleyTrips = Math.max(1, Math.ceil(qty / trolleyCap));
-      const truckTrips = Math.max(1, Math.ceil(qty / truckCap));
+      const trolleyTrips = validQty === 0 ? 0 : Math.max(1, Math.ceil(validQty / trolleyCap));
+      const truckTrips = validQty === 0 ? 0 : Math.max(1, Math.ceil(validQty / truckCap));
 
       const t = translations[currentLang];
       const trolleyWord = trolleyTrips === 1 ? t.tripWord : t.tripsWord;
@@ -652,9 +671,14 @@ const OFFICE_PHONE = "919274484130";
 
     // Dynamic Price Calculator
     function calcTotal() {
-      const rate = parseFloat(document.getElementById('brickType').value);
-      const qty = parseInt(document.getElementById('brickQty').value) || 0;
-      const total = rate * qty;
+      const rate = parseFloat(document.getElementById('brickType').value) || 0;
+      const qtyInput = document.getElementById('brickQty');
+      let qty = parseInt(qtyInput.value, 10);
+      if (isNaN(qty) || qty < 0) {
+        qty = 0;
+        qtyInput.value = 0;
+      }
+      const total = Math.max(0, rate * qty);
       document.getElementById('totalAmount').innerText = '₹' + total.toLocaleString('en-IN');
       document.getElementById('summaryBrickCount').innerText = qty.toLocaleString('en-IN');
       updateFleetLogistics(qty);
@@ -665,8 +689,13 @@ const OFFICE_PHONE = "919274484130";
       const select = document.getElementById('brickType');
       const nameKey = 'data-name-' + currentLang;
       const brickName = select.options[select.selectedIndex].getAttribute(nameKey) || select.options[select.selectedIndex].getAttribute('data-name-gu');
-      const qty = document.getElementById('brickQty').value;
-      const site = document.getElementById('siteLocation').value || "Rah / Tharad Area";
+      let qty = parseInt(document.getElementById('brickQty').value, 10);
+      if (isNaN(qty) || qty <= 0) {
+        alert(currentLang === 'gu' ? 'કૃપા કરીને ૦ થી વધુ માન્ય સંખ્યા દાખલ કરો.' : (currentLang === 'hi' ? 'कृपया ० से अधिक मान्य संख्या दर्ज करें।' : 'Please enter a valid quantity greater than 0.'));
+        document.getElementById('brickQty').focus();
+        return;
+      }
+      const site = document.getElementById('siteLocation').value.trim() || "Rah / Tharad Area";
       const total = document.getElementById('totalAmount').innerText;
 
       // Transport details
@@ -722,3 +751,18 @@ const OFFICE_PHONE = "919274484130";
     // Initialize with saved or default language
     setLanguage(currentLang);
     calcTotal();
+
+    // Global listener to forbid negative numbers or negative keys on any number input
+    document.querySelectorAll('input[type="number"]').forEach(input => {
+      input.addEventListener('keydown', function(e) {
+        if (e.key === '-' || e.key === 'e' || e.key === 'E' || e.key === '+') {
+          e.preventDefault();
+        }
+      });
+      input.addEventListener('input', function() {
+        const val = parseFloat(this.value);
+        if (val < 0) {
+          this.value = Math.max(0, Math.abs(val) || 0);
+        }
+      });
+    });

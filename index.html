@@ -134,7 +134,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=2.2">
+  <link rel="stylesheet" href="style.css?v=2.3">
 </head>
 <body>
 
@@ -595,7 +595,7 @@
           <div id="modeQtyWrap">
             <div class="form-group">
               <label id="lblQuantity">કેટલી ઈંટો જોઈએ છે? (નંગ)</label>
-              <input type="number" id="brickQty" class="form-control" value="3000" min="500" step="500" oninput="onDirectQtyInput()" />
+              <input type="number" id="brickQty" class="form-control" value="3000" min="0" step="500" onkeydown="return event.key !== '-' && event.key !== 'e' && event.key !== 'E' && event.key !== '+'" oninput="onDirectQtyInput()" />
               <div class="qty-presets">
                 <button type="button" class="preset-btn" onclick="setPresetQty(2000)">2,000</button>
                 <button type="button" class="preset-btn active" onclick="setPresetQty(3000)">3,000</button>
@@ -610,11 +610,11 @@
             <div class="wall-inputs-grid">
               <div class="form-group">
                 <label id="lblWallLength">દીવાલની લંબાઈ (ફૂટ)</label>
-                <input type="number" id="wallLength" class="form-control" value="30" min="1" oninput="calcFromWallDimensions()" />
+                <input type="number" id="wallLength" class="form-control" value="30" min="0" onkeydown="return event.key !== '-' && event.key !== 'e' && event.key !== 'E' && event.key !== '+'" oninput="calcFromWallDimensions()" />
               </div>
               <div class="form-group">
                 <label id="lblWallHeight">દીવાલની ઊંચાઈ (ફૂટ)</label>
-                <input type="number" id="wallHeight" class="form-control" value="10" min="1" oninput="calcFromWallDimensions()" />
+                <input type="number" id="wallHeight" class="form-control" value="10" min="0" onkeydown="return event.key !== '-' && event.key !== 'e' && event.key !== 'E' && event.key !== '+'" oninput="calcFromWallDimensions()" />
               </div>
             </div>
 
@@ -628,7 +628,7 @@
               </div>
               <div class="form-group">
                 <label id="lblWallDeduction">બારી-બારણાં કપાત (ચો.ફૂટ)</label>
-                <input type="number" id="wallDeduction" class="form-control" value="40" min="0" oninput="calcFromWallDimensions()" />
+                <input type="number" id="wallDeduction" class="form-control" value="40" min="0" onkeydown="return event.key !== '-' && event.key !== 'e' && event.key !== 'E' && event.key !== '+'" oninput="calcFromWallDimensions()" />
               </div>
             </div>
 
@@ -865,6 +865,6 @@
     </a>
   </div>
 
-  <script src="app.js?v=2.2" defer></script>
+  <script src="app.js?v=2.3" defer></script>
 </body>
 </html>
