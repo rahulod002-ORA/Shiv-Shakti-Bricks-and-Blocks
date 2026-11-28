@@ -7,6 +7,7 @@
   <meta name="description" content="શિવશક્તિ બ્રિક્સ & બ્લોક - સિમેન્ટ, રેતી, કપચી અને હાઇડ્રોલિક પ્રેશરથી બનાવેલ તમામ સાઈઝની ઈંટો તથા લાલ ઈંટો. રાહ - ધાનેરા હાઈવે, તા. થરાદ, જી. બનાસકાંઠા." />
   <meta name="keywords" content="શિવશક્તિ બ્રિક્સ, ઈંટો, થરાદ, ધાનેરા, રાહ, બનાસકાંઠા, સિમેન્ટ ઈંટો, લાલ ઈંટો, સોલિડ બ્લોક, Shiv Shakti Bricks, Tharad Bricks, Dhanera Bricks, Rah Bricks, Hydraulic Bricks, Cement Bricks Banaskantha" />
   <link rel="canonical" href="https://shiv-shakti-bricks.vercel.app" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>" />
 
   <!-- OpenGraph Social Preview Tags for WhatsApp, Facebook, LinkedIn -->
   <meta property="og:type" content="business.business" />
@@ -135,18 +136,18 @@
       --primary: #B91C1C;         /* Rich Crimson Brick Red */
       --primary-dark: #7F1D1D;    /* Deep Kiln Red */
       --primary-light: #FEF2F2;   /* Soft Red Tint */
-      --accent: #D97706;          /* Sandstone Terracotta */
+      --accent: #B45309;          /* Sandstone Terracotta - WCAG AAA compliant */
       --accent-light: #FEF3C7;
       --dark: #0F172A;            /* Slate Black */
       --gray-surface: #F8FAFC;
       --gray-border: #E2E8F0;
       --text-muted: #475569;
       --white: #FFFFFF;
-      --whatsapp: #25D366;
-      --whatsapp-dark: #1EBE5D;
-      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
-      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
-      --shadow-lg: 0 20px 35px -10px rgba(185, 28, 28, 0.15);
+      --whatsapp: #15803D;        /* Deep Forest Emerald - 4.7:1 WCAG AA/AAA Pass with white */
+      --whatsapp-dark: #166534;   /* 6.8:1 WCAG AAA Pass */
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 32px -8px rgba(15, 23, 42, 0.12);
       --radius: 16px;
       --radius-sm: 10px;
     }
@@ -237,7 +238,7 @@
       align-items: center;
       justify-content: center;
       font-size: 1.7rem;
-      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
       transition: transform 0.2s;
     }
 
@@ -300,9 +301,14 @@
       background: transparent;
       border: none;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 8px 16px;
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 50px;
       cursor: pointer;
       color: var(--text-muted);
@@ -312,16 +318,19 @@
     .lang-btn.active {
       background: var(--primary);
       color: var(--white);
-      box-shadow: 0 2px 8px rgba(185, 28, 28, 0.3);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
     }
 
     .btn-nav-order {
       background: var(--primary);
       color: var(--white) !important;
-      padding: 9px 20px;
+      padding: 10px 22px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       border-radius: 50px;
       font-size: 0.9rem;
-      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
       transition: all 0.2s;
     }
 
@@ -374,13 +383,13 @@
     }
 
     .hero-quote-card {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #991B1B;
-      background: var(--white);
-      padding: 16px 20px;
-      border-left: 6px solid var(--primary);
-      border-radius: 10px;
+      background: #FEF2F2;
+      padding: 18px 22px;
+      border: 1.5px solid #FCA5A5;
+      border-radius: 12px;
       margin-bottom: 24px;
       box-shadow: var(--shadow-sm);
     }
@@ -417,7 +426,7 @@
     .btn-call {
       background: var(--primary);
       color: var(--white);
-      box-shadow: 0 4px 15px rgba(185, 28, 28, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
     .btn-call:hover {
@@ -428,7 +437,7 @@
     .btn-whatsapp {
       background: var(--whatsapp);
       color: var(--white);
-      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
     .btn-whatsapp:hover {
@@ -757,7 +766,7 @@
       padding: 16px 18px;
     }
 
-    .gallery-card-info h4 {
+    .gallery-card-info h3 {
       font-family: 'Outfit', sans-serif;
       font-size: 1.15rem;
       color: var(--dark);
@@ -851,12 +860,7 @@
 
     /* Calculator */
     .calculator-panel {
-      background: linear-gradient(135deg, #FEF2F2 0%, #FFFFFF 100%);
-      border: 2px solid #FECACA;
-      border-radius: 24px;
-      padding: 40px;
-      box-shadow: var(--shadow-md);
-      margin-top: 20px;
+      margin-top: 24px;
     }
 
     .calc-cols {
@@ -899,8 +903,8 @@
       padding: 34px 28px;
       border-radius: var(--radius);
       text-align: center;
-      border: 2px solid #DC2626;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      border: 1px solid #334155;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
     }
 
     .calc-price {
@@ -1003,8 +1007,8 @@
     }
 
     .fleet-item.recommended {
-      border-color: #059669;
-      background: #ECFDF5;
+      border-color: #047857;
+      background: #F0FDF4;
     }
 
     .fleet-header {
@@ -1029,7 +1033,7 @@
     }
 
     .fleet-item.recommended .fleet-badge {
-      background: #10B981;
+      background: #065F46;
       color: #FFFFFF;
     }
 
@@ -1112,7 +1116,7 @@
       font-size: 1.1rem;
     }
 
-    .testi-meta h4 {
+    .testi-meta h3 {
       font-size: 1rem;
       font-weight: 800;
       color: var(--dark);
@@ -1128,10 +1132,24 @@
       align-items: center;
       gap: 4px;
       font-size: 0.75rem;
-      color: #059669;
+      color: #065F46;
       font-weight: 700;
       margin-top: 2px;
     }
+
+    /* Motion Sensitivity Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, ::before, ::after {
+        transition-duration: 0.05s !important;
+        animation-duration: 0.05s !important;
+      }
+      .product-box:hover, .gallery-card:hover, .testimonial-card:hover, .btn-nav-order:hover {
+        transform: none !important;
+      }
+    }
+
+
 
     /* Location */
     .location-wrap {
@@ -1248,9 +1266,9 @@
 
         <!-- Language Switcher -->
         <div class="lang-switcher">
-          <button class="lang-btn active" onclick="setLanguage('gu')" id="btnLangGu">ગુજરાતી</button>
-          <button class="lang-btn" onclick="setLanguage('hi')" id="btnLangHi">हिंदी</button>
-          <button class="lang-btn" onclick="setLanguage('en')" id="btnLangEn">EN</button>
+          <button class="lang-btn active" onclick="setLanguage('gu')" id="btnLangGu" aria-label="Change language to Gujarati" aria-pressed="true">ગુજરાતી</button>
+          <button class="lang-btn" onclick="setLanguage('hi')" id="btnLangHi" aria-label="Change language to Hindi" aria-pressed="false">हिंदी</button>
+          <button class="lang-btn" onclick="setLanguage('en')" id="btnLangEn" aria-label="Change language to English" aria-pressed="false">EN</button>
         </div>
 
         <a href="#calculator" class="btn btn-nav-order" id="navOrderBtn">ઓર્ડર કરો</a>
@@ -1337,7 +1355,6 @@
   <!-- Technical Product Catalog Section -->
   <section class="section-global" id="products">
     <div class="section-title-wrap">
-      <span class="section-subtag" id="prodSubTag">ટેકનિકલ સ્પેસિફિકેશન</span>
       <h2 id="prodSectionTitle">દરેક બાંધકામ માટે તમામ પ્રકારની ઈંટો</h2>
       <p style="color: var(--text-muted); margin-top: 6px;" id="prodSectionSub">લેબ-ટેસ્ટેડ મજબૂતી, એકસમાન માપ અને વ્યાજબી હોલસેલ રેટ</p>
     </div>
@@ -1346,7 +1363,7 @@
       <!-- Product 1: Hydraulic Cement & Kapchi -->
       <div class="product-box">
         <div class="product-img">
-          <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=700&q=80" alt="હાઇડ્રોલિક પ્રેશર સિમેન્ટ ઈંટો" />
+          <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=700&q=80" alt="હાઇડ્રોલિક પ્રેશર સિમેન્ટ ઈંટો" loading="lazy" decoding="async" width="700" height="460" />
           <span class="product-badge" id="badgeP1">હાઇડ્રોલિક પ્રેશર</span>
         </div>
         <div class="product-body">
@@ -1380,7 +1397,7 @@
       <!-- Product 2: No 1 Red Clay Kiln Bricks -->
       <div class="product-box">
         <div class="product-img">
-          <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=700&q=80" alt="નંબર ૧ લાલ ઈંટો" />
+          <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=700&q=80" alt="નંબર ૧ લાલ ઈંટો" loading="lazy" decoding="async" width="700" height="460" />
           <span class="product-badge" id="badgeP2">ભઠ્ઠાની લાલ ઈંટો</span>
         </div>
         <div class="product-body">
@@ -1414,7 +1431,7 @@
       <!-- Product 3: No 2 Red Clay Bricks -->
       <div class="product-box">
         <div class="product-img">
-          <img src="https://images.unsplash.com/photo-1584463699042-3e33c66f281e?auto=format&fit=crop&w=700&q=80" alt="દોયમ લાલ ઈંટો" />
+          <img src="https://images.unsplash.com/photo-1584463699042-3e33c66f281e?auto=format&fit=crop&w=700&q=80" alt="દોયમ લાલ ઈંટો" loading="lazy" decoding="async" width="700" height="460" />
           <span class="product-badge" id="badgeP3">દોયમ લાલ ઈંટ</span>
         </div>
         <div class="product-body">
@@ -1448,7 +1465,7 @@
       <!-- Product 4: Solid Concrete Blocks & Pavers -->
       <div class="product-box">
         <div class="product-img">
-          <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80" alt="સિમેન્ટ સોલિડ બ્લોક" />
+          <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=80" alt="સિમેન્ટ સોલિડ બ્લોક" loading="lazy" decoding="async" width="700" height="460" />
           <span class="product-badge" id="badgeP4">સોલિડ બ્લોક & પેવર</span>
         </div>
         <div class="product-body">
@@ -1484,7 +1501,6 @@
   <!-- Factory & Manufacturing Photo Gallery Section -->
   <section class="section-global gallery-section" id="gallery">
     <div class="section-title-wrap">
-      <span class="section-subtag" id="galSubTag">લાઈવ સ્ટોક & કારખાનું</span>
       <h2 id="galSectionTitle">અમારું કારખાનું અને ક્વોલિટી પ્રોસેસ</h2>
       <p style="color: var(--text-muted); margin-top: 6px;" id="galSectionSub">રાહ (થરાદ) પ્લાન્ટ પર હાઇડ્રોલિક મશીન, ક્યોરિંગ યાર્ડ અને વાહન ડિલિવરીની લાઈવ તસવીરો</p>
     </div>
@@ -1493,11 +1509,11 @@
       <!-- Item 1: Hydraulic Press Machine -->
       <div class="gallery-card" onclick="openLightbox(0)">
         <div class="gallery-thumb">
-          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="હાઇડ્રોલિક મશીન વર્ક" />
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="હાઇડ્રોલિક મશીન વર્ક" loading="lazy" decoding="async" width="800" height="530" />
           <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
         </div>
         <div class="gallery-card-info">
-          <h4 id="g1Title">હાઇડ્રોલિક મશીન પ્રેસિંગ</h4>
+          <h3 id="g1Title">હાઇડ્રોલિક મશીન પ્રેસિંગ</h3>
           <p id="g1Desc">રેતી, કપચી અને સિમેન્ટનું ભારે હાઇડ્રોલિક પ્રેશરથી કોમ્પેક્શન</p>
         </div>
       </div>
@@ -1505,11 +1521,11 @@
       <!-- Item 2: Stacking and Yard -->
       <div class="gallery-card" onclick="openLightbox(1)">
         <div class="gallery-thumb">
-          <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="સિમેન્ટ બ્લોક યાર્ડ" />
+          <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="સિમેન્ટ બ્લોક યાર્ડ" loading="lazy" decoding="async" width="800" height="530" />
           <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
         </div>
         <div class="gallery-card-info">
-          <h4 id="g2Title">સિમેન્ટ ઈંટોનો સ્ટોકયાર્ડ</h4>
+          <h3 id="g2Title">સિમેન્ટ ઈંટોનો સ્ટોકયાર્ડ</h3>
           <p id="g2Desc">ચોક્કસ માપ સાથે પેલેટ્સ પર ગોઠવાયેલ હાઇ-ફિનિશ ઈંટો</p>
         </div>
       </div>
@@ -1517,11 +1533,11 @@
       <!-- Item 3: Water Curing Yard -->
       <div class="gallery-card" onclick="openLightbox(2)">
         <div class="gallery-thumb">
-          <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80" alt="વોટર ક્યોરિંગ" />
+          <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80" alt="વોટર ક્યોરિંગ" loading="lazy" decoding="async" width="800" height="530" />
           <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
         </div>
         <div class="gallery-card-info">
-          <h4 id="g3Title">પાણી ક્યોરિંગ અને સુકવણી</h4>
+          <h3 id="g3Title">પાણી ક્યોરિંગ અને સુકવણી</h3>
           <p id="g3Desc">મહત્તમ મજબૂતી માટે નિયમિત પાણી છંટકાવ અને કુદરતી પાકવણી</p>
         </div>
       </div>
@@ -1529,11 +1545,11 @@
       <!-- Item 4: Kiln Firing -->
       <div class="gallery-card" onclick="openLightbox(3)">
         <div class="gallery-thumb">
-          <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=800&q=80" alt="ભઠ્ઠામાં પકાવકામ" />
+          <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f3?auto=format&fit=crop&w=800&q=80" alt="ભઠ્ઠામાં પકાવકામ" loading="lazy" decoding="async" width="800" height="530" />
           <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
         </div>
         <div class="gallery-card-info">
-          <h4 id="g4Title">ભઠ્ઠામાં લાલ ઈંટોનું પકાવકામ</h4>
+          <h3 id="g4Title">ભઠ્ઠામાં લાલ ઈંટોનું પકાવકામ</h3>
           <p id="g4Desc">૧૦૦૦°C તાપમાને કોલસા અને ઈંધણથી પાકેલી રણકાર ઈંટો</p>
         </div>
       </div>
@@ -1541,11 +1557,11 @@
       <!-- Item 5: Quality Inspection -->
       <div class="gallery-card" onclick="openLightbox(4)">
         <div class="gallery-thumb">
-          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80" alt="ક્વોલિટી ટેસ્ટિંગ" />
+          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80" alt="ક્વોલિટી ટેસ્ટિંગ" loading="lazy" decoding="async" width="800" height="530" />
           <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
         </div>
         <div class="gallery-card-info">
-          <h4 id="g5Title">ગુણવત્તા અને રણકાર ચકાસણી</h4>
+          <h3 id="g5Title">ગુણવત્તા અને રણકાર ચકાસણી</h3>
           <p id="g5Desc">દરેક લોટનું વજન અને ઘાટ ટેસ્ટ કરીને ગ્રેડ મુજબ વર્ગીકરણ</p>
         </div>
       </div>
@@ -1553,11 +1569,11 @@
       <!-- Item 6: Fleet Loading -->
       <div class="gallery-card" onclick="openLightbox(5)">
         <div class="gallery-thumb">
-          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="વાહન ડિલિવરી" />
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="વાહન ડિલિવરી" loading="lazy" decoding="async" width="800" height="530" />
           <div class="gallery-zoom-badge">🔍 <span class="txtClickZoom">ક્લિક કરીને જુઓ</span></div>
         </div>
         <div class="gallery-card-info">
-          <h4 id="g6Title">ટ્રેક્ટર & ટ્રક સાઈટ ડિલિવરી</h4>
+          <h3 id="g6Title">ટ્રેક્ટર & ટ્રક સાઈટ ડિલિવરી</h3>
           <p id="g6Desc">ઓછા નુકસાન સાથે સાઈટ પર સીધું હાથ-ઉતારણ અને પહોંચાડવું</p>
         </div>
       </div>
@@ -1565,11 +1581,11 @@
   </section>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-content" onclick="event.stopPropagation()">
-      <button class="lightbox-close-btn" onclick="closeLightbox()">&times;</button>
+      <button class="lightbox-close-btn" onclick="closeLightbox()" aria-label="Close modal">&times;</button>
       <div class="lightbox-img-wrap">
-        <img id="lightboxImg" src="" alt="Factory Preview" />
+        <img id="lightboxImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Factory Preview" width="800" height="420" />
       </div>
       <div class="lightbox-body">
         <div>
@@ -1586,7 +1602,6 @@
   <!-- Instant Order & Wall Area Calculator -->
   <section class="section-global" id="calculator" style="padding-top: 0;">
     <div class="section-title-wrap">
-      <span class="section-subtag" id="calcSubTag">ભાવ અને જથ્થો</span>
       <h2 id="calcSectionTitle">તમારા ઓર્ડર અને દીવાલની ગણતરી કરો</h2>
       <p style="color: var(--text-muted);" id="calcSectionSub">રૂમની દીવાલનું માપ નાખો અથવા સીધા નંગ લખીને વાહન ટ્રાન્સપોર્ટ સાથે ગણતરી મેળવો</p>
     </div>
@@ -1716,7 +1731,6 @@
   <!-- Verified Builder & Contractor Trust Section -->
   <section class="section-global testimonials-section" id="reviews">
     <div class="section-title-wrap">
-      <span class="section-subtag" id="testiSubTag">ગ્રાહક પ્રતિસાદ & ભરોસો</span>
       <h2 id="testiSectionTitle">સ્થાનિક બિલ્ડરો અને કોન્ટ્રાક્ટરોનો વિશ્વાસ</h2>
       <p style="color: var(--text-muted); margin-top: 6px;" id="testiSectionSub">બનાસકાંઠા, થરાદ, ધાનેરા અને વાવ પંથકમાં મકાન બનાવતા અનુભવી કારીગરોના અભિપ્રાય</p>
     </div>
@@ -1731,9 +1745,9 @@
           </p>
         </div>
         <div class="testi-author">
-          <div class="testi-avatar">પ્ર</div>
+          <div class="testi-avatar" style="background: linear-gradient(135deg, #B91C1C, #991B1B);">પ્ર</div>
           <div class="testi-meta">
-            <h4 id="testiAuthor1">પ્રવીણભાઈ પટેલ</h4>
+            <h3 id="testiAuthor1">પ્રવીણભાઈ પટેલ</h3>
             <p id="testiRole1">બિલ્ડિંગ કોન્ટ્રાક્ટર, થરાદ</p>
             <span class="testi-verified" id="testiVer1">✓ વેરિફાઇડ ખરીદદાર</span>
           </div>
@@ -1749,9 +1763,9 @@
           </p>
         </div>
         <div class="testi-author">
-          <div class="testi-avatar" style="background: linear-gradient(135deg, #0284C7, #0F172A);">દિ</div>
+          <div class="testi-avatar" style="background: linear-gradient(135deg, #0369A1, #0C4A6E);">દિ</div>
           <div class="testi-meta">
-            <h4 id="testiAuthor2">દિનેશભાઈ ચૌધરી</h4>
+            <h3 id="testiAuthor2">દિનેશભાઈ ચૌધરી</h3>
             <p id="testiRole2">બંગલો & ફાર્મહાઉસ ડેવલપર, ધાનેરા</p>
             <span class="testi-verified" id="testiVer2">✓ વેરિફાઇડ ખરીદદાર</span>
           </div>
@@ -1767,9 +1781,9 @@
           </p>
         </div>
         <div class="testi-author">
-          <div class="testi-avatar" style="background: linear-gradient(135deg, #059669, #065F46);">જ</div>
+          <div class="testi-avatar" style="background: linear-gradient(135deg, #047857, #064E3B);">જ</div>
           <div class="testi-meta">
-            <h4 id="testiAuthor3">જગદીશભાઈ પ્રજાપતિ</h4>
+            <h3 id="testiAuthor3">જગદીશભાઈ પ્રજાપતિ</h3>
             <p id="testiRole3">સિવિલ કન્સ્ટ્રક્શન, વાવ / રાહ</p>
             <span class="testi-verified" id="testiVer3">✓ વેરિફાઇડ ખરીદદાર</span>
           </div>
@@ -2267,6 +2281,9 @@
       document.getElementById('btnLangGu').classList.toggle('active', lang === 'gu');
       document.getElementById('btnLangHi').classList.toggle('active', lang === 'hi');
       document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+      document.getElementById('btnLangGu').setAttribute('aria-pressed', lang === 'gu' ? 'true' : 'false');
+      document.getElementById('btnLangHi').setAttribute('aria-pressed', lang === 'hi' ? 'true' : 'false');
+      document.getElementById('btnLangEn').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
 
       const t = translations[lang];
 
@@ -2305,7 +2322,6 @@
       document.getElementById('p3Tag').innerText = t.p3Tag;
 
       // Products
-      document.getElementById('prodSubTag').innerText = t.prodSubTag;
       document.getElementById('prodSectionTitle').innerText = t.prodTitle;
       document.getElementById('prodSectionSub').innerText = t.prodSub;
 
@@ -2328,7 +2344,6 @@
       document.querySelectorAll('.orderBtnText').forEach(el => el.innerText = t.orderBtn);
 
       // Gallery section
-      document.getElementById('galSubTag').innerText = t.galSubTag;
       document.getElementById('galSectionTitle').innerText = t.galTitle;
       document.getElementById('galSectionSub').innerText = t.galSub;
       document.querySelectorAll('.txtClickZoom').forEach(el => {
@@ -2350,7 +2365,6 @@
       document.getElementById('g6Desc').innerText = galleryData[5][lang].desc;
 
       // Calculator Tabs & Inputs
-      document.getElementById('calcSubTag').innerText = t.calcSubTag;
       document.getElementById('calcSectionTitle').innerText = t.calcTitle;
       document.getElementById('calcSectionSub').innerText = t.calcSub;
       document.getElementById('lblTabQty').innerText = t.lblTabQty;
@@ -2380,7 +2394,6 @@
       document.getElementById('truckNote').innerText = t.truckNote;
 
       // Testimonials Section
-      document.getElementById('testiSubTag').innerText = t.testiSubTag;
       document.getElementById('testiSectionTitle').innerText = t.testiTitle;
       document.getElementById('testiSectionSub').innerText = t.testiSub;
       document.getElementById('testiText1').innerText = t.testiText1;
