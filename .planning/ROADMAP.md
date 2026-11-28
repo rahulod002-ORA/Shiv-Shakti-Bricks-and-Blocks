@@ -27,9 +27,9 @@ Structured 4-phase roadmap to transform the Shiv Shakti Bricks web presence into
 
 ### Phase 4: Local SEO, Social Previews & Vercel Production
 *Focus: Organic search visibility and sharing optimization.*
-- [ ] Add LocalBusiness JSON-LD schema with exact coordinates and partner contacts (`SEO-01`)
-- [ ] Configure OpenGraph tags for rich WhatsApp, Facebook, and Twitter link cards (`SEO-02`)
-- [ ] Deploy updated build to Vercel production and verify live performance
+- [x] Add LocalBusiness JSON-LD schema with exact coordinates and partner contacts (`SEO-01`)
+- [x] Configure OpenGraph tags for rich WhatsApp, Facebook, and Twitter link cards (`SEO-02`)
+- [x] Deploy updated build to Vercel production and verify live performance
 
 ---
 *Roadmap defined: 2026-11-28*
