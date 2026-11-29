@@ -14,6 +14,8 @@ export type ProductKey =
 
 export type FleetType = 'brick' | 'block' | 'cement';
 export type ProductTabKey = 'all' | 'bricks' | 'cement';
+export type MasonryKey = 'std_brick' | 'heavy_brick' | 'block_6' | 'block_8';
+export type WallThickness = 'single' | 'double';
 
 export const OFFICE_PHONE = '919274484130';
 export const DISPLAY_PHONE = '92744 84130';
@@ -491,6 +493,169 @@ export const TESTIMONIALS: Record<
   ],
 };
 
+export interface DeliveryPreset {
+  id: string;
+  kmApprox: number;
+  label: Record<Lang, string>;
+  dispatchWindow: Record<Lang, string>;
+}
+
+export const DELIVERY_PRESETS: DeliveryPreset[] = [
+  {
+    id: 'rah',
+    kmApprox: 2,
+    label: { gu: 'રાહ (~2 km)', hi: 'राह (~2 km)', en: 'Rah (~2 km)' },
+    dispatchWindow: {
+      gu: 'રાહ પ્લાન્ટ નજીક · તે જ દિવસે ડિલિવરી',
+      hi: 'राह प्लांट के पास · उसी दिन डिलीवरी',
+      en: 'Plant gate area · Same-day dispatch',
+    },
+  },
+  {
+    id: 'tharad',
+    kmApprox: 18,
+    label: { gu: 'થરાદ (~18 km)', hi: 'थराद (~18 km)', en: 'Tharad (~18 km)' },
+    dispatchWindow: {
+      gu: 'રાહ થી ~18 km · તે જ દિવસે કે બીજે દિવસે સવારે',
+      hi: 'राह से ~18 km · उसी दिन या अगली सुबह',
+      en: '~18 km from Rah · Same-day or next morning',
+    },
+  },
+  {
+    id: 'dhanera',
+    kmApprox: 28,
+    label: { gu: 'ધાનેરા (~28 km)', hi: 'धानेरा (~28 km)', en: 'Dhanera (~28 km)' },
+    dispatchWindow: {
+      gu: 'રાહ થી ~28 km · તે જ દિવસે કે બીજે દિવસે સવારે',
+      hi: 'राह से ~28 km · उसी दिन या अगली सुबह',
+      en: '~28 km from Rah · Same-day or next morning',
+    },
+  },
+  {
+    id: 'lakhani',
+    kmApprox: 26,
+    label: { gu: 'લાખણી (~26 km)', hi: 'लाखणी (~26 km)', en: 'Lakhani (~26 km)' },
+    dispatchWindow: {
+      gu: 'રાહ થી ~26 km · તે જ દિવસે કે બીજે દિવસે સવારે',
+      hi: 'राह से ~26 km · उसी दिन या अगली सुबह',
+      en: '~26 km from Rah · Same-day or next morning',
+    },
+  },
+  {
+    id: 'vav',
+    kmApprox: 35,
+    label: { gu: 'વાવ (~35 km)', hi: 'वाव (~35 km)', en: 'Vav (~35 km)' },
+    dispatchWindow: {
+      gu: 'રાહ થી ~35 km · નિયત સમય મુજબ સવારનો ફેરો',
+      hi: 'राह से ~35 km · तय समय पर सुबह की ट्रिप',
+      en: '~35 km from Rah · Scheduled morning dispatch',
+    },
+  },
+  {
+    id: 'sanchor',
+    kmApprox: 38,
+    label: { gu: 'સાંચોર (~38 km)', hi: 'सांचोर (~38 km)', en: 'Sanchor (~38 km)' },
+    dispatchWindow: {
+      gu: 'રાહ થી ~38 km · નિયત સમય મુજબ હાઈવે ટ્રક/ટ્રેક્ટર ફેરો',
+      hi: 'राह से ~38 km · तय समय पर हाईवे डिलीवरी',
+      en: '~38 km from Rah · Scheduled highway dispatch',
+    },
+  },
+];
+
+export const MASONRY_COMPARE_SPECS: Array<{
+  key: MasonryKey;
+  dimensionsIn: string;
+  areaWidthPct: number;
+  thicknessIn: number;
+  brickEquiv: number;
+  strengthLabel: string;
+}> = [
+  {
+    key: 'std_brick',
+    dimensionsIn: '9" × 4" × 3"',
+    areaWidthPct: 28,
+    thicknessIn: 4,
+    brickEquiv: 1,
+    strengthLabel: '10.5–12 N/mm²',
+  },
+  {
+    key: 'heavy_brick',
+    dimensionsIn: '9" × 4.5" × 3"',
+    areaWidthPct: 32,
+    thicknessIn: 4.5,
+    brickEquiv: 1,
+    strengthLabel: '12.0+ N/mm²',
+  },
+  {
+    key: 'block_6',
+    dimensionsIn: '12" × 6" × 8"',
+    areaWidthPct: 76,
+    thicknessIn: 6,
+    brickEquiv: 4,
+    strengthLabel: 'M25–M30',
+  },
+  {
+    key: 'block_8',
+    dimensionsIn: '12" × 8" × 8"',
+    areaWidthPct: 100,
+    thicknessIn: 8,
+    brickEquiv: 4,
+    strengthLabel: 'M30',
+  },
+];
+
+export function estimateMasonryFromWall(params: {
+  lengthFt: number;
+  heightFt: number;
+  productKey: MasonryKey;
+  thickness: WallThickness;
+}) {
+  const { lengthFt, heightFt, productKey, thickness } = params;
+  const sqFt = Math.max(0, lengthFt * heightFt);
+  if (sqFt <= 0) {
+    return { sqFt: 0, units: 0, mortarBags: 0 };
+  }
+
+  const isBlock = productKey === 'block_6' || productKey === 'block_8';
+  let rawUnits = 0;
+
+  if (isBlock) {
+    // 12" x 8" face + 3/8" joint ~ 0.72 sq.ft per block face (+4% site cut allowance)
+    rawUnits = (sqFt / 0.72) * 1.04;
+    const roundedUnits = Math.max(20, Math.ceil(rawUnits / 10) * 10);
+    const mortarBags = Math.max(1, Math.ceil(roundedUnits / 350));
+    return { sqFt: Math.round(sqFt), units: roundedUnits, mortarBags };
+  }
+
+  // Standard 9" x 3" face + 3/8" joint ~ 0.22 sq.ft per brick (+5% site allowance)
+  const layers = thickness === 'double' ? 2 : 1;
+  rawUnits = (sqFt / 0.22) * layers * 1.05;
+  const roundedUnits = Math.max(50, Math.ceil(rawUnits / 50) * 50);
+  const mortarBags = Math.max(1, Math.ceil(roundedUnits / 1000));
+  return { sqFt: Math.round(sqFt), units: roundedUnits, mortarBags };
+}
+
+export function getIstPlantStatus(now = new Date()): { isOpen: boolean } {
+  try {
+    const hourStr = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kolkata',
+      hour: 'numeric',
+      hour12: false,
+    }).format(now);
+    const hour = parseInt(hourStr, 10);
+    if (!Number.isNaN(hour)) {
+      return { isOpen: hour >= 7 && hour < 20 };
+    }
+  } catch {
+    // fallback below
+  }
+  const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
+  const istMinutes = (utcMinutes + 330) % 1440;
+  const istHour = Math.floor(istMinutes / 60);
+  return { isOpen: istHour >= 7 && istHour < 20 };
+}
+
 export const UI_COPY = {
   gu: {
     pageTitle: 'શિવશક્તિ બ્રિક્સ & બ્લોક | રાહ, થરાદ (બનાસકાંઠા)',
@@ -515,9 +680,14 @@ export const UI_COPY = {
     heroWaGreeting: 'નમસ્તે શિવશક્તિ બ્રિક્સ, મારે ઈંટો અને સિમેન્ટના ભાવ જાણવા છે.',
     heroCalcBtn: 'ભાવ અને ફેરા ગણો',
     heroPlantCaption: 'રાહ - ધાનેરા હાઈવે સ્ટોકયાર્ડ · રોજ 7:00 થી 8:00 ખુલ્લું',
+    liveRateBadge: 'તાજા ફેક્ટરી ભાવ',
+    statusOpenNow: 'અત્યારે ખુલ્લું · રાત્રે 8:00 સુધી',
+    statusClosedNow: 'ઓફીસ બંધ · સવારે 7:00 વાગ્યે ખુલશે',
     cardTitle: 'સીધો ફોન અને ઓફીસ સંપર્ક',
     cardSub: 'આજના ફેક્ટરી ભાવ અને ડિલિવરી માટે સીધો કોલ કરો',
     callNumberLabel: 'કોલ 92744 84130',
+    copyPhoneBtn: 'નંબર કોપી',
+    phoneCopiedLabel: 'કોપી થયો',
     partners: [
       { name: 'ગૌતમભાઈ પી. પ્રજાપતિ', tag: 'ઓફીસ' },
       { name: 'અશોકભાઈ બી. ઓડ', tag: 'પાર્ટનર' },
@@ -532,6 +702,8 @@ export const UI_COPY = {
     cat1Desc: 'સ્વ-ઉત્પાદિત M20–M30 ગ્રેડ હાઇડ્રોલિક પ્રેશર બનાવટો',
     cat2Title: 'બિલ્ડિંગ સિમેન્ટ સપ્લાય (50 kg)',
     cat2Desc: 'ચણતર, પ્લાસ્ટર અને RCC માટે સીલબંધ OPC 53 અને PPC બેગ્સ',
+    compareTitle: 'સાઈઝ અને કદ સરખામણી',
+    compareEquivWord: 'ઈંટો બરાબર',
     unitPerText: '/ નંગથી',
     bagPerText: '/ બેગથી',
     orderBtn: 'ગણો & ઓર્ડર',
@@ -562,21 +734,34 @@ export const UI_COPY = {
       p6UseVal: 'ચણતર, પ્લાસ્ટર, ભેજ રક્ષણ',
     } as Record<string, string>,
     calcTitle: 'ઓર્ડર રકમ અને ફેરા ગણતરી',
-    calcSub: 'જથ્થો અને સાઈટનું ગામ પસંદ કરી અંદાજિત ખર્ચ અને વાહન ફેરા તપાસો',
+    calcSub: 'જથ્થો અથવા દીવાલનું માપ નાખીને અંદાજિત ખર્ચ, વાહન ફેરા અને કોમ્બો ઓર્ડર તપાસો',
+    modeQtyTab: 'જથ્થા મુજબ (નંગ / બેગ)',
+    modeWallTab: 'દીવાલ માપ મુજબ (ફૂટ)',
+    wallLengthLabel: 'દીવાલની લંબાઈ (ફૂટ)',
+    wallHeightLabel: 'દીવાલની ઊંચાઈ (ફૂટ)',
+    wallThickLabel: 'દીવાલની જાડાઈ',
+    wallSingleOpt: '4.5" પાતળી દીવાલ',
+    wallDoubleOpt: '9" મજબૂત દીવાલ',
+    wallEstOutLabel: 'અંદાજિત જરૂરિયાત (મોર્ટાર માપ સાથે)',
+    wallCementHint: 'ચણતર માટે અંદાજે',
+    wallApplyBtn: 'ગણતરીમાં ઉમેરો',
     lblBrickType: 'બનાવટ અથવા સિમેન્ટ પસંદ કરો',
     optGroupBricks: 'સિમેન્ટ ઈંટો અને સોલિડ બ્લોક્સ',
     optGroupCement: 'સિમેન્ટ બેગ્સ (50 kg)',
     lblQtyBrick: 'કેટલી ઈંટો જોઈએ છે (નંગ)',
     lblQtyBlock: 'કેટલા બ્લોક જોઈએ છે (નંગ)',
     lblQtyCement: 'કેટલી સિમેન્ટ બેગ જોઈએ છે (50 kg)',
+    addToLoadBtn: 'કોમ્બો લિસ્ટમાં ઉમેરો',
+    loadSlipTitle: 'તમારી ઓર્ડર લિસ્ટ',
+    clearLoadBtn: 'ખાલી કરો',
     lblLoc: 'ગામ / સાઈટનું સ્થળ',
     locPlaceholder: 'દા.ત. રાહ, ધાનેરા, થરાદ, વાવ',
-    calcEst: 'અંદાજિત રકમ',
+    calcEst: 'અંદાજિત મટીરીયલ રકમ',
     summaryBrickLabel: 'જથ્થો',
     unitBrick: 'નંગ',
     unitBlock: 'બ્લોક',
     unitCement: 'બેગ',
-    calcNote: 'ભાડું ડિલિવરી અંતર મુજબ અલગ રહેશે',
+    calcNote: 'ટ્રાન્સપોર્ટ ભાડું ગામ અને અંતર મુજબ અલગ રહેશે',
     calcSendBtn: 'WhatsApp પર ઓર્ડર મોકલો',
     fleetHeader: 'વાહન ટ્રાન્સપોર્ટ અંદાજ',
     fleetTractorBrick: 'ટ્રેક્ટર - ટ્રોલી',
@@ -590,6 +775,8 @@ export const UI_COPY = {
     fleetNoteBlockTruck: 'ક્ષમતા: 900 – 1,200 બ્લોક પ્રતિ ફેરો. મોટી કમ્પાઉન્ડ વોલ અને ગોડાઉન માટે.',
     fleetNoteCementTractor: 'ક્ષમતા: 50 – 100 બેગ પ્રતિ ફેરો. નજીકની સાઈટ અને સ્લેબ માટે અનુકૂળ.',
     fleetNoteCementTruck: 'ક્ષમતા: 200 – 300 બેગ પ્રતિ ફેરો. મોટા RCC સ્લેબ અને હોલસેલ સપ્લાય માટે.',
+    combinedFleetNoteTractor: 'સંયુક્ત લોડમાં ટ્રેક્ટર/પિકઅપ ક્ષમતા મુજબ ફેરા ગણવામાં આવ્યા છે',
+    combinedFleetNoteTruck: 'વધુ જથ્થા માટે ડમ્પર/ટ્રક દ્વારા એકસાથે સપ્લાય અનુકૂળ રહેશે',
     tripWord: 'ફેરો',
     tripsWord: 'ફેરા',
     galTitle: 'કારખાનું, પ્રક્રિયા અને ડિલિવરી',
@@ -654,9 +841,14 @@ export const UI_COPY = {
     heroWaGreeting: 'नमस्ते शिवशक्ति ब्रिक्स, मुझे ईंटों और सीमेंट का ऑर्डर देना है।',
     heroCalcBtn: 'रेट और ट्रिप गिनें',
     heroPlantCaption: 'राह - धानेरा हाईवे यार्ड · प्रतिदिन 7:00 से 8:00 खुला',
+    liveRateBadge: 'ताजा फैक्ट्री रेट',
+    statusOpenNow: 'अभी खुला · रात 8:00 तक',
+    statusClosedNow: 'ऑफिस बंद · सुबह 7:00 खुलेगा',
     cardTitle: 'सीधा फोन और ऑफिस संपर्क',
     cardSub: 'आज के थोक रेट और डिलीवरी के लिए सीधा कॉल करें',
     callNumberLabel: 'कॉल 92744 84130',
+    copyPhoneBtn: 'नंबर कॉपी',
+    phoneCopiedLabel: 'कॉपी हुआ',
     partners: [
       { name: 'गौतमभाई पी. प्रजापति', tag: 'ऑफिस' },
       { name: 'अशोकभाई बी. ओड', tag: 'पार्टनर' },
@@ -671,6 +863,8 @@ export const UI_COPY = {
     cat1Desc: 'प्लांट में निर्मित M20–M30 ग्रेड हाइड्रोलिक प्रेशर उत्पाद',
     cat2Title: 'बिल्डिंग सीमेंट सप्लाई (50 kg)',
     cat2Desc: 'चिनाई, प्लास्टर व RCC कार्य के लिए सीलबंद OPC 53 और PPC बैग्स',
+    compareTitle: 'साइज और माप तुलना',
+    compareEquivWord: 'ईंटों बराबर',
     unitPerText: '/ नग से',
     bagPerText: '/ बैग से',
     orderBtn: 'गिनें & ऑर्डर',
@@ -701,21 +895,34 @@ export const UI_COPY = {
       p6UseVal: 'चिनाई, प्लास्टर, नमी सुरक्षा',
     } as Record<string, string>,
     calcTitle: 'ऑर्डर राशि व वाहन ट्रिप अनुमान',
-    calcSub: 'उत्पाद व मात्रा दर्ज कर कुल अनुमानित मूल्य और वाहन चक्कर देखें',
+    calcSub: 'मात्रा या दीवार का माप दर्ज कर अनुमानित मूल्य, वाहन चक्कर और कॉम्बो ऑर्डर देखें',
+    modeQtyTab: 'मात्रा से (नग / बैग)',
+    modeWallTab: 'दीवार माप से (फीट)',
+    wallLengthLabel: 'दीवार की लंबाई (फीट)',
+    wallHeightLabel: 'दीवार की ऊंचाई (फीट)',
+    wallThickLabel: 'दीवार की मोटाई',
+    wallSingleOpt: '4.5" सिंगल ईंट दीवार',
+    wallDoubleOpt: '9" मुख्य दीवार',
+    wallEstOutLabel: 'अनुमानित आवश्यकता (मोर्टार जोड़ सहित)',
+    wallCementHint: 'चिनाई के लिए लगभग',
+    wallApplyBtn: 'अनुमान में जोड़ें',
     lblBrickType: 'उत्पाद या सीमेंट चुनें',
     optGroupBricks: 'सीमेंट ईंटें और सॉलिड ब्लॉक्स',
     optGroupCement: 'सीमेंट बैग्स (50 kg)',
     lblQtyBrick: 'कितनी ईंटें चाहिए (नग)',
     lblQtyBlock: 'कितने ब्लॉक चाहिए (नग)',
     lblQtyCement: 'कितने सीमेंट बैग चाहिए (50 kg)',
+    addToLoadBtn: 'ऑर्डर सूची में जोड़ें',
+    loadSlipTitle: 'आपकी ऑर्डर सूची',
+    clearLoadBtn: 'साफ करें',
     lblLoc: 'गांव / साइट का स्थान',
     locPlaceholder: 'जैसे: राह, धानेरा, थराद, वाव',
-    calcEst: 'अनुमानित राशि',
+    calcEst: 'अनुमानित सामग्री राशि',
     summaryBrickLabel: 'मात्रा',
     unitBrick: 'नग',
     unitBlock: 'ब्लॉक',
     unitCement: 'बैग',
-    calcNote: 'परिवहन भाड़ा दूरी के अनुसार अलग रहेगा',
+    calcNote: 'परिवहन भाड़ा गांव व दूरी के अनुसार अलग रहेगा',
     calcSendBtn: 'WhatsApp पर ऑर्डर भेजें',
     fleetHeader: 'वाहन परिवहन अनुमान',
     fleetTractorBrick: 'ट्रैक्टर - ट्रॉली',
@@ -729,6 +936,8 @@ export const UI_COPY = {
     fleetNoteBlockTruck: 'क्षमता: 900 – 1,200 ब्लॉक प्रति चक्कर। बड़ी बाउंड्री और गोदाम के लिए।',
     fleetNoteCementTractor: 'क्षमता: 50 – 100 बैग प्रति चक्कर। नजदीकी साइट और छोटे स्लैब के लिए।',
     fleetNoteCementTruck: 'क्षमता: 200 – 300 बैग प्रति चक्कर। बड़े RCC स्लैब और थोक सप्लाई के लिए।',
+    combinedFleetNoteTractor: 'संयुक्त लोड के अनुसार ट्रैक्टर/पिकअप ट्रिप का अनुमान',
+    combinedFleetNoteTruck: 'अधिक संयुक्त मात्रा के लिए डंपर/ट्रक सप्लाई अनुकूल है',
     tripWord: 'चक्कर',
     tripsWord: 'चक्कर',
     galTitle: 'कारखाना, निर्माण प्रक्रिया व डिलीवरी',
@@ -793,9 +1002,14 @@ export const UI_COPY = {
     heroWaGreeting: 'Hello Shivshakti Bricks, I want to request current rates for bricks and cement.',
     heroCalcBtn: 'Estimate cost & trips',
     heroPlantCaption: 'Rah - Dhanera Highway yard · Open 7:00 AM to 8:00 PM daily',
+    liveRateBadge: 'Factory rate schedule',
+    statusOpenNow: 'Open now · Until 8:00 PM',
+    statusClosedNow: 'Closed now · Opens 7:00 AM',
     cardTitle: 'Direct plant & partner desk',
     cardSub: 'Call our office number to confirm day rates and dispatch slots',
     callNumberLabel: 'Call 92744 84130',
+    copyPhoneBtn: 'Copy number',
+    phoneCopiedLabel: 'Number copied',
     partners: [
       { name: 'Gautambhai P. Prajapati', tag: 'Office' },
       { name: 'Ashokbhai B. Od', tag: 'Partner' },
@@ -810,6 +1024,8 @@ export const UI_COPY = {
     cat1Desc: 'Plant-pressed M20 to M30 concrete masonry units in four sizes',
     cat2Title: 'Portland cement supply (50 kg)',
     cat2Desc: 'Sealed OPC 53 grade and PPC masonry bags stocked for direct dispatch',
+    compareTitle: 'Size & coverage comparison',
+    compareEquivWord: 'brick area',
     unitPerText: '/ unit',
     bagPerText: '/ bag',
     orderBtn: 'Estimate',
@@ -840,13 +1056,26 @@ export const UI_COPY = {
       p6UseVal: 'Masonry bedding & plastering',
     } as Record<string, string>,
     calcTitle: 'Cost & vehicle trip estimator',
-    calcSub: 'Select a product and quantity to calculate material cost and tractor or dumper trips',
+    calcSub: 'Enter units directly or size a wall in feet to calculate bricks, cement, and vehicle trips',
+    modeQtyTab: 'By quantity',
+    modeWallTab: 'By wall size (ft)',
+    wallLengthLabel: 'Wall length (ft)',
+    wallHeightLabel: 'Wall height (ft)',
+    wallThickLabel: 'Wall thickness',
+    wallSingleOpt: '4.5" single brick wall',
+    wallDoubleOpt: '9" double brick wall',
+    wallEstOutLabel: 'Estimated units needed (incl. mortar joints)',
+    wallCementHint: 'Estimated mortar cement',
+    wallApplyBtn: 'Apply to estimate',
     lblBrickType: 'Brick, block, or cement grade',
     optGroupBricks: 'Cement bricks & solid blocks',
     optGroupCement: 'Cement bags (50 kg)',
     lblQtyBrick: 'Bricks required (pieces)',
     lblQtyBlock: 'Blocks required (pieces)',
     lblQtyCement: 'Cement bags required (50 kg)',
+    addToLoadBtn: 'Add to dispatch slip',
+    loadSlipTitle: 'Combined order slip',
+    clearLoadBtn: 'Clear',
     lblLoc: 'Village or site location',
     locPlaceholder: 'Rah, Dhanera, Tharad, Vav',
     calcEst: 'Estimated material cost',
@@ -854,7 +1083,7 @@ export const UI_COPY = {
     unitBrick: 'pcs',
     unitBlock: 'blocks',
     unitCement: 'bags',
-    calcNote: 'Transport freight varies by distance',
+    calcNote: 'Transport freight varies by village and distance',
     calcSendBtn: 'Send order details on WhatsApp',
     fleetHeader: 'Estimated vehicle trips',
     fleetTractorBrick: 'Tractor - Trolley',
@@ -868,6 +1097,8 @@ export const UI_COPY = {
     fleetNoteBlockTruck: '900 – 1,200 blocks per trip. Suited for commercial yards and halls.',
     fleetNoteCementTractor: '50 – 100 bags per trip. Practical for nearby sites and slab pours.',
     fleetNoteCementTruck: '200 – 300 bags per trip. Suited for large RCC slabs and bulk yards.',
+    combinedFleetNoteTractor: 'Estimated tractor trips for the combined material load',
+    combinedFleetNoteTruck: 'Heavy dumper recommended for combined bulk volume',
     tripWord: 'trip',
     tripsWord: 'trips',
     galTitle: 'Plant & manufacturing process',
@@ -915,57 +1146,59 @@ export function buildProductInquiryUrl(product: ProductItem, lang: Lang): string
   const name = product.copy[lang].shortName;
   let msg = '';
   if (lang === 'gu') {
-    msg = `નમસ્તે શિવશક્તિ બ્રિક્સ, મારે *${name}* નો ભાવ અને ડિલિવરી વિશે પૂછવું છે.`;
+    msg = `નમસ્તે શિવશક્તિ બ્રિક્સ, મારે *${name}* (₹${product.rateDisplay}) નો ભાવ અને ડિલિવરી વિશે પૂછવું છે.`;
   } else if (lang === 'hi') {
-    msg = `नमस्ते शिवशक्ति ब्रिक्स, मुझे *${name}* का भाव और डिलीवरी की जानकारी चाहिए।`;
+    msg = `नमस्ते शिवशक्ति ब्रिक्स, मुझे *${name}* (₹${product.rateDisplay}) का भाव और डिलीवरी की जानकारी चाहिए।`;
   } else {
-    msg = `Hello Shivshakti Bricks, please share current rates and dispatch availability for ${name}.`;
+    msg = `Hello Shivshakti Bricks, please share dispatch availability for ${name} (₹${product.rateDisplay}).`;
   }
   return `https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(msg)}`;
 }
 
-export function buildOrderInquiryUrl(params: {
-  product: ProductItem;
-  qty: number;
+export function buildMultiOrderInquiryUrl(params: {
+  items: Array<{ product: ProductItem; qty: number }>;
   site: string;
   total: number;
+  trolleyTrips: number;
+  truckTrips: number;
+  useTruck: boolean;
   lang: Lang;
 }): string {
-  const { product, qty, site, total, lang } = params;
+  const { items, site, total, trolleyTrips, truckTrips, useTruck, lang } = params;
   const t = UI_COPY[lang];
-  const itemName = product.copy[lang].shortName;
   const formattedTotal = `₹${total.toLocaleString('en-IN')}`;
-  const unitText =
-    product.fleetType === 'cement'
-      ? t.unitCement
-      : product.fleetType === 'block'
-        ? t.unitBlock
-        : t.unitBrick;
 
-  const trolleyTrips = Math.max(1, Math.ceil(qty / product.tractorCap));
-  const truckTrips = Math.max(1, Math.ceil(qty / product.truckCap));
-  const useTruck = qty > product.truckThreshold;
-  const tractorLabel =
-    product.fleetType === 'cement' ? t.fleetTractorCement : t.fleetTractorBrick;
+  const lines = items
+    .map(({ product, qty }) => {
+      const unitText =
+        product.fleetType === 'cement'
+          ? t.unitCement
+          : product.fleetType === 'block'
+            ? t.unitBlock
+            : t.unitBrick;
+      const subtotal = Math.round(product.rate * qty).toLocaleString('en-IN');
+      return `• ${product.copy[lang].shortName}: ${qty.toLocaleString('en-IN')} ${unitText} (₹${subtotal})`;
+    })
+    .join('\n');
 
   let vehicleRec = '';
   if (lang === 'gu') {
-    vehicleRec = useTruck ? `${truckTrips} ટ્રક ફેરા` : `${trolleyTrips} ${tractorLabel} ફેરા`;
+    vehicleRec = useTruck ? `${truckTrips} ટ્રક / ડમ્પર ફેરા` : `${trolleyTrips} ટ્રેક્ટર - ટ્રોલી ફેરા`;
   } else if (lang === 'hi') {
-    vehicleRec = useTruck ? `${truckTrips} ट्रक चक्कर` : `${trolleyTrips} ${tractorLabel} चक्कर`;
+    vehicleRec = useTruck ? `${truckTrips} ट्रक / डंपर चक्कर` : `${trolleyTrips} ट्रैक्टर - ट्रॉली चक्कर`;
   } else {
     vehicleRec = useTruck
       ? `${truckTrips} Heavy Truck trips`
-      : `${trolleyTrips} ${tractorLabel} trips`;
+      : `${trolleyTrips} Tractor-Trolley trips`;
   }
 
   let message = '';
   if (lang === 'gu') {
-    message = `*નવો ઓર્ડર / પૂછપરછ (શિવશક્તિ બ્રિક્સ & બ્લોક)*\n\n- બનાવટ: ${itemName}\n- જરૂરિયાત: ${qty.toLocaleString('en-IN')} ${unitText}\n- વાહન ભલામણ: ${vehicleRec}\n- ડિલિવરી સ્થળ: ${site}\n- અંદાજિત રકમ: ${formattedTotal}\n\nકૃપા કરીને ડિલિવરી સમય અને ચોક્કસ ભાવ જણાવશો.`;
+    message = `*નવો ઓર્ડર / પૂછપરછ (શિવશક્તિ બ્રિક્સ & બ્લોક)*\n\n${lines}\n\n- વાહન ભલામણ: ${vehicleRec}\n- ડિલિવરી સ્થળ: ${site}\n- કુલ અંદાજિત રકમ: ${formattedTotal}\n\nકૃપા કરીને ડિલિવરી સમય અને ચોક્કસ ભાવ જણાવશો.`;
   } else if (lang === 'hi') {
-    message = `*नया ऑर्डर / पूछताछ (शिवशक्ति ब्रिक्स & ब्लॉक)*\n\n- उत्पाद: ${itemName}\n- मात्रा: ${qty.toLocaleString('en-IN')} ${unitText}\n- वाहन अनुशंसा: ${vehicleRec}\n- डिलीवरी स्थान: ${site}\n- अनुमानित राशि: ${formattedTotal}\n\nकृपया डिलीवरी समय और अंतिम थोक भाव बताएं।`;
+    message = `*नया ऑर्डर / पूछताछ (शिवशक्ति ब्रिक्स & ब्लॉक)*\n\n${lines}\n\n- वाहन अनुशंसा: ${vehicleRec}\n- डिलीवरी स्थान: ${site}\n- कुल अनुमानित राशि: ${formattedTotal}\n\nकृपया डिलीवरी समय और अंतिम थोक भाव बताएं।`;
   } else {
-    message = `Order inquiry (Shivshakti Bricks & Block)\n\n- Product: ${itemName}\n- Quantity: ${qty.toLocaleString('en-IN')} ${unitText}\n- Fleet estimate: ${vehicleRec}\n- Delivery site: ${site}\n- Estimated cost: ${formattedTotal}\n\nPlease confirm dispatch availability and freight.`;
+    message = `Order inquiry (Shivshakti Bricks & Block)\n\n${lines}\n\n- Fleet estimate: ${vehicleRec}\n- Delivery site: ${site}\n- Estimated total: ${formattedTotal}\n\nPlease confirm dispatch schedule and freight.`;
   }
 
   return `https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(message)}`;

@@ -1,0 +1,12 @@
+{
+  "updatedAt": "2026-11-30",
+  "plantStatusOverride": "auto",
+  "rates": {
+    "std_brick": 6.5,
+    "heavy_brick": 7.0,
+    "block_6": 32,
+    "block_8": 42,
+    "cement_opc": 370,
+    "cement_ppc": 350
+  }
+}

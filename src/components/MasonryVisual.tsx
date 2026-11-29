@@ -3,7 +3,7 @@ export type ProcessSchematicKey = 'press' | 'curing' | 'testing' | 'fleet';
 
 export function BrickBlueprintSvg({ variant }: { variant: BrickBlueprintKey }) {
   return (
-    <div className='relative flex h-full w-full items-center justify-center bg-[#EFE9DF]'>
+    <div className='relative flex h-full w-full items-center justify-center bg-[#E6E5E0]'>
       <svg viewBox='0 0 360 270' className='h-full w-full' role='img' aria-hidden='true'>
         <defs>
           <pattern id={`grid-${variant}`} width='24' height='24' patternUnits='userSpaceOnUse'>
@@ -99,7 +99,7 @@ export function BrickBlueprintSvg({ variant }: { variant: BrickBlueprintKey }) {
 
 export function ProcessSchematicSvg({ variant }: { variant: ProcessSchematicKey }) {
   return (
-    <div className='relative flex h-full w-full items-center justify-center bg-[#EFE9DF]'>
+    <div className='relative flex h-full w-full items-center justify-center bg-[#E6E5E0]'>
       <svg viewBox='0 0 360 270' className='h-full w-full' role='img' aria-hidden='true'>
         <defs>
           <pattern id={`proc-${variant}`} width='24' height='24' patternUnits='userSpaceOnUse'>
@@ -143,7 +143,7 @@ export function ProcessSchematicSvg({ variant }: { variant: ProcessSchematicKey 
                 <line x1={x} y1='34' x2={x + 10} y2='62' stroke='#5E554A' strokeWidth='1.2' strokeDasharray='3 3' />
               </g>
             ))}
-            <text x='46' y='204' fill='#3D362E' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
+            <text x='46' y='204' fill='#383B40' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
               7 - 10d
             </text>
           </g>
@@ -170,17 +170,17 @@ export function ProcessSchematicSvg({ variant }: { variant: ProcessSchematicKey 
             <rect x='34' y='96' width='152' height='14' fill='#858078' stroke='#1F1B16' strokeWidth='1' />
             <rect x='34' y='112' width='152' height='14' fill='#6E6A62' stroke='#1F1B16' strokeWidth='1' />
             <circle cx='78' cy='148' r='16' fill='#1F1B16' />
-            <circle cx='78' cy='148' r='6' fill='#EFE9DF' />
+            <circle cx='78' cy='148' r='6' fill='#E6E5E0' />
             <circle cx='144' cy='148' r='16' fill='#1F1B16' />
-            <circle cx='144' cy='148' r='6' fill='#EFE9DF' />
+            <circle cx='144' cy='148' r='6' fill='#E6E5E0' />
             <line x1='194' y1='130' x2='216' y2='130' stroke='#1F1B16' strokeWidth='2' />
             <path d='M 216 90 L 274 90 L 284 128 L 216 128 Z' fill='#B91C1C' stroke='#1F1B16' strokeWidth='1.5' strokeLinejoin='round' />
             <circle cx='226' cy='146' r='20' fill='#1F1B16' />
-            <circle cx='226' cy='146' r='7' fill='#EFE9DF' />
+            <circle cx='226' cy='146' r='7' fill='#E6E5E0' />
             <circle cx='274' cy='154' r='12' fill='#1F1B16' />
-            <circle cx='274' cy='154' r='4' fill='#EFE9DF' />
+            <circle cx='274' cy='154' r='4' fill='#E6E5E0' />
             <line x1='14' y1='168' x2='296' y2='168' stroke='#1F1B16' strokeWidth='1.5' />
-            <text x='26' y='64' fill='#3D362E' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
+            <text x='26' y='64' fill='#383B40' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
               2,800 - 7,000
             </text>
           </g>
