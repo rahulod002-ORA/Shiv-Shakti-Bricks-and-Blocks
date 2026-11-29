@@ -4,3 +4,6 @@ dist
 .dist
 tsconfig.tsbuildinfo
 .impeccable/review
+.agent
+.agents
+.codex
