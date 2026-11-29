@@ -3,24 +3,16 @@ import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import {
   ArrowUpRight,
   Calculator,
-  Check,
-  CheckCircle2,
-  Compass,
-  Copy,
+  Layers,
   MapPin,
   Package,
   Phone,
-  Star,
   Tractor,
   Truck,
-  Users,
   ZoomIn,
 } from 'lucide-react';
 import { AnimatedBackground } from '@/components/motion-primitives/animated-background';
-import { AnimatedGroup } from '@/components/motion-primitives/animated-group';
 import { AnimatedNumber } from '@/components/motion-primitives/animated-number';
-import { BorderTrail } from '@/components/motion-primitives/border-trail';
-import { InView } from '@/components/motion-primitives/in-view';
 import {
   MorphingDialog,
   MorphingDialogClose,
@@ -31,17 +23,17 @@ import {
   MorphingDialogTitle,
   MorphingDialogTrigger,
 } from '@/components/motion-primitives/morphing-dialog';
-import { ScrollProgress } from '@/components/motion-primitives/scroll-progress';
 import { SlidingNumber } from '@/components/motion-primitives/sliding-number';
-import { TextEffect } from '@/components/motion-primitives/text-effect';
 import { TransitionPanel } from '@/components/motion-primitives/transition-panel';
 import { Footer } from '@/components/Footer';
+import { BrandLogoMark } from '@/components/BrandLogo';
+import { BrickBlueprintSvg, ProcessSchematicSvg } from '@/components/MasonryVisual';
 import {
   buildOrderInquiryUrl,
   buildProductInquiryUrl,
   DISPLAY_PHONE,
   GALLERY_ITEMS,
-  imgSrc,
+  HERO_PLANT_PHOTO,
   Lang,
   MAPS_URL,
   OFFICE_PHONE,
@@ -53,26 +45,17 @@ import {
   UI_COPY,
 } from '@/data/catalog';
 
-const PRICE_SPRING = { stiffness: 260, damping: 26, mass: 0.4 };
-const TAP_SPRING = { type: 'spring' as const, stiffness: 450, damping: 30 };
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const TAP_TRANSITION = { duration: 0.14, ease: EASE_OUT };
+const UI_TRANSITION = { type: 'tween' as const, duration: 0.2, ease: EASE_OUT };
+const NUMBER_SPRING = { stiffness: 300, damping: 36, mass: 0.4 };
 
 type SectionId = 'products' | 'calculator' | 'gallery' | 'reviews' | 'location';
 
-function WhatsAppIcon({ className = 'w-[18px] h-[18px]' }: { className?: string }) {
+function WhatsAppIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg className={className} viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'>
       <path d='M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z' />
-    </svg>
-  );
-}
-
-function BrandLogoSvg() {
-  return (
-    <svg width='24' height='24' viewBox='0 0 32 32' fill='none' aria-hidden='true'>
-      <rect x='2' y='3' width='28' height='6.5' rx='1.5' fill='#FFFFFF' fillOpacity='0.95' />
-      <rect x='2' y='12.5' width='12.5' height='6.5' rx='1.5' fill='#FFFFFF' fillOpacity='0.9' />
-      <rect x='17.5' y='12.5' width='12.5' height='6.5' rx='1.5' fill='#FBBF24' />
-      <rect x='2' y='22' width='28' height='6.5' rx='1.5' fill='#FFFFFF' fillOpacity='0.95' />
     </svg>
   );
 }
@@ -92,40 +75,42 @@ function ProductCard({
   const waHref = buildProductInquiryUrl(product, lang);
 
   return (
-    <article className='hover-card-lift flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white'>
-      <div className='relative h-[175px] overflow-hidden bg-slate-200 sm:h-[205px]'>
-        <img
-          src={imgSrc(product.imgBase, 480, 75)}
-          srcSet={`${imgSrc(product.imgBase, 480, 75)} 480w, ${imgSrc(product.imgBase, 800, 80)} 800w`}
-          sizes='(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 380px'
-          alt={itemCopy.alt}
-          width={480}
-          height={315}
-          loading='lazy'
-          decoding='async'
-          className='card-zoom-img h-full w-full object-cover transition-transform duration-300'
-        />
-        <span
-          className={`absolute top-2.5 left-2.5 rounded-full px-2.5 py-1 text-xs font-extrabold ${product.badgeColorClass}`}
-        >
-          {itemCopy.badge}
-        </span>
+    <article className='flex flex-col overflow-hidden rounded-[12px] border border-[#1F1B16]/10 bg-[#FFFFFF] surface-transition hover:border-[#1F1B16]/25'>
+      <div className='aspect-[4/3] w-full overflow-hidden border-b border-[#1F1B16]/10 bg-[#EFE9DF]'>
+        {product.photoSrc ? (
+          <img
+            src={product.photoSrc}
+            alt={itemCopy.alt}
+            width={640}
+            height={480}
+            loading='lazy'
+            decoding='async'
+            className='h-full w-full object-cover'
+          />
+        ) : product.blueprint ? (
+          <BrickBlueprintSvg variant={product.blueprint} />
+        ) : null}
       </div>
 
-      <div className='flex flex-1 flex-col p-4 sm:p-5'>
-        <h3 className='mb-1.5 text-lg font-extrabold text-slate-900 sm:text-xl'>
+      <div className='flex flex-1 flex-col p-5 sm:p-6'>
+        <div className='mb-2 flex items-center justify-between gap-2'>
+          <span className='font-mono text-xs text-[#7B7266]'>{itemCopy.badge}</span>
+          <span className='rounded-[6px] border border-[#1F1B16]/10 bg-[#EFE9DF] px-2 py-0.5 font-mono text-xs text-[#1F1B16] tabular-nums'>
+            ₹{product.rateDisplay}
+          </span>
+        </div>
+
+        <h3 className='text-lg font-medium leading-snug text-[#1F1B16]'>
           {itemCopy.title}
         </h3>
-        <p className='mb-3 text-sm leading-relaxed text-slate-600'>{itemCopy.desc}</p>
+        <p className='mt-2 mb-4 text-sm leading-relaxed text-[#5E554A]'>{itemCopy.desc}</p>
 
-        <table className='mb-3.5 w-full border-collapse border-t border-slate-200 text-xs sm:text-sm'>
+        <table className='mb-4 w-full border-collapse border-t border-[#1F1B16]/10 text-xs sm:text-sm'>
           <tbody>
             {product.specs.map((row) => (
-              <tr key={row.labelKey + row.valKey} className='border-b border-slate-200'>
-                <td className='py-1.5 pr-2 font-semibold text-slate-600'>
-                  {t.specs[row.labelKey]}
-                </td>
-                <td className='py-1.5 text-right font-bold text-slate-900 tabular-nums'>
+              <tr key={row.labelKey + row.valKey} className='border-b border-[#1F1B16]/8'>
+                <td className='py-2 pr-3 text-[#5E554A]'>{t.specs[row.labelKey]}</td>
+                <td className='py-2 text-right font-mono text-xs font-medium text-[#1F1B16] tabular-nums sm:text-sm'>
                   {t.specs[row.valKey]}
                 </td>
               </tr>
@@ -133,30 +118,30 @@ function ProductCard({
           </tbody>
         </table>
 
-        <div className='mt-auto flex items-center justify-between gap-2 border-t border-slate-200 pt-3'>
-          <div className={`text-lg font-extrabold tabular-nums sm:text-xl ${product.priceColorClass}`}>
+        <div className='mt-auto flex items-center justify-between gap-3 pt-2'>
+          <div className='text-xl font-semibold text-[#1F1B16] tabular-nums'>
             ₹{product.rateDisplay}{' '}
-            <span className='text-xs font-semibold text-slate-600'>{unitLabel}</span>
+            <span className='text-xs font-normal text-[#7B7266]'>{unitLabel}</span>
           </div>
 
           <div className='flex items-center gap-2'>
             <motion.a
-              whileTap={{ scale: 0.94 }}
-              transition={TAP_SPRING}
+              whileTap={{ scale: 0.98 }}
+              transition={TAP_TRANSITION}
               href={waHref}
               target='_blank'
               rel='noopener noreferrer'
               aria-label={`WhatsApp inquiry for ${itemCopy.shortName}`}
-              className='inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-emerald-300 bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+              className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-[8px] border border-[#1F1B16]/12 bg-[#EFE9DF] text-[#1F1B16] surface-transition hover:bg-[#E5DDD0]'
             >
               <WhatsAppIcon />
             </motion.a>
             <motion.button
-              whileTap={{ scale: 0.96 }}
-              transition={TAP_SPRING}
+              whileTap={{ scale: 0.98 }}
+              transition={TAP_TRANSITION}
               type='button'
               onClick={() => onSelectCalc(product.key)}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-4 text-sm font-bold ${product.btnColorClass}`}
+              className='inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[8px] bg-[#1F1B16] px-4 text-sm font-medium text-[#FFFFFF] surface-transition hover:bg-[#332D25]'
             >
               {t.orderBtn}
             </motion.button>
@@ -181,74 +166,41 @@ function CategorySection({
   const isCement = category === 'cement';
 
   return (
-    <div className='mb-8 last:mb-0'>
-      <div
-        className={`mb-4 flex flex-col items-start justify-between gap-2.5 rounded-xl border p-3.5 sm:flex-row sm:items-center sm:p-5 ${
-          isCement
-            ? 'border-sky-200 bg-gradient-to-r from-sky-50 to-white'
-            : 'border-red-200 bg-gradient-to-r from-red-50 to-white'
-        }`}
-      >
-        <div className='flex items-center gap-3'>
+    <div className='mb-12 last:mb-0'>
+      <div className='mb-6 flex flex-col justify-between gap-2 border-b border-[#1F1B16]/10 pb-4 sm:flex-row sm:items-end'>
+        <div className='flex items-start gap-3'>
           <div
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
-              isCement
-                ? 'border-sky-200 bg-sky-50 text-sky-700'
-                : 'border-red-200 bg-red-50 text-red-700'
-            }`}
+            className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#1F1B16]/10 bg-[#EFE9DF] text-[#5E554A]'
             aria-hidden='true'
           >
             {isCement ? (
-              <Package className='h-5 w-5' />
+              <Package className='h-4 w-4' strokeWidth={1.5} />
             ) : (
-              <svg width='22' height='22' viewBox='0 0 32 32' fill='none'>
-                <rect x='2' y='4' width='28' height='7' rx='1.5' fill='#B91C1C' />
-                <rect x='2' y='14' width='13' height='7' rx='1.5' fill='#B91C1C' />
-                <rect x='17' y='14' width='13' height='7' rx='1.5' fill='#FBBF24' />
-                <rect x='2' y='24' width='28' height='7' rx='1.5' fill='#B91C1C' />
-              </svg>
+              <Layers className='h-4 w-4' strokeWidth={1.5} />
             )}
           </div>
           <div>
-            <h3 className='text-base font-extrabold text-slate-900 sm:text-lg'>
+            <h3 className='text-lg font-semibold text-[#1F1B16]'>
               {isCement ? t.cat2Title : t.cat1Title}
             </h3>
-            <p className='text-xs text-slate-600 sm:text-sm'>
-              {isCement ? t.cat2Desc : t.cat1Desc}
-            </p>
+            <p className='mt-1 text-sm text-[#5E554A]'>{isCement ? t.cat2Desc : t.cat1Desc}</p>
           </div>
         </div>
-        <span
-          className={`shrink-0 rounded-full border px-3 py-1 text-xs font-bold ${
-            isCement
-              ? 'border-sky-200 bg-sky-50 text-sky-800'
-              : 'border-red-200 bg-red-50 text-red-800'
-          }`}
-        >
-          {isCement ? t.cat2Tag : t.cat1Tag}
+        <span className='font-mono text-xs text-[#7B7266] tabular-nums'>
+          0{items.length}
         </span>
       </div>
 
-      <InView
-        once
-        variants={{
-          hidden: { opacity: 0, y: 14 },
-          visible: { opacity: 1, y: 0 },
-        }}
-        transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-        viewOptions={{ once: true, margin: '0px 0px -30px 0px' }}
-      >
-        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-          {items.map((item) => (
-            <ProductCard
-              key={item.key}
-              product={item}
-              lang={lang}
-              onSelectCalc={onSelectCalc}
-            />
-          ))}
-        </div>
-      </InView>
+      <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+        {items.map((item) => (
+          <ProductCard
+            key={item.key}
+            product={item}
+            lang={lang}
+            onSelectCalc={onSelectCalc}
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -268,7 +220,6 @@ export default function App() {
   const [selectedProductKey, setSelectedProductKey] = useState<ProductKey>('std_brick');
   const [qtyInput, setQtyInput] = useState<string>('3000');
   const [siteLocation, setSiteLocation] = useState<string>('');
-  const [copied, setCopied] = useState(false);
   const [activeSection, setActiveSection] = useState<SectionId>('products');
 
   const qtyFieldRef = useRef<HTMLInputElement>(null);
@@ -360,30 +311,6 @@ export default function App() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const handleCopyAddress = () => {
-    const text = t.locPlantFull;
-    const markCopied = () => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    };
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text).then(markCopied).catch(() => {
-        markCopied();
-      });
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'absolute';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      markCopied();
-    }
-  };
-
   const tabIndex = activeTab === 'all' ? 0 : activeTab === 'bricks' ? 1 : 2;
   const activeUnitLabel =
     selectedProduct.fleetType === 'cement'
@@ -415,9 +342,9 @@ export default function App() {
         ? t.fleetNoteBlockTruck
         : t.fleetNoteBrickTruck;
 
-  const mobileNavItems: Array<{ id: SectionId; label: string; isCalc?: boolean }> = [
+  const mobileNavItems: Array<{ id: SectionId; label: string }> = [
     { id: 'products', label: t.mNavProducts },
-    { id: 'calculator', label: t.mNavCalc, isCalc: true },
+    { id: 'calculator', label: t.mNavCalc },
     { id: 'gallery', label: t.mNavGallery },
     { id: 'reviews', label: t.mNavReviews },
     { id: 'location', label: t.mNavLocation },
@@ -425,80 +352,69 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion='user'>
-      <div className='min-h-screen bg-[#FAFAFA] text-slate-900'>
-        {/* Top Auspicious Bar */}
-        <div className='flex flex-wrap justify-center gap-3.5 bg-[#78350F] px-3 py-1.5 text-center text-xs font-bold tracking-wide text-amber-100 sm:gap-6 sm:text-sm'>
+      <div className='min-h-screen bg-[#F8FAFC] text-[#1F1B16]'>
+        {/* Top Auspicious Strip */}
+        <div className='flex flex-wrap justify-center gap-4 border-b border-[#EFE9DE]/10 bg-[#1C1A18] px-4 py-1.5 text-center text-xs text-[#EFE9DE] sm:gap-8'>
           <span>॥ શ્રી ગણેશાય નમઃ ॥</span>
           <span>॥ શ્રી કુળદેવી માતાય નમઃ ॥</span>
         </div>
 
-        {/* Sticky Mobile-First Header with ScrollProgress */}
-        <header className='sticky top-0 z-40 border-b border-red-100 bg-white/95 shadow-sm backdrop-blur-md'>
-          <div className='mx-auto flex max-w-[1240px] items-center justify-between gap-2 px-3 py-2 sm:px-5 sm:py-2.5'>
-            <a href='#' className='flex min-w-0 flex-1 items-center gap-2.5'>
-              <motion.div
-                whileTap={{ scale: 0.94 }}
-                transition={TAP_SPRING}
-                className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-700 to-red-900 shadow-sm sm:h-11 sm:w-11'
-              >
-                <BrandLogoSvg />
-              </motion.div>
+        {/* Sticky Header */}
+        <header className='sticky top-0 z-40 border-b border-[#1F1B16]/10 bg-[#FFFFFF]'>
+          <div className='mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 lg:px-8'>
+            <a href='#' className='flex min-w-0 items-center gap-2 sm:gap-3'>
+              <BrandLogoMark className='h-9 w-9 shrink-0 sm:h-11 sm:w-11' />
               <div className='min-w-0'>
-                <h1 className='text-[0.95rem] font-extrabold leading-tight text-red-700 sm:text-xl'>
+                <span className='block text-sm font-semibold leading-tight text-[#1F1B16] sm:text-lg'>
                   {t.brandTitle}
-                </h1>
-                <span className='mt-0.5 block text-[0.7rem] font-bold tracking-wide text-slate-600 sm:text-xs'>
+                </span>
+                <span className='block text-xs leading-tight text-[#5E554A]'>
                   {t.brandSub}
                 </span>
               </div>
             </a>
 
-            <div className='flex shrink-0 items-center gap-2.5'>
+            <div className='flex shrink-0 items-center gap-3'>
               <nav className='hidden lg:block' aria-label='Primary navigation'>
-                <ul className='flex items-center gap-5 text-sm font-bold text-slate-800'>
+                <ul className='flex items-center gap-6 text-sm font-medium text-[#5E554A]'>
                   <li>
-                    <a href='#products' className='transition-colors hover:text-red-700'>
+                    <a href='#products' className='surface-transition hover:text-[#1F1B16]'>
                       {t.navProducts}
                     </a>
                   </li>
                   <li>
-                    <a href='#calculator' className='transition-colors hover:text-red-700'>
+                    <a href='#calculator' className='surface-transition hover:text-[#1F1B16]'>
                       {t.navCalc}
                     </a>
                   </li>
                   <li>
-                    <a href='#gallery' className='transition-colors hover:text-red-700'>
+                    <a href='#gallery' className='surface-transition hover:text-[#1F1B16]'>
                       {t.navGallery}
                     </a>
                   </li>
                   <li>
-                    <a href='#reviews' className='transition-colors hover:text-red-700'>
+                    <a href='#reviews' className='surface-transition hover:text-[#1F1B16]'>
                       {t.navReviews}
                     </a>
                   </li>
                   <li>
-                    <a href='#contacts' className='transition-colors hover:text-red-700'>
-                      {t.navContacts}
-                    </a>
-                  </li>
-                  <li>
-                    <a href='#location' className='transition-colors hover:text-red-700'>
+                    <a href='#location' className='surface-transition hover:text-[#1F1B16]'>
                       {t.navLocation}
                     </a>
                   </li>
                 </ul>
               </nav>
 
-              {/* Language Switcher with Motion-Primitives AnimatedBackground */}
+              {/* Language Switcher */}
               <div
-                className='inline-flex items-center gap-0.5 rounded-full border border-slate-200 bg-slate-50 p-0.5'
+                className='inline-flex items-center gap-1 rounded-[8px] border border-[#1F1B16]/10 bg-[#EFE9DF] p-1'
                 role='group'
                 aria-label='Language selector'
               >
                 <AnimatedBackground
                   defaultValue={lang}
-                  className='rounded-full bg-red-700 shadow-xs'
-                  transition={{ type: 'spring', bounce: 0.18, duration: 0.3 }}
+                  className='rounded-[6px] bg-[#1F1B16]'
+                  transition={UI_TRANSITION}
                   onValueChange={(val) => {
                     if (val === 'gu' || val === 'hi' || val === 'en') setLang(val);
                   }}
@@ -514,8 +430,8 @@ export default function App() {
                       data-id={item.id}
                       aria-label={item.aria}
                       aria-pressed={lang === item.id}
-                      className={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full px-2.5 text-xs font-bold sm:px-3.5 sm:text-sm ${
-                        lang === item.id ? 'text-white' : 'text-slate-600'
+                      className={`inline-flex min-h-11 min-w-9 cursor-pointer items-center justify-center rounded-[6px] px-2 text-xs font-medium surface-transition sm:min-h-9 sm:min-w-10 sm:px-3 ${
+                        lang === item.id ? 'text-[#FFFFFF]' : 'text-[#5E554A] hover:text-[#1F1B16]'
                       }`}
                     >
                       {item.label}
@@ -525,19 +441,19 @@ export default function App() {
               </div>
 
               <motion.a
-                whileTap={{ scale: 0.96 }}
-                transition={TAP_SPRING}
+                whileTap={{ scale: 0.98 }}
+                transition={TAP_TRANSITION}
                 href='#calculator'
-                className='hidden min-h-[44px] items-center rounded-full bg-red-700 px-5 text-sm font-bold text-white shadow-sm hover:bg-red-800 md:inline-flex'
+                className='hidden h-9 items-center rounded-[8px] bg-[#B91C1C] px-4 text-sm font-medium text-[#FFFFFF] surface-transition hover:bg-[#991B1B] md:inline-flex'
               >
                 {t.navOrderBtn}
               </motion.a>
             </div>
           </div>
 
-          {/* Mobile & Tablet Horizontal Quick-Jump Strip with Scroll-Spy Active Pill */}
+          {/* Mobile Section Strip with Clean Bottom Indicator */}
           <nav
-            className='no-scrollbar flex items-center gap-2 overflow-x-auto border-t border-slate-100 px-3 py-1.5 lg:hidden'
+            className='no-scrollbar flex items-center justify-between gap-2 overflow-x-auto border-t border-[#1F1B16]/8 px-4 lg:hidden'
             aria-label='Mobile quick navigation'
           >
             {mobileNavItems.map((navItem) => {
@@ -547,213 +463,187 @@ export default function App() {
                   key={navItem.id}
                   href={`#${navItem.id}`}
                   onClick={() => setActiveSection(navItem.id)}
-                  className={`relative inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-3.5 text-xs font-bold ${
-                    isActive
-                      ? 'border-slate-900 text-white'
-                      : navItem.isCalc
-                        ? 'border-red-200 bg-red-50 text-red-900'
-                        : 'border-slate-200 bg-slate-100 text-slate-900'
+                  className={`relative inline-flex min-h-11 shrink-0 items-center px-1 text-xs font-medium whitespace-nowrap surface-transition ${
+                    isActive ? 'text-[#1F1B16]' : 'text-[#7B7266]'
                   }`}
                 >
+                  <span>{navItem.label}</span>
                   {isActive && (
                     <motion.span
-                      layoutId='activeMobileSectionPill'
-                      transition={{ type: 'spring', bounce: 0.16, duration: 0.3 }}
-                      className='pointer-events-none absolute inset-0 rounded-full bg-slate-900'
+                      layoutId='activeMobileSectionUnderline'
+                      transition={UI_TRANSITION}
+                      className='pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[#B91C1C]'
                     />
                   )}
-                  <span className='relative z-10'>{navItem.label}</span>
                 </a>
               );
             })}
           </nav>
-
-          {/* Motion-Primitives ScrollProgress hairline */}
-          <ScrollProgress className='absolute bottom-0 bg-gradient-to-r from-red-600 via-red-700 to-amber-500' />
         </header>
 
         <main>
-          {/* Hero Section with TextEffect + AnimatedGroup Choreography */}
-          <section className='border-b border-slate-200 bg-[radial-gradient(circle_at_top_left,#FFF7ED_0%,#FFFFFF_65%,#FEF2F2_100%)] px-4 py-5 sm:px-6 sm:py-10 lg:py-14'>
-            <div className='mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-5 lg:grid-cols-[1.2fr_0.85fr] lg:items-center lg:gap-10'>
+          {/* Hero: Plain Warm Surface, Real Yard Visual & Single Brand Accent */}
+          <section className='border-b border-[#1F1B16]/10 bg-[#F8FAFC] py-8 sm:py-12 lg:py-16'>
+            <div className='mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:px-8'>
               <div>
-                <h2 className='mb-3 text-[1.45rem] font-extrabold leading-snug text-slate-900 sm:text-3xl lg:text-4xl'>
-                  <TextEffect
-                    key={lang}
-                    as='span'
-                    per='word'
-                    preset='fade-in-blur'
-                    speedReveal={1.5}
-                    className='inline'
-                  >
-                    {t.heroHeadingLead}
-                  </TextEffect>
-                  <motion.span
-                    key={`brand-${lang}`}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    className='mt-1 block text-red-700'
-                  >
-                    {t.brandTitle}
-                  </motion.span>
-                </h2>
+                <a
+                  href={MAPS_URL}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='inline-flex min-h-11 items-center gap-2 text-xs font-medium text-[#5E554A] surface-transition hover:text-[#B91C1C] sm:text-sm'
+                >
+                  <MapPin className='h-4 w-4 shrink-0 text-[#B91C1C]' strokeWidth={1.5} aria-hidden='true' />
+                  <span>{t.heroLocChip}</span>
+                  <ArrowUpRight className='h-4 w-4 shrink-0 text-[#7B7266]' strokeWidth={1.5} aria-hidden='true' />
+                </a>
 
-                <AnimatedGroup preset='blur-slide' staggerChildren={0.055}>
-                  <div>
+                <h1 className='mt-3 text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-[#1F1B16] sm:text-5xl'>
+                  {t.heroHeading}
+                </h1>
+
+                <p className='mt-4 max-w-xl text-base leading-relaxed text-[#5E554A] sm:text-lg'>
+                  {t.heroLead}
+                </p>
+
+                <div className='mt-6 flex flex-col gap-3 sm:flex-row sm:items-center'>
+                  <motion.a
+                    whileTap={{ scale: 0.98 }}
+                    transition={TAP_TRANSITION}
+                    href={`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(t.heroWaGreeting)}`}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-[#B91C1C] px-5 text-sm font-medium text-[#FFFFFF] surface-transition hover:bg-[#991B1B] sm:w-auto sm:text-base'
+                  >
+                    <WhatsAppIcon />
+                    <span>{t.heroWhatsApp}</span>
+                  </motion.a>
+
+                  <motion.a
+                    whileTap={{ scale: 0.98 }}
+                    transition={TAP_TRANSITION}
+                    href='#calculator'
+                    className='inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] border border-[#1F1B16]/14 bg-[#EFE9DF] px-5 text-sm font-medium text-[#1F1B16] surface-transition hover:bg-[#E5DDD0] sm:w-auto sm:text-base'
+                  >
+                    <Calculator className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
+                    <span>{t.heroCalcBtn}</span>
+                  </motion.a>
+                </div>
+              </div>
+
+              {/* Hero Right Column: Real Yard Visual + Streamlined Plant Desk */}
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: EASE_OUT }}
+                className='space-y-4'
+              >
+                <figure className='overflow-hidden rounded-[16px] border border-[#1F1B16]/10 bg-[#FFFFFF]'>
+                  <img
+                    src={HERO_PLANT_PHOTO}
+                    alt={t.heroPlantCaption}
+                    width={960}
+                    height={540}
+                    decoding='async'
+                    className='aspect-[16/9] w-full object-cover'
+                  />
+                  <figcaption className='border-t border-[#1F1B16]/10 px-4 py-3 font-mono text-xs text-[#5E554A]'>
+                    {t.heroPlantCaption}
+                  </figcaption>
+                </figure>
+
+                {/* Streamlined Direct Contacts Card */}
+                <div
+                  id='contacts'
+                  className='rounded-[16px] border border-[#1F1B16]/10 bg-[#FFFFFF] p-5'
+                >
+                  <div className='flex flex-col justify-between gap-3 border-b border-[#1F1B16]/10 pb-4 sm:flex-row sm:items-center'>
+                    <div>
+                      <h2 className='text-base font-semibold text-[#1F1B16]'>{t.cardTitle}</h2>
+                      <p className='mt-0.5 text-xs text-[#5E554A]'>{t.cardSub}</p>
+                    </div>
                     <motion.a
                       whileTap={{ scale: 0.98 }}
-                      transition={TAP_SPRING}
-                      href={MAPS_URL}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='mb-3.5 inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-bold text-red-900 hover:bg-red-100 sm:text-sm'
-                    >
-                      <MapPin className='h-4 w-4 shrink-0' />
-                      <span>{t.heroLocChip}</span>
-                      <ArrowUpRight className='ml-auto h-4 w-4 shrink-0' />
-                    </motion.a>
-                  </div>
-
-                  <p className='mb-3.5 rounded-xl border-[1.5px] border-red-300 bg-red-50 px-4 py-3 text-sm font-bold leading-relaxed text-red-900 sm:text-base'>
-                    {t.heroQuote}
-                  </p>
-
-                  <p className='mb-4 text-sm leading-relaxed text-slate-600 sm:text-base'>
-                    {t.heroLead}
-                  </p>
-
-                  <div className='flex flex-col gap-2.5 sm:flex-row sm:flex-wrap'>
-                    <motion.a
-                      whileTap={{ scale: 0.97 }}
-                      transition={TAP_SPRING}
-                      href={`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(t.heroWaGreeting)}`}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-green-700 px-5 text-sm font-bold text-white shadow-sm hover:bg-green-800 sm:w-auto sm:text-base'
-                    >
-                      <WhatsAppIcon />
-                      <span>{t.heroWhatsApp}</span>
-                    </motion.a>
-                    <motion.a
-                      whileTap={{ scale: 0.97 }}
-                      transition={TAP_SPRING}
+                      transition={TAP_TRANSITION}
                       href={`tel:${DISPLAY_PHONE.replace(/\s+/g, '')}`}
-                      className='inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-red-700 px-5 text-sm font-bold text-white shadow-sm hover:bg-red-800 sm:w-auto sm:text-base'
+                      className='inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#1F1B16] px-4 text-sm font-medium text-[#FFFFFF] tabular-nums surface-transition hover:bg-[#332D25]'
                     >
-                      <Phone className='h-4 w-4' />
-                      <span>{t.heroCall}</span>
-                    </motion.a>
-                    <motion.a
-                      whileTap={{ scale: 0.97 }}
-                      transition={TAP_SPRING}
-                      href='#calculator'
-                      className='inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-red-300 bg-white px-5 text-sm font-bold text-red-900 hover:bg-red-50 sm:w-auto sm:text-base'
-                    >
-                      <Calculator className='h-4 w-4' />
-                      <span>{t.heroCalcBtn}</span>
+                      <Phone className='h-4 w-4' strokeWidth={1.5} aria-hidden='true' />
+                      <span>{t.callNumberLabel}</span>
                     </motion.a>
                   </div>
-                </AnimatedGroup>
-              </div>
 
-              {/* Contacts Card (Flattened rows with staggered entrance) */}
-              <div
-                id='contacts'
-                className='rounded-2xl border-[1.5px] border-red-300 bg-white p-4 shadow-md sm:p-6'
-              >
-                <div className='mb-2 border-b-[1.5px] border-red-100 pb-2.5'>
-                  <h3 className='text-lg font-extrabold text-red-700 sm:text-xl'>{t.cardTitle}</h3>
-                  <p className='text-xs text-slate-600 sm:text-sm'>{t.cardSub}</p>
-                </div>
-
-                <AnimatedGroup preset='slide' staggerChildren={0.05}>
-                  {t.partners.map((partner) => (
-                    <div
-                      key={partner.name}
-                      className='flex items-center justify-between gap-2.5 border-b border-slate-200 py-3 last:border-b-0 last:pb-0.5'
-                    >
-                      <div className='min-w-0'>
-                        <div className='text-sm font-bold text-slate-900 sm:text-base'>
-                          {partner.name}
-                        </div>
-                        <span
-                          className={`mt-1 inline-block rounded px-2 py-0.5 text-[0.72rem] font-extrabold ${partner.tagClass}`}
-                        >
-                          {partner.tag}
-                        </span>
-                      </div>
-                      <motion.a
-                        whileTap={{ scale: 0.95 }}
-                        transition={TAP_SPRING}
-                        href={`tel:${DISPLAY_PHONE.replace(/\s+/g, '')}`}
-                        aria-label={`Call ${partner.name} ${DISPLAY_PHONE}`}
-                        className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold whitespace-nowrap text-white tabular-nums sm:text-sm ${partner.btnClass}`}
+                  <div className='divide-y divide-[#1F1B16]/8 pt-1'>
+                    {t.partners.map((partner) => (
+                      <div
+                        key={partner.name}
+                        className='flex items-center justify-between gap-3 py-2.5 last:pb-0'
                       >
-                        <Phone className='h-3.5 w-3.5' />
-                        <span>{DISPLAY_PHONE}</span>
-                      </motion.a>
-                    </div>
-                  ))}
-                </AnimatedGroup>
-              </div>
+                        <span className='text-sm font-medium text-[#1F1B16]'>{partner.name}</span>
+                        <span className='font-mono text-xs text-[#7B7266]'>{partner.tag}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </section>
 
-          {/* Products Catalog with AnimatedBackground Tabs & TransitionPanel */}
-          <section id='products' className='mx-auto max-w-[1240px] px-4 py-9 sm:px-6 sm:py-14'>
-            <div className='mx-auto mb-6 max-w-2xl text-center'>
-              <h2 className='text-2xl font-extrabold text-slate-900 sm:text-3xl'>
-                {t.prodTitle}
-              </h2>
-              <p className='mt-1.5 text-sm text-slate-600 sm:text-base'>{t.prodSub}</p>
-            </div>
+          {/* Products Catalog (Balanced 2x2 Bricks Grid & 1x2 Cement Grid) */}
+          <section id='products' className='mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20'>
+            <div className='mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end'>
+              <div className='max-w-2xl'>
+                <h2 className='text-2xl font-semibold text-[#1F1B16] sm:text-3xl'>
+                  {t.prodTitle}
+                </h2>
+                <p className='mt-2 text-sm text-[#5E554A] sm:text-base'>{t.prodSub}</p>
+              </div>
 
-            <div
-              className='no-scrollbar mb-6 flex gap-2 overflow-x-auto pb-1'
-              role='tablist'
-              aria-label='Product categories'
-            >
-              <AnimatedBackground
-                defaultValue={activeTab}
-                className='rounded-full bg-slate-900'
-                transition={{ type: 'spring', bounce: 0.16, duration: 0.32 }}
-                onValueChange={(val) => {
-                  if (val === 'all' || val === 'bricks' || val === 'cement') {
-                    setActiveTab(val);
-                  }
-                }}
+              <div
+                className='no-scrollbar inline-flex shrink-0 gap-1 overflow-x-auto rounded-[8px] border border-[#1F1B16]/10 bg-[#EFE9DF] p-1'
+                role='tablist'
+                aria-label='Product categories'
               >
-                {[
-                  { id: 'all', label: t.tabAll },
-                  { id: 'bricks', label: t.tabBricks },
-                  { id: 'cement', label: t.tabCement },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type='button'
-                    role='tab'
-                    data-id={tab.id}
-                    aria-selected={activeTab === tab.id}
-                    className={`inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border px-4 text-xs font-bold whitespace-nowrap sm:text-sm ${
-                      activeTab === tab.id
-                        ? 'border-slate-900 text-white'
-                        : 'border-slate-200 bg-white text-slate-700'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </AnimatedBackground>
+                <AnimatedBackground
+                  defaultValue={activeTab}
+                  className='rounded-[6px] bg-[#1F1B16]'
+                  transition={UI_TRANSITION}
+                  onValueChange={(val) => {
+                    if (val === 'all' || val === 'bricks' || val === 'cement') {
+                      setActiveTab(val);
+                    }
+                  }}
+                >
+                  {[
+                    { id: 'all', label: t.tabAll },
+                    { id: 'bricks', label: t.tabBricks },
+                    { id: 'cement', label: t.tabCement },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type='button'
+                      role='tab'
+                      data-id={tab.id}
+                      aria-selected={activeTab === tab.id}
+                      className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-4 text-xs font-medium whitespace-nowrap surface-transition sm:text-sm ${
+                        activeTab === tab.id
+                          ? 'text-[#FFFFFF]'
+                          : 'text-[#5E554A] hover:text-[#1F1B16]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </AnimatedBackground>
+              </div>
             </div>
 
             <TransitionPanel
               activeIndex={tabIndex}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              transition={UI_TRANSITION}
               variants={{
-                enter: { opacity: 0, y: 10 },
+                enter: { opacity: 0, y: 6 },
                 center: { opacity: 1, y: 0 },
-                exit: { opacity: 0, y: -10 },
+                exit: { opacity: 0, y: -6 },
               }}
             >
               {[
@@ -785,25 +675,25 @@ export default function App() {
             </TransitionPanel>
           </section>
 
-          {/* Price & Fleet Calculator (SlidingNumber, AnimatedNumber, BorderTrail) */}
+          {/* Price & Fleet Calculator */}
           <section
             id='calculator'
-            className='border-y border-slate-200 bg-white px-4 py-9 sm:px-6 sm:py-14'
+            className='border-y border-[#1F1B16]/10 bg-[#FFFFFF] py-12 sm:py-16 lg:py-20'
           >
-            <div className='mx-auto max-w-[1240px]'>
-              <div className='mx-auto mb-6 max-w-2xl text-center'>
-                <h2 className='text-2xl font-extrabold text-slate-900 sm:text-3xl'>
+            <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+              <div className='mb-8 max-w-2xl'>
+                <h2 className='text-2xl font-semibold text-[#1F1B16] sm:text-3xl'>
                   {t.calcTitle}
                 </h2>
-                <p className='mt-1.5 text-sm text-slate-600 sm:text-base'>{t.calcSub}</p>
+                <p className='mt-2 text-sm text-[#5E554A] sm:text-base'>{t.calcSub}</p>
               </div>
 
-              <div className='grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-9'>
-                <div>
-                  <div className='mb-4'>
+              <div className='grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10'>
+                <div className='space-y-5'>
+                  <div>
                     <label
                       htmlFor='brickType'
-                      className='mb-1.5 block text-sm font-bold text-slate-900'
+                      className='mb-2 block text-sm font-medium text-[#1F1B16]'
                     >
                       {t.lblBrickType}
                     </label>
@@ -811,46 +701,46 @@ export default function App() {
                       id='brickType'
                       value={selectedProductKey}
                       onChange={(e) => handleSelectProductInCalc(e.target.value as ProductKey)}
-                      className='min-h-[48px] w-full rounded-xl border-[1.5px] border-slate-300 bg-white px-3.5 py-2.5 text-base font-semibold text-slate-900 focus:border-red-700 focus:outline-none'
+                      className='min-h-12 w-full rounded-[8px] border border-[#1F1B16]/16 bg-[#F8FAFC] px-4 py-2.5 text-sm font-medium text-[#1F1B16] surface-transition focus:border-[#B91C1C] focus:outline-none sm:text-base'
                     >
                       <optgroup label={t.optGroupBricks}>
                         {PRODUCTS.filter((p) => p.categoryGroup === 'bricks').map((p) => (
                           <option key={p.key} value={p.key}>
-                            {p.copy[lang].shortName} (₹{p.rate})
+                            {p.copy[lang].shortName} (₹{p.rateDisplay})
                           </option>
                         ))}
                       </optgroup>
                       <optgroup label={t.optGroupCement}>
                         {PRODUCTS.filter((p) => p.categoryGroup === 'cement').map((p) => (
                           <option key={p.key} value={p.key}>
-                            {p.copy[lang].shortName} (₹{p.rate})
+                            {p.copy[lang].shortName} (₹{p.rateDisplay})
                           </option>
                         ))}
                       </optgroup>
                     </select>
                   </div>
 
-                  <div className='mb-4'>
-                    <div className='mb-1.5 flex items-center justify-between gap-2'>
+                  <div>
+                    <div className='mb-2 flex items-center justify-between gap-2'>
                       <AnimatePresence mode='popLayout' initial={false}>
                         <motion.label
                           key={`${lang}-${selectedProduct.fleetType}`}
                           initial={{ opacity: 0, y: 4 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
-                          transition={{ duration: 0.16 }}
+                          transition={TAP_TRANSITION}
                           htmlFor='brickQty'
-                          className='text-sm font-bold text-slate-900'
+                          className='text-sm font-medium text-[#1F1B16]'
                         >
                           {qtyFieldLabel}
                         </motion.label>
                       </AnimatePresence>
                       <span
-                        className='inline-flex items-center rounded-full bg-slate-900 px-3 py-0.5 text-sm font-extrabold text-red-300 tabular-nums lg:hidden'
+                        className='font-mono text-sm font-medium text-[#B91C1C] tabular-nums lg:hidden'
                         aria-live='polite'
                       >
                         ₹
-                        <AnimatedNumber value={estimatedTotal} springOptions={PRICE_SPRING} />
+                        <AnimatedNumber value={estimatedTotal} springOptions={NUMBER_SPRING} />
                       </span>
                     </div>
                     <input
@@ -866,15 +756,15 @@ export default function App() {
                       onKeyDown={(e) => {
                         if (['-', 'e', 'E', '+'].includes(e.key)) e.preventDefault();
                       }}
-                      className='min-h-[48px] w-full rounded-xl border-[1.5px] border-slate-300 bg-white px-3.5 py-2.5 text-base font-semibold text-slate-900 focus:border-red-700 focus:outline-none'
+                      className='min-h-12 w-full rounded-[8px] border border-[#1F1B16]/16 bg-[#F8FAFC] px-4 py-2.5 font-mono text-base font-medium text-[#1F1B16] tabular-nums surface-transition focus:border-[#B91C1C] focus:outline-none'
                     />
 
-                    {/* Preset Chips with Motion-Primitives AnimatedBackground */}
-                    <div className='mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4'>
+                    {/* Preset Chips */}
+                    <div className='mt-2.5 grid grid-cols-2 gap-1 rounded-[8px] border border-[#1F1B16]/10 bg-[#EFE9DF] p-1 sm:grid-cols-4'>
                       <AnimatedBackground
                         defaultValue={matchedPresetId}
-                        className='rounded-lg bg-red-700'
-                        transition={{ type: 'spring', bounce: 0.16, duration: 0.28 }}
+                        className='rounded-[6px] bg-[#1F1B16]'
+                        transition={UI_TRANSITION}
                         onValueChange={(val) => {
                           if (val) setQtyInput(val);
                         }}
@@ -887,10 +777,10 @@ export default function App() {
                               key={id}
                               type='button'
                               data-id={id}
-                              className={`inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border text-sm font-bold tabular-nums ${
+                              className={`inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-[6px] font-mono text-sm font-medium tabular-nums surface-transition ${
                                 active
-                                  ? 'border-red-700 text-white'
-                                  : 'border-slate-300 bg-white text-slate-900'
+                                  ? 'text-[#FFFFFF]'
+                                  : 'text-[#5E554A] hover:text-[#1F1B16]'
                               }`}
                             >
                               {presetVal.toLocaleString('en-IN')}
@@ -904,7 +794,7 @@ export default function App() {
                   <div>
                     <label
                       htmlFor='siteLocation'
-                      className='mb-1.5 block text-sm font-bold text-slate-900'
+                      className='mb-2 block text-sm font-medium text-[#1F1B16]'
                     >
                       {t.lblLoc}
                     </label>
@@ -914,44 +804,44 @@ export default function App() {
                       value={siteLocation}
                       onChange={(e) => setSiteLocation(e.target.value)}
                       placeholder={t.locPlaceholder}
-                      className='min-h-[48px] w-full rounded-xl border-[1.5px] border-slate-300 bg-white px-3.5 py-2.5 text-base font-semibold text-slate-900 placeholder:text-slate-500 focus:border-red-700 focus:outline-none'
+                      className='min-h-12 w-full rounded-[8px] border border-[#1F1B16]/16 bg-[#F8FAFC] px-4 py-2.5 text-sm font-medium text-[#1F1B16] placeholder:text-[#7B7266] surface-transition focus:border-[#B91C1C] focus:outline-none sm:text-base'
                     />
                   </div>
                 </div>
 
-                {/* Summary Card */}
-                <div className='rounded-2xl bg-slate-900 p-6 text-center text-white shadow-md sm:p-8'>
-                  <div className='text-sm text-slate-200'>{t.calcEst}</div>
+                {/* Dark Stone Estimate Slip */}
+                <div className='rounded-[16px] border border-[#1F1B16]/10 bg-[#161513] p-6 text-[#EFE9DE] sm:p-8'>
+                  <div className='text-xs font-medium text-[#AAA398]'>{t.calcEst}</div>
                   <div
                     id='totalAmount'
-                    className='my-2 flex items-center justify-center text-4xl font-extrabold text-red-300 tabular-nums sm:text-5xl'
+                    className='mt-2 flex items-baseline text-4xl font-semibold text-[#EFE9DE] tabular-nums sm:text-5xl'
                   >
                     ₹
-                    <AnimatedNumber value={estimatedTotal} springOptions={PRICE_SPRING} />
+                    <AnimatedNumber value={estimatedTotal} springOptions={NUMBER_SPRING} />
                   </div>
-                  <div className='mb-2.5 flex items-center justify-center gap-1.5 text-sm font-bold text-amber-200 tabular-nums'>
+                  <div className='mt-3 flex items-center gap-2 font-mono text-sm text-[#AAA398] tabular-nums'>
                     <span>{t.summaryBrickLabel}</span>
                     <SlidingNumber value={numericQty} />
                     <AnimatePresence mode='popLayout' initial={false}>
                       <motion.span
                         key={`${lang}-${activeUnitLabel}`}
-                        initial={{ opacity: 0, y: 4 }}
+                        initial={{ opacity: 0, y: 2 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: 0.16 }}
+                        exit={{ opacity: 0, y: -2 }}
+                        transition={TAP_TRANSITION}
                       >
                         {activeUnitLabel}
                       </motion.span>
                     </AnimatePresence>
                   </div>
-                  <p className='mb-4 text-xs text-slate-300'>{t.calcNote}</p>
+                  <p className='mt-2 mb-6 text-xs text-[#8A847A]'>{t.calcNote}</p>
 
                   <motion.button
-                    whileTap={{ scale: 0.97 }}
-                    transition={TAP_SPRING}
+                    whileTap={{ scale: 0.98 }}
+                    transition={TAP_TRANSITION}
                     type='button'
                     onClick={handleSendOrder}
-                    className='inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-green-700 px-5 text-sm font-bold text-white shadow-sm hover:bg-green-800 sm:text-base'
+                    className='inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#B91C1C] px-5 text-sm font-medium text-[#FFFFFF] surface-transition hover:bg-[#991B1B] sm:text-base'
                   >
                     <WhatsAppIcon />
                     <span>{t.calcSendBtn}</span>
@@ -959,432 +849,274 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Fleet Logistics (Flattened top-divider container, BorderTrail on recommended card) */}
-              <div className='mt-6 border-t border-slate-200 pt-5'>
-                <div className='mb-3 flex items-center gap-2 text-base font-extrabold text-slate-900'>
-                  <Truck className='h-5 w-5 text-red-700' />
+              {/* Fleet Logistics Split (Calm Highlight Without BorderTrail Loop) */}
+              <div className='mt-10 border-t border-[#1F1B16]/10 pt-8'>
+                <div className='mb-4 flex items-center gap-2 text-sm font-medium text-[#1F1B16] sm:text-base'>
+                  <Truck className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
                   <span>{t.fleetHeader}</span>
                 </div>
 
-                <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
+                <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
                   {/* Tractor / Pickup Card */}
-                  <motion.div
-                    layout='position'
-                    animate={{ scale: !useTruck ? 1 : 0.99 }}
-                    transition={{ duration: 0.2 }}
-                    className={`relative overflow-hidden rounded-xl border-[1.5px] p-4 ${
+                  <div
+                    className={`rounded-[12px] border p-5 surface-transition ${
                       !useTruck
-                        ? 'border-emerald-700 bg-emerald-50/70'
-                        : 'border-slate-200 bg-slate-50'
+                        ? 'border-[#B91C1C]/40 bg-[#F8FAFC]'
+                        : 'border-[#1F1B16]/10 bg-[#FFFFFF]'
                     }`}
                   >
-                    {!useTruck && (
-                      <BorderTrail
-                        size={72}
-                        className='bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-500'
-                      />
-                    )}
-                    <div className='mb-1 flex items-center justify-between gap-2'>
-                      <span className='inline-flex items-center gap-1.5 text-sm font-extrabold text-slate-900'>
-                        <Tractor className='h-4 w-4' />
+                    <div className='mb-2 flex items-center justify-between gap-2'>
+                      <span className='inline-flex items-center gap-2 text-sm font-medium text-[#1F1B16]'>
+                        <Tractor className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
                         <span>
                           {selectedProduct.fleetType === 'cement'
                             ? t.fleetTractorCement
                             : t.fleetTractorBrick}
                         </span>
                       </span>
-                      <AnimatePresence mode='popLayout' initial={false}>
-                        <motion.span
-                          key={!useTruck ? 'rec' : 'small'}
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.9 }}
-                          transition={{ duration: 0.16 }}
-                          data-testid='tractor-badge'
-                          className={`rounded-full px-2.5 py-0.5 text-[0.72rem] font-extrabold ${
-                            !useTruck
-                              ? 'bg-emerald-800 text-white'
-                              : 'bg-slate-200 text-slate-800'
-                          }`}
-                        >
-                          {!useTruck ? t.badgeTractorRec : t.badgeSmallLoad}
-                        </motion.span>
-                      </AnimatePresence>
+                      <span
+                        data-testid='tractor-badge'
+                        className={`inline-flex items-center gap-2 rounded-[6px] px-2 py-1 font-mono text-xs ${
+                          !useTruck
+                            ? 'bg-[#B91C1C]/10 text-[#B91C1C]'
+                            : 'bg-[#EFE9DF] text-[#7B7266]'
+                        }`}
+                      >
+                        {!useTruck && <span className='h-2 w-2 rounded-full bg-[#B91C1C]' aria-hidden='true' />}
+                        <span>{!useTruck ? t.badgeRecommended : t.badgeAlternate}</span>
+                      </span>
                     </div>
-                    <div className='flex items-baseline gap-1.5 text-xl font-extrabold text-red-700 tabular-nums'>
+                    <div className='flex items-baseline gap-2 text-2xl font-semibold text-[#1F1B16] tabular-nums'>
                       <SlidingNumber value={trolleyTrips} />
-                      <span>{trolleyTrips === 1 ? t.tripWord : t.tripsWord}</span>
+                      <span className='text-sm font-normal text-[#5E554A]'>
+                        {trolleyTrips === 1 ? t.tripWord : t.tripsWord}
+                      </span>
                     </div>
-                    <p className='mt-1 text-xs leading-relaxed text-slate-600'>{tractorNoteText}</p>
-                  </motion.div>
+                    <p className='mt-2 text-xs leading-relaxed text-[#5E554A]'>{tractorNoteText}</p>
+                  </div>
 
                   {/* Heavy Truck Card */}
-                  <motion.div
-                    layout='position'
-                    animate={{ scale: useTruck ? 1 : 0.99 }}
-                    transition={{ duration: 0.2 }}
-                    className={`relative overflow-hidden rounded-xl border-[1.5px] p-4 ${
+                  <div
+                    className={`rounded-[12px] border p-5 surface-transition ${
                       useTruck
-                        ? 'border-emerald-700 bg-emerald-50/70'
-                        : 'border-slate-200 bg-slate-50'
+                        ? 'border-[#B91C1C]/40 bg-[#F8FAFC]'
+                        : 'border-[#1F1B16]/10 bg-[#FFFFFF]'
                     }`}
                   >
-                    {useTruck && (
-                      <BorderTrail
-                        size={72}
-                        className='bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-500'
-                      />
-                    )}
-                    <div className='mb-1 flex items-center justify-between gap-2'>
-                      <span className='inline-flex items-center gap-1.5 text-sm font-extrabold text-slate-900'>
-                        <Truck className='h-4 w-4' />
+                    <div className='mb-2 flex items-center justify-between gap-2'>
+                      <span className='inline-flex items-center gap-2 text-sm font-medium text-[#1F1B16]'>
+                        <Truck className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
                         <span>{t.fleetTruck}</span>
                       </span>
-                      <AnimatePresence mode='popLayout' initial={false}>
-                        <motion.span
-                          key={useTruck ? 'rec' : 'bulk'}
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.9 }}
-                          transition={{ duration: 0.16 }}
-                          data-testid='truck-badge'
-                          className={`rounded-full px-2.5 py-0.5 text-[0.72rem] font-extrabold ${
-                            useTruck
-                              ? 'bg-emerald-800 text-white'
-                              : 'bg-slate-200 text-slate-800'
-                          }`}
-                        >
-                          {useTruck ? t.badgeTractorRec : t.badgeTruckRec}
-                        </motion.span>
-                      </AnimatePresence>
+                      <span
+                        data-testid='truck-badge'
+                        className={`inline-flex items-center gap-2 rounded-[6px] px-2 py-1 font-mono text-xs ${
+                          useTruck
+                            ? 'bg-[#B91C1C]/10 text-[#B91C1C]'
+                            : 'bg-[#EFE9DF] text-[#7B7266]'
+                        }`}
+                      >
+                        {useTruck && <span className='h-2 w-2 rounded-full bg-[#B91C1C]' aria-hidden='true' />}
+                        <span>{useTruck ? t.badgeRecommended : t.badgeAlternate}</span>
+                      </span>
                     </div>
-                    <div className='flex items-baseline gap-1.5 text-xl font-extrabold text-red-700 tabular-nums'>
+                    <div className='flex items-baseline gap-2 text-2xl font-semibold text-[#1F1B16] tabular-nums'>
                       <SlidingNumber value={truckTrips} />
-                      <span>{truckTrips === 1 ? t.tripWord : t.tripsWord}</span>
+                      <span className='text-sm font-normal text-[#5E554A]'>
+                        {truckTrips === 1 ? t.tripWord : t.tripsWord}
+                      </span>
                     </div>
-                    <p className='mt-1 text-xs leading-relaxed text-slate-600'>{truckNoteText}</p>
-                  </motion.div>
+                    <p className='mt-2 text-xs leading-relaxed text-[#5E554A]'>{truckNoteText}</p>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Gallery Section with Motion-Primitives MorphingDialog */}
-          <section
-            id='gallery'
-            className='border-b border-slate-200 bg-slate-50 px-4 py-9 sm:px-6 sm:py-14'
-          >
-            <div className='mx-auto max-w-[1240px]'>
-              <div className='mx-auto mb-6 max-w-2xl text-center'>
-                <h2 className='text-2xl font-extrabold text-slate-900 sm:text-3xl'>
+          {/* Gallery Section (Real Plant Photos & Process Elevation Diagrams) */}
+          <section id='gallery' className='py-12 sm:py-16 lg:py-20'>
+            <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+              <div className='mb-8 max-w-2xl'>
+                <h2 className='text-2xl font-semibold text-[#1F1B16] sm:text-3xl'>
                   {t.galTitle}
                 </h2>
-                <p className='mt-1.5 text-sm text-slate-600 sm:text-base'>{t.galSub}</p>
-                <p className='mt-2 text-xs font-bold text-red-700 sm:hidden' aria-hidden='true'>
-                  {t.galSwipeHint}
-                </p>
+                <p className='mt-2 text-sm text-[#5E554A] sm:text-base'>{t.galSub}</p>
               </div>
 
-              <InView
-                once
-                variants={{
-                  hidden: { opacity: 0, y: 14 },
-                  visible: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
-                viewOptions={{ once: true, margin: '0px 0px -30px 0px' }}
-              >
-                <div className='flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-3'>
-                  {GALLERY_ITEMS.map((item) => {
-                    const gCopy = item.copy[lang];
-                    return (
-                      <MorphingDialog
-                        key={item.id}
-                        transition={{ type: 'spring', bounce: 0.08, duration: 0.32 }}
-                      >
-                        <MorphingDialogTrigger
-                          ariaLabel={`${gCopy.title} - ${t.zoomLabel}`}
-                          className='hover-card-lift flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white active:scale-[0.985] sm:w-auto'
-                        >
-                          <div className='relative h-[185px] w-full overflow-hidden bg-slate-200 sm:h-[210px]'>
-                            <MorphingDialogImage
-                              src={imgSrc(item.imgBase, 480, 75)}
-                              srcSet={`${imgSrc(item.imgBase, 480, 75)} 480w, ${imgSrc(item.imgBase, 800, 80)} 800w`}
-                              sizes='(max-width: 639px) 82vw, (max-width: 1023px) 46vw, 380px'
-                              alt={gCopy.title}
-                              width={480}
-                              height={315}
-                              className='card-zoom-img h-full w-full object-cover transition-transform duration-300'
-                            />
-                            <span className='absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-slate-900/90 px-2.5 py-1 text-[0.72rem] font-bold text-white'>
-                              <ZoomIn className='h-3.5 w-3.5' />
-                              <span>{t.zoomLabel}</span>
-                            </span>
-                          </div>
-                          <div className='p-4'>
-                            <MorphingDialogTitle>
-                              <h3 className='mb-1 text-base font-extrabold text-slate-900 sm:text-lg'>
-                                {gCopy.title}
-                              </h3>
-                            </MorphingDialogTitle>
-                            <p className='text-xs leading-relaxed text-slate-600 sm:text-sm'>
-                              {gCopy.desc}
-                            </p>
-                          </div>
-                        </MorphingDialogTrigger>
-
-                        <MorphingDialogContainer>
-                          <MorphingDialogContent className='relative w-full max-w-2xl rounded-2xl border border-slate-200 bg-white shadow-2xl'>
-                            <div className='h-[240px] w-full bg-slate-950 sm:h-[380px]'>
-                              <MorphingDialogImage
-                                src={imgSrc(item.imgBase, 960, 82)}
-                                alt={gCopy.title}
-                                width={960}
-                                height={540}
-                                className='h-full w-full object-cover'
-                              />
-                            </div>
-                            <div className='flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6'>
-                              <div>
-                                <MorphingDialogTitle>
-                                  <h3 className='mb-1 text-lg font-extrabold text-slate-900 sm:text-xl'>
-                                    {gCopy.title}
-                                  </h3>
-                                </MorphingDialogTitle>
-                                <MorphingDialogDescription
-                                  disableLayoutAnimation
-                                  variants={{
-                                    initial: { opacity: 0, y: 8 },
-                                    animate: { opacity: 1, y: 0 },
-                                    exit: { opacity: 0, y: 8 },
-                                  }}
-                                >
-                                  <p className='text-sm text-slate-600'>{gCopy.desc}</p>
-                                </MorphingDialogDescription>
-                              </div>
-                              <motion.a
-                                whileTap={{ scale: 0.96 }}
-                                transition={TAP_SPRING}
-                                href={`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(t.lightboxWaMsg)}`}
-                                target='_blank'
-                                rel='noopener noreferrer'
-                                className='inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-green-700 px-5 text-sm font-bold text-white hover:bg-green-800'
-                              >
-                                <WhatsAppIcon />
-                                <span>{t.lightboxWaText}</span>
-                              </motion.a>
-                            </div>
-                            <MorphingDialogClose className='inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full bg-slate-950/75 text-white hover:bg-red-700' />
-                          </MorphingDialogContent>
-                        </MorphingDialogContainer>
-                      </MorphingDialog>
-                    );
-                  })}
-                </div>
-              </InView>
-            </div>
-          </section>
-
-          {/* Testimonials Section with InView Entrance */}
-          <section id='reviews' className='border-b border-slate-200 bg-white px-4 py-9 sm:px-6 sm:py-14'>
-            <div className='mx-auto max-w-[1240px]'>
-              <div className='mx-auto mb-6 max-w-2xl text-center'>
-                <h2 className='text-2xl font-extrabold text-slate-900 sm:text-3xl'>
-                  {t.testiTitle}
-                </h2>
-                <p className='mt-1.5 text-sm text-slate-600 sm:text-base'>{t.testiSub}</p>
-                <p className='mt-2 text-xs font-bold text-red-700 sm:hidden' aria-hidden='true'>
-                  {t.testiSwipeHint}
-                </p>
-              </div>
-
-              <InView
-                once
-                variants={{
-                  hidden: { opacity: 0, y: 16 },
-                  visible: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                viewOptions={{ once: true, margin: '0px 0px -40px 0px' }}
-              >
-                <div className='flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-3'>
-                  {TESTIMONIALS[lang].map((rev) => (
-                    <article
-                      key={rev.author}
-                      className='hover-card-lift flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:w-auto sm:p-6'
+              <div className='flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-3'>
+                {GALLERY_ITEMS.map((item) => {
+                  const gCopy = item.copy[lang];
+                  return (
+                    <MorphingDialog
+                      key={item.id}
+                      transition={{ type: 'tween', duration: 0.28, ease: EASE_OUT }}
                     >
-                      <div>
-                        <div className='mb-3 flex gap-0.5 text-amber-500' aria-label='5 out of 5 stars'>
-                          {[0, 1, 2, 3, 4].map((idx) => (
-                            <Star key={idx} className='h-4 w-4 fill-current' />
-                          ))}
-                        </div>
-                        <p className='mb-4 text-sm italic leading-relaxed text-slate-700'>
-                          {rev.text}
-                        </p>
-                      </div>
-
-                      <div className='flex items-center gap-3 border-t border-slate-200 pt-3'>
-                        <div
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-base font-extrabold text-white ${rev.avatarClass}`}
-                        >
-                          {rev.initials}
-                        </div>
-                        <div>
-                          <h3 className='text-sm font-extrabold text-slate-900 sm:text-base'>
-                            {rev.author}
-                          </h3>
-                          <p className='text-xs text-slate-600'>{rev.role}</p>
-                          <span className='mt-0.5 inline-flex items-center gap-1 text-xs font-bold text-emerald-800'>
-                            <CheckCircle2 className='h-3.5 w-3.5' />
-                            <span>{t.testiVer}</span>
+                      <MorphingDialogTrigger
+                        ariaLabel={`${gCopy.title} - ${t.zoomLabel}`}
+                        className='flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-[12px] border border-[#1F1B16]/10 bg-[#FFFFFF] text-left surface-transition hover:border-[#1F1B16]/25 sm:w-auto'
+                      >
+                        <div className='relative aspect-[4/3] w-full overflow-hidden border-b border-[#1F1B16]/10 bg-[#EFE9DF]'>
+                          {item.photoSrc ? (
+                            <MorphingDialogImage
+                              src={item.photoSrc}
+                              alt={gCopy.title}
+                              width={640}
+                              height={480}
+                              className='h-full w-full object-cover'
+                            />
+                          ) : item.schematic ? (
+                            <ProcessSchematicSvg variant={item.schematic} />
+                          ) : null}
+                          <span className='absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-[6px] bg-[#161513]/85 px-3 py-1 text-xs font-medium text-[#EFE9DE]'>
+                            <ZoomIn className='h-4 w-4' strokeWidth={1.5} aria-hidden='true' />
+                            <span>{t.zoomLabel}</span>
                           </span>
                         </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </InView>
+                        <div className='p-5'>
+                          <MorphingDialogTitle>
+                            <h3 className='text-base font-medium text-[#1F1B16]'>
+                              {gCopy.title}
+                            </h3>
+                          </MorphingDialogTitle>
+                          <p className='mt-1.5 text-sm leading-relaxed text-[#5E554A]'>
+                            {gCopy.desc}
+                          </p>
+                        </div>
+                      </MorphingDialogTrigger>
+
+                      <MorphingDialogContainer>
+                        <MorphingDialogContent className='relative w-full max-w-2xl overflow-hidden rounded-[16px] border border-[#1F1B16]/12 bg-[#FFFFFF]'>
+                          <div className='aspect-[16/10] w-full border-b border-[#1F1B16]/10 bg-[#EFE9DF]'>
+                            {item.photoSrc ? (
+                              <MorphingDialogImage
+                                src={item.photoSrc}
+                                alt={gCopy.title}
+                                width={960}
+                                height={600}
+                                loading='eager'
+                                className='h-full w-full object-cover'
+                              />
+                            ) : item.schematic ? (
+                              <ProcessSchematicSvg variant={item.schematic} />
+                            ) : null}
+                          </div>
+                          <div className='flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between'>
+                            <div>
+                              <MorphingDialogTitle>
+                                <h3 className='text-lg font-semibold text-[#1F1B16]'>
+                                  {gCopy.title}
+                                </h3>
+                              </MorphingDialogTitle>
+                              <MorphingDialogDescription
+                                disableLayoutAnimation
+                                variants={{
+                                  initial: { opacity: 0, y: 6 },
+                                  animate: { opacity: 1, y: 0 },
+                                  exit: { opacity: 0, y: 6 },
+                                }}
+                              >
+                                <p className='mt-1 text-sm text-[#5E554A]'>{gCopy.desc}</p>
+                              </MorphingDialogDescription>
+                            </div>
+                            <motion.a
+                              whileTap={{ scale: 0.98 }}
+                              transition={TAP_TRANSITION}
+                              href={`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(t.lightboxWaMsg)}`}
+                              target='_blank'
+                              rel='noopener noreferrer'
+                              className='inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#B91C1C] px-4 text-sm font-medium text-[#FFFFFF] surface-transition hover:bg-[#991B1B]'
+                            >
+                              <WhatsAppIcon />
+                              <span>{t.lightboxWaText}</span>
+                            </motion.a>
+                          </div>
+                          <MorphingDialogClose className='inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[8px] border border-[#EFE9DE]/20 bg-[#161513]/85 text-[#EFE9DE] surface-transition hover:bg-[#161513]' />
+                        </MorphingDialogContent>
+                      </MorphingDialogContainer>
+                    </MorphingDialog>
+                  );
+                })}
+              </div>
             </div>
           </section>
 
-          {/* Location & Directions */}
-          <section id='location' className='bg-gray-900 px-4 py-10 text-white sm:px-6 sm:py-14'>
-            <InView
-              once
-              variants={{
-                hidden: { opacity: 0, y: 14 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              viewOptions={{ once: true, margin: '0px 0px -40px 0px' }}
-            >
-              <div className='mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-7 md:grid-cols-2 md:gap-10'>
-                <div>
-                  <h2 className='mb-2.5 text-2xl font-extrabold text-red-300 sm:text-3xl'>
-                    {t.locTitle}
-                  </h2>
-                  <p className='mb-5 text-sm text-slate-300 sm:text-base'>{t.locSub}</p>
-
-                  <p className='mb-3 flex items-start gap-2.5 text-sm text-slate-100 sm:text-base'>
-                    <MapPin className='mt-0.5 h-5 w-5 shrink-0 text-red-400' />
-                    <span>
-                      <strong>{t.locPlantTitle}</strong> {t.locPlantFull}
-                    </span>
-                  </p>
-                  <p className='mb-3 flex items-start gap-2.5 text-sm text-slate-100 sm:text-base'>
-                    <Phone className='mt-0.5 h-5 w-5 shrink-0 text-red-400' />
-                    <span>
-                      <strong>{t.locOfficeTitle}</strong>{' '}
-                      <a
-                        href={`tel:${DISPLAY_PHONE.replace(/\s+/g, '')}`}
-                        className='font-bold text-red-300 underline underline-offset-4'
-                      >
-                        {t.locOfficeVal}
-                      </a>
-                    </span>
-                  </p>
-                  <p className='mb-4 flex items-start gap-2.5 text-sm text-slate-100 sm:text-base'>
-                    <Users className='mt-0.5 h-5 w-5 shrink-0 text-red-400' />
-                    <span>
-                      <strong>{t.locPartnersTitle}</strong> {t.locPartnersVal}
-                    </span>
-                  </p>
-
-                  <motion.button
-                    whileTap={{ scale: 0.97 }}
-                    transition={TAP_SPRING}
-                    type='button'
-                    onClick={handleCopyAddress}
-                    className='inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-800 px-4 text-sm font-bold text-slate-100 hover:bg-slate-700 sm:w-auto'
-                  >
-                    <AnimatePresence mode='wait' initial={false}>
-                      <motion.span
-                        key={copied ? 'check' : 'copy'}
-                        initial={{ opacity: 0, scale: 0.85 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.85 }}
-                        transition={{ duration: 0.14 }}
-                        className='inline-flex items-center gap-2'
-                      >
-                        {copied ? (
-                          <Check className='h-4 w-4 text-emerald-400' />
-                        ) : (
-                          <Copy className='h-4 w-4' />
-                        )}
-                        <span>{copied ? t.copiedText : t.copyBtnText}</span>
-                      </motion.span>
-                    </AnimatePresence>
-                  </motion.button>
-                </div>
-
-                <div className='rounded-2xl border border-gray-700 bg-gray-800 p-6 text-center sm:p-8'>
-                  <div
-                    className='mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-red-400/40 bg-red-500/15 text-red-400'
-                    aria-hidden='true'
-                  >
-                    <MapPin className='h-7 w-7' />
-                  </div>
-                  <h3 className='mb-1.5 text-xl font-extrabold text-red-300'>{t.mapBrandTitle}</h3>
-                  <p className='mb-5 text-sm text-slate-200'>{t.mapText}</p>
-                  <motion.a
-                    whileTap={{ scale: 0.97 }}
-                    transition={TAP_SPRING}
-                    href={MAPS_URL}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-red-700 px-5 text-sm font-bold text-white hover:bg-red-800 sm:w-auto'
-                  >
-                    <Compass className='h-4 w-4' />
-                    <span>{t.mapBtn}</span>
-                  </motion.a>
-                </div>
+          {/* Local Builders & Contractors Testimonials */}
+          <section id='reviews' className='border-t border-[#1F1B16]/10 bg-[#FFFFFF] py-12 sm:py-16 lg:py-20'>
+            <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+              <div className='mb-8 max-w-2xl'>
+                <h2 className='text-2xl font-semibold text-[#1F1B16] sm:text-3xl'>
+                  {t.testiTitle}
+                </h2>
+                <p className='mt-2 text-sm text-[#5E554A] sm:text-base'>{t.testiSub}</p>
               </div>
-            </InView>
+
+              <div className='flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-3'>
+                {TESTIMONIALS[lang].map((rev) => (
+                  <article
+                    key={rev.author}
+                    className='flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-[12px] border border-[#1F1B16]/10 bg-[#F8FAFC] p-6 sm:w-auto'
+                  >
+                    <p className='mb-6 text-sm leading-relaxed text-[#1F1B16]'>
+                      {rev.text}
+                    </p>
+
+                    <div className='flex items-center gap-3 border-t border-[#1F1B16]/8 pt-4'>
+                      <div
+                        className='flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[#1F1B16]/12 bg-[#EFE9DF] font-mono text-xs font-medium text-[#1F1B16]'
+                        aria-hidden='true'
+                      >
+                        {rev.initials}
+                      </div>
+                      <div>
+                        <h3 className='text-sm font-medium text-[#1F1B16]'>{rev.author}</h3>
+                        <p className='text-xs text-[#5E554A]'>{rev.role}</p>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </section>
         </main>
 
         <Footer lang={lang} onSelectProduct={(k) => handleSelectProductInCalc(k, true)} />
 
-        {/* Mobile Sticky Action Bar with Smooth Entrance & Tactile Feedback */}
-        <motion.div
-          initial={{ y: 24, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.15, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className='fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-slate-200 bg-white/95 px-2.5 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] shadow-[0_-4px_18px_rgba(15,23,42,0.12)] backdrop-blur-md lg:hidden'
+        {/* Mobile Bottom Bar (One Primary Accent + Quiet Secondary Controls) */}
+        <div
+          className='fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[#1F1B16]/12 bg-[#FFFFFF] px-4 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden'
           role='region'
           aria-label='Quick actions'
         >
           <motion.a
-            whileTap={{ scale: 0.95 }}
-            transition={TAP_SPRING}
+            whileTap={{ scale: 0.98 }}
+            transition={TAP_TRANSITION}
             href={`tel:${DISPLAY_PHONE.replace(/\s+/g, '')}`}
-            className='inline-flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-red-700 px-2 text-xs font-bold whitespace-nowrap text-white'
+            className='inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-[#1F1B16]/14 bg-[#EFE9DF] px-2 text-xs font-medium whitespace-nowrap text-[#1F1B16]'
           >
-            <Phone className='h-4 w-4' />
+            <Phone className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
             <span>{t.mobileCall}</span>
           </motion.a>
           <motion.a
-            whileTap={{ scale: 0.95 }}
-            transition={TAP_SPRING}
+            whileTap={{ scale: 0.98 }}
+            transition={TAP_TRANSITION}
             href='#calculator'
-            className='inline-flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-2 text-xs font-bold whitespace-nowrap text-white'
+            className='inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-[#1F1B16]/14 bg-[#EFE9DF] px-2 text-xs font-medium whitespace-nowrap text-[#1F1B16]'
           >
-            <Calculator className='h-4 w-4' />
+            <Calculator className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
             <span>{t.mobileCalc}</span>
           </motion.a>
           <motion.a
-            whileTap={{ scale: 0.95 }}
-            transition={TAP_SPRING}
+            whileTap={{ scale: 0.98 }}
+            transition={TAP_TRANSITION}
             href={`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(t.mobileWaMsg)}`}
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-green-700 px-2 text-xs font-bold whitespace-nowrap text-white'
+            className='inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[8px] bg-[#B91C1C] px-2 text-xs font-medium whitespace-nowrap text-[#FFFFFF]'
           >
-            <WhatsAppIcon className='h-4 w-4' />
+            <WhatsAppIcon />
             <span>{t.mobileWa}</span>
           </motion.a>
-        </motion.div>
+        </div>
       </div>
     </MotionConfig>
   );

@@ -249,10 +249,11 @@ function MorphingDialogContainer({
         <>
           <motion.div
             key={`backdrop-${uniqueId}`}
-            className='fixed inset-0 z-50 h-full w-full bg-slate-950/80 backdrop-blur-sm'
+            className='fixed inset-0 z-50 h-full w-full bg-[#161513]/80'
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           />
           <div
             className={cn(
@@ -361,6 +362,7 @@ export type MorphingDialogImageProps = {
   alt: string;
   width?: number;
   height?: number;
+  loading?: 'eager' | 'lazy';
   className?: string;
   style?: MotionStyle;
 };
@@ -372,6 +374,7 @@ function MorphingDialogImage({
   alt,
   width,
   height,
+  loading = 'lazy',
   className,
   style,
 }: MorphingDialogImageProps) {
@@ -385,7 +388,7 @@ function MorphingDialogImage({
       alt={alt}
       width={width}
       height={height}
-      loading='lazy'
+      loading={loading}
       decoding='async'
       className={cn(className)}
       layoutId={`dialog-img-${uniqueId}`}
@@ -423,7 +426,7 @@ function MorphingDialogClose({
       exit='exit'
       variants={variants}
     >
-      {children || <XIcon size={20} />}
+      {children || <XIcon size={16} strokeWidth={1.5} />}
     </motion.button>
   );
 }
