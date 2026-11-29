@@ -1269,6 +1269,21 @@
       .section-global {
         padding: 40px 16px;
       }
+      .category-header-bar {
+        padding: 14px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .cat-bar-left {
+        gap: 10px;
+      }
+      .cat-title {
+        font-size: 1.05rem;
+      }
+      .cat-tag {
+        align-self: flex-start;
+      }
       .section-title-wrap h2 {
         font-size: 1.6rem;
       }
@@ -1382,4 +1397,84 @@
         width: 100%;
         justify-content: center;
       }
+    }
+
+    /* Product Categories Styling */
+    .category-main-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .product-category-group {
+      margin-bottom: 40px;
+    }
+    .category-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to right, #FFF5F5, #FFFFFF);
+      border: 1px solid #FECACA;
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .category-header-bar.cat-bar-cement {
+      border-color: #BAE6FD;
+      background: linear-gradient(to right, #F0F9FF, #FFFFFF);
+    }
+    .cat-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .cat-icon-badge {
+      width: 44px;
+      height: 44px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cat-icon-cement {
+      background: #F0F9FF;
+      border-color: #BAE6FD;
+      color: #0369A1;
+    }
+    .cat-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+    .cat-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .cat-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: #FEF2F2;
+      color: var(--primary);
+      border: 1px solid #FECACA;
+    }
+    .cat-tag-cement {
+      background: #F0F9FF;
+      color: #0369A1;
+      border-color: #BAE6FD;
     }
