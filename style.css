@@ -882,60 +882,7 @@
       margin: 10px 0;
     }
 
-    /* Calculator Tabs */
-    .calc-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 24px;
-      background: #F1F5F9;
-      padding: 6px;
-      border-radius: 12px;
-    }
 
-    .calc-tab-btn {
-      flex: 1;
-      padding: 10px 16px;
-      border: none;
-      background: transparent;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .calc-tab-btn.active {
-      background: var(--white);
-      color: var(--primary);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-
-    .wall-inputs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .wall-calc-hint {
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      color: #1E40AF;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
 
     /* Fleet Logistics Cards */
     .fleet-box {
@@ -1411,19 +1358,7 @@
         padding: 8px 12px;
         font-size: 0.88rem;
       }
-      .wall-inputs-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .calc-tabs {
-        padding: 4px;
-        gap: 4px;
-      }
-      .calc-tab-btn {
-        padding: 8px 10px;
-        font-size: 0.84rem;
-        gap: 4px;
-      }
+
       .qty-presets {
         gap: 6px;
       }

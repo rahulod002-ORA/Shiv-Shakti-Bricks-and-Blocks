@@ -134,7 +134,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=2.3">
+  <link rel="stylesheet" href="style.css?v=2.4">
 </head>
 <body>
 
@@ -558,32 +558,20 @@
     </div>
   </div>
 
-  <!-- Instant Order & Wall Area Calculator -->
+  <!-- Instant Order & Price Calculator -->
   <section class="section-global" id="calculator" style="padding-top: 0;">
     <div class="section-title-wrap">
-      <h2 id="calcSectionTitle">તમારા ઓર્ડર અને દીવાલની ગણતરી કરો</h2>
-      <p style="color: var(--text-muted);" id="calcSectionSub">રૂમની દીવાલનું માપ નાખો અથવા સીધા નંગ લખીને વાહન ટ્રાન્સપોર્ટ સાથે ગણતરી મેળવો</p>
+      <h2 id="calcSectionTitle">તમારા ઓર્ડરનો અંદાજ મેળવો (Price & Order Calculator)</h2>
+      <p style="color: var(--text-muted);" id="calcSectionSub">જરૂરી ઈંટોના નંગ લખીને વાહન ટ્રાન્સપોર્ટ અને કુલ રકમનો અંદાજ મેળવો</p>
     </div>
 
     <div class="calculator-panel">
-      <!-- Calculator Mode Switch Tabs -->
-      <div class="calc-tabs">
-        <button type="button" class="calc-tab-btn active" id="tabBtnQty" onclick="switchCalcTab('qty')">
-          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-          <span id="lblTabQty">સીધા નંગ મુજબ</span>
-        </button>
-        <button type="button" class="calc-tab-btn" id="tabBtnWall" onclick="switchCalcTab('wall')">
-          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0l12.6 12.6z"></path><line x1="14.5" y1="5.5" x2="18.5" y2="9.5"></line><line x1="10" y1="10" x2="12" y2="12"></line><line x1="7" y1="13" x2="9" y2="15"></line></svg>
-          <span id="lblTabWall">દીવાલ / રૂમના માપ મુજબ</span>
-        </button>
-      </div>
-
       <div class="calc-cols">
         <div>
           <!-- Brick Type Selection -->
           <div class="form-group">
             <label id="lblBrickType">ઈંટનો પ્રકાર પસંદ કરો</label>
-            <select id="brickType" class="form-control" onchange="onBrickOrWallChange()">
+            <select id="brickType" class="form-control" onchange="calcTotal()">
               <option value="6.5" data-name-gu="હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટ" data-name-hi="हाइड्रोलिक सीमेंट और कपची ईंट" data-name-en="Hydraulic Cement & Kapchi Brick">હાઇડ્રોલિક સિમેન્ટ & કપચી ઈંટ (₹6.50/નંગ)</option>
               <option value="7.5" data-name-gu="નંબર ૧ લાલ ઈંટ (અવ્વલ)" data-name-hi="नंबर १ लाल ईंट (अव्वल)" data-name-en="No. 1 Red Clay Kiln Brick (Avval)">નંબર ૧ લાલ ઈંટ (₹7.50/નંગ)</option>
               <option value="6.2" data-name-gu="નંબર ૨ લાલ ઈંટ (દોયમ)" data-name-hi="नंबर २ लाल ईंट (दोयम)" data-name-en="No. 2 Red Clay Brick (Doyam)">નંબર ૨ લાલ ઈંટ (₹6.20/નંગ)</option>
@@ -591,55 +579,17 @@
             </select>
           </div>
 
-          <!-- Mode A: Direct Quantity Input -->
-          <div id="modeQtyWrap">
-            <div class="form-group">
-              <label id="lblQuantity">કેટલી ઈંટો જોઈએ છે? (નંગ)</label>
-              <input type="number" id="brickQty" class="form-control" value="3000" min="0" step="500" onkeydown="return event.key !== '-' && event.key !== 'e' && event.key !== 'E' && event.key !== '+'" oninput="onDirectQtyInput()" />
-              <div class="qty-presets">
-                <button type="button" class="preset-btn" onclick="setPresetQty(2000)">2,000</button>
-                <button type="button" class="preset-btn active" onclick="setPresetQty(3000)">3,000</button>
-                <button type="button" class="preset-btn" onclick="setPresetQty(5000)">5,000</button>
-                <button type="button" class="preset-btn" onclick="setPresetQty(10000)">10,000</button>
-              </div>
+          <!-- Direct Quantity Input -->
+          <div class="form-group">
+            <label id="lblQuantity">કેટલી ઈંટો જોઈએ છે? (નંગ)</label>
+            <input type="number" id="brickQty" class="form-control" value="3000" min="0" step="500" onkeydown="return event.key !== '-' && event.key !== 'e' && event.key !== 'E' && event.key !== '+'" oninput="onDirectQtyInput()" />
+            <div class="qty-presets">
+              <button type="button" class="preset-btn" onclick="setPresetQty(2000)">2,000</button>
+              <button type="button" class="preset-btn active" onclick="setPresetQty(3000)">3,000</button>
+              <button type="button" class="preset-btn" onclick="setPresetQty(5000)">5,000</button>
+              <button type="button" class="preset-btn" onclick="setPresetQty(10000)">10,000</button>
             </div>
           </div>
-
-          <!-- Mode B: Wall Area Calculator Input (Initially Hidden) -->
-          <div id="modeWallWrap" style="display: none;">
-            <div class="wall-inputs-grid">
-              <div class="form-group">
-                <label id="lblWallLength">દીવાલની લંબાઈ (ફૂટ)</label>
-                <input type="number" id="wallLength" class="form-control" value="30" min="0" onkeydown="return event.key !== '-' && event.key !== 'e' && event.key !== 'E' && event.key !== '+'" oninput="calcFromWallDimensions()" />
-              </div>
-              <div class="form-group">
-                <label id="lblWallHeight">દીવાલની ઊંચાઈ (ફૂટ)</label>
-                <input type="number" id="wallHeight" class="form-control" value="10" min="0" onkeydown="return event.key !== '-' && event.key !== 'e' && event.key !== 'E' && event.key !== '+'" oninput="calcFromWallDimensions()" />
-              </div>
-            </div>
-
-            <div class="wall-inputs-grid">
-              <div class="form-group">
-                <label id="lblWallThickness">દીવાલની જાડાઈ</label>
-                <select id="wallThickness" class="form-control" onchange="calcFromWallDimensions()">
-                  <option value="9" id="optWall9">૯ ઇંચ (મુખ્ય બહારની દીવાલ)</option>
-                  <option value="4.5" id="optWall45">૪.૫ ઇંચ (અંદરની પાર્ટીશન દીવાલ)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label id="lblWallDeduction">બારી-બારણાં કપાત (ચો.ફૂટ)</label>
-                <input type="number" id="wallDeduction" class="form-control" value="40" min="0" onkeydown="return event.key !== '-' && event.key !== 'e' && event.key !== 'E' && event.key !== '+'" oninput="calcFromWallDimensions()" />
-              </div>
-            </div>
-
-            <div class="wall-calc-hint" id="wallCalcHint">
-              <span class="icon-text-wrap">
-                <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                <span>ચોખ્ખું ક્ષેત્રફળ: <strong><span id="hintNetArea">260</span> ચોરસ ફૂટ</strong> | જરૂરી ઈંટો: <strong><span id="hintBrickCount">2,620</span> નંગ</strong> (૫% વેસ્ટેજ સાથે)</span>
-              </span>
-            </div>
-          </div>
-
           <!-- Site Location Input -->
           <div class="form-group">
             <label id="lblLocation">તમારું ગામ / સાઈટનું સ્થળ</label>
@@ -865,6 +815,6 @@
     </a>
   </div>
 
-  <script src="app.js?v=2.3" defer></script>
+  <script src="app.js?v=2.4" defer></script>
 </body>
 </html>

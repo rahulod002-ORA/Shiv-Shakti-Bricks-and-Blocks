@@ -87,19 +87,11 @@ const OFFICE_PHONE = "919274484130";
         galSubTag: "લાઈવ સ્ટોક & કારખાનું",
         galTitle: "અમારું કારખાનું અને ક્વોલિટી પ્રોસેસ",
         galSub: "રાહ (થરાદ) પ્લાન્ટ પર હાઇડ્રોલિક મશીન, ક્યોરિંગ યાર્ડ અને વાહન ડિલિવરીની લાઈવ તસવીરો",
-        calcSubTag: "ભાવ અને જથ્થો",
-        calcTitle: "તમારા ઓર્ડર અને દીવાલની ગણતરી કરો",
-        calcSub: "રૂમની દીવાલનું માપ નાખો અથવા સીધા નંગ લખીને વાહન ટ્રાન્સપોર્ટ સાથે ગણતરી મેળવો",
-        lblTabQty: "સીધા નંગ મુજબ",
-        lblTabWall: "દીવાલ / રૂમના માપ મુજબ",
+        calcSubTag: "ભાવ અને ઓર્ડર ગણતરી",
+        calcTitle: "તમારા ઓર્ડરનો અંદાજ મેળવો (Price & Order Calculator)",
+        calcSub: "જરૂરી ઈંટોના નંગ લખીને વાહન ટ્રાન્સપોર્ટ અને કુલ રકમનો અંદાજ મેળવો",
         lblBrickType: "ઈંટનો પ્રકાર પસંદ કરો",
         lblQty: "કેટલી ઈંટો જોઈએ છે? (નંગ)",
-        lblWallLength: "દીવાલની લંબાઈ (ફૂટ)",
-        lblWallHeight: "દીવાલની ઊંચાઈ (ફૂટ)",
-        lblWallThickness: "દીવાલની જાડાઈ",
-        optWall9: "૯ ઇંચ (મુખ્ય બહારની દીવાલ)",
-        optWall45: "૪.૫ ઇંચ (અંદરની પાર્ટીશન દીવાલ)",
-        lblWallDeduction: "બારી-બારણાં કપાત (ચો.ફૂટ)",
         summaryBrickLabel: "જથ્થો:",
         summaryUnit: "નંગ",
         lblLoc: "તમારું ગામ / સાઈટનું સ્થળ",
@@ -187,19 +179,11 @@ const OFFICE_PHONE = "919274484130";
         galSubTag: "लाइव स्टॉक और कारखाना",
         galTitle: "हमारा कारखाना और निर्माण प्रक्रिया",
         galSub: "राह (थराद) प्लांट से हाइड्रोलिक मशीन, क्योरिंग यार्ड और वाहन डिलीवरी की सजीव तस्वीरें",
-        calcSubTag: "कीमत और मात्रा",
-        calcTitle: "अपने ऑर्डर और दीवार की गणना करें",
-        calcSub: "दीवार का नाप दर्ज करें या सीधी संख्या लिखकर वाहन ट्रिप के साथ कोटेशन पाएं",
-        lblTabQty: "सीधी संख्या अनुसार",
-        lblTabWall: "दीवार / कमरे के नाप अनुसार",
+        calcSubTag: "कीमत और ऑर्डर अनुमान",
+        calcTitle: "अपने ऑर्डर और वाहन खर्च का त्वरित अनुमान लगाएं",
+        calcSub: "आवश्यक ईंटों की संख्या दर्ज करके कुल राशि और वाहन ट्रिप का त्वरित अनुमान पाएं",
         lblBrickType: "ईंट का प्रकार चुनें",
         lblQty: "कितनी ईंटें चाहिए? (संख्या)",
-        lblWallLength: "दीवार की लंबाई (फीट)",
-        lblWallHeight: "दीवार की ऊंचाई (फीट)",
-        lblWallThickness: "दीवार की मोटाई",
-        optWall9: "९ इंच (मुख्य बाहरी दीवार)",
-        optWall45: "४.५ इंच (अंदरूनी पार्टीशन दीवार)",
-        lblWallDeduction: "खिड़की-दरवाजा कटौती (वर्ग फीट)",
         summaryBrickLabel: "मात्रा:",
         summaryUnit: "नग",
         lblLoc: "आपका गांव / साइट का पता",
@@ -287,19 +271,11 @@ const OFFICE_PHONE = "919274484130";
         galSubTag: "Live Stock & Plant",
         galTitle: "Factory & Manufacturing Gallery",
         galSub: "Photos of our hydraulic press machinery, curing yard, and fleet dispatch in Rah (Tharad)",
-        calcSubTag: "Price & Wall Estimator",
-        calcTitle: "Calculate Your Requirement & Transport",
-        calcSub: "Enter wall dimensions or piece count to estimate cost and vehicle trip breakdown",
-        lblTabQty: "By Piece Count",
-        lblTabWall: "By Wall / Room Area",
+        calcSubTag: "Price & Order Estimator",
+        calcTitle: "Calculate Your Brick Order & Price Estimate",
+        calcSub: "Enter required brick quantity to estimate total cost and vehicle fleet transport",
         lblBrickType: "Select Brick Type",
         lblQty: "Quantity Needed (Pieces)",
-        lblWallLength: "Wall Length (Feet)",
-        lblWallHeight: "Wall Height (Feet)",
-        lblWallThickness: "Wall Thickness",
-        optWall9: "9 Inch (Main Exterior Wall)",
-        optWall45: "4.5 Inch (Internal Partition Wall)",
-        lblWallDeduction: "Openings Deduction (Sq. Ft)",
         summaryBrickLabel: "Quantity:",
         summaryUnit: "pcs",
         lblLoc: "Delivery Location / Site",
@@ -343,69 +319,6 @@ const OFFICE_PHONE = "919274484130";
     };
 
     let currentLang = localStorage.getItem('shiv_shakti_lang') || 'gu';
-    let currentCalcMode = 'qty'; // 'qty' or 'wall'
-
-    function switchCalcTab(mode) {
-      currentCalcMode = mode;
-      document.getElementById('tabBtnQty').classList.toggle('active', mode === 'qty');
-      document.getElementById('tabBtnWall').classList.toggle('active', mode === 'wall');
-
-      document.getElementById('modeQtyWrap').style.display = mode === 'qty' ? 'block' : 'none';
-      document.getElementById('modeWallWrap').style.display = mode === 'wall' ? 'block' : 'none';
-
-      if (mode === 'wall') {
-        calcFromWallDimensions();
-      } else {
-        calcTotal();
-      }
-    }
-
-    function calcFromWallDimensions() {
-      const lenInput = document.getElementById('wallLength');
-      const htInput = document.getElementById('wallHeight');
-      const dedInput = document.getElementById('wallDeduction');
-
-      let length = Math.max(0, parseFloat(lenInput.value) || 0);
-      let height = Math.max(0, parseFloat(htInput.value) || 0);
-      let deduction = Math.max(0, parseFloat(dedInput.value) || 0);
-
-      if (parseFloat(lenInput.value) < 0) lenInput.value = 0;
-      if (parseFloat(htInput.value) < 0) htInput.value = 0;
-      if (parseFloat(dedInput.value) < 0) dedInput.value = 0;
-
-      const thickness = parseFloat(document.getElementById('wallThickness').value) || 9;
-
-      const grossArea = Math.max(0, length * height);
-      const netArea = Math.max(0, grossArea - deduction);
-
-      const brickRate = parseFloat(document.getElementById('brickType').value);
-      const isConcreteBlock = (brickRate === 35);
-
-      let bricksNeeded = 0;
-      if (netArea > 0) {
-        if (isConcreteBlock) {
-          // Block estimation: ~1.1 blocks per sq ft for single wall, 2.1 for double thickness
-          const factor = (thickness === 4.5) ? 1.05 : 2.1;
-          bricksNeeded = Math.round(netArea * factor * 1.05);
-        } else {
-          // Standard red or cement brick: 4.8 bricks/sq ft for 4.5" wall, 9.6 bricks/sq ft for 9" wall
-          const factor = (thickness === 4.5) ? 4.8 : 9.6;
-          bricksNeeded = Math.round(netArea * factor * 1.05); // 5% cutting/breakage allowance
-        }
-        if (bricksNeeded < 500) bricksNeeded = 500;
-      } else {
-        bricksNeeded = 0;
-      }
-
-      bricksNeeded = Math.max(0, bricksNeeded);
-
-      document.getElementById('hintNetArea').innerText = netArea.toLocaleString('en-IN');
-      document.getElementById('hintBrickCount').innerText = bricksNeeded.toLocaleString('en-IN');
-
-      document.getElementById('brickQty').value = bricksNeeded;
-      calcTotal();
-    }
-
     function onDirectQtyInput() {
       const input = document.getElementById('brickQty');
       let val = parseInt(input.value, 10);
@@ -453,13 +366,7 @@ const OFFICE_PHONE = "919274484130";
       }
     }
 
-    function onBrickOrWallChange() {
-      if (currentCalcMode === 'wall') {
-        calcFromWallDimensions();
-      } else {
-        calcTotal();
-      }
-    }
+
 
     function updateFleetLogistics(qty) {
       const validQty = Math.max(0, parseInt(qty, 10) || 0);
@@ -579,19 +486,11 @@ const OFFICE_PHONE = "919274484130";
       document.getElementById('g6Title').innerText = galleryData[5][lang].title;
       document.getElementById('g6Desc').innerText = galleryData[5][lang].desc;
 
-      // Calculator Tabs & Inputs
+      // Calculator Inputs
       document.getElementById('calcSectionTitle').innerText = t.calcTitle;
       document.getElementById('calcSectionSub').innerText = t.calcSub;
-      document.getElementById('lblTabQty').innerText = t.lblTabQty;
-      document.getElementById('lblTabWall').innerText = t.lblTabWall;
       document.getElementById('lblBrickType').innerText = t.lblBrickType;
       document.getElementById('lblQuantity').innerText = t.lblQty;
-      document.getElementById('lblWallLength').innerText = t.lblWallLength;
-      document.getElementById('lblWallHeight').innerText = t.lblWallHeight;
-      document.getElementById('lblWallThickness').innerText = t.lblWallThickness;
-      document.getElementById('optWall9').innerText = t.optWall9;
-      document.getElementById('optWall45').innerText = t.optWall45;
-      document.getElementById('lblWallDeduction').innerText = t.lblWallDeduction;
       document.getElementById('lblLocation').innerText = t.lblLoc;
       document.getElementById('calcEstimatedLabel').innerText = t.calcEst;
       document.getElementById('summaryBrickCountLabel').innerText = t.summaryBrickLabel;
@@ -708,28 +607,13 @@ const OFFICE_PHONE = "919274484130";
         vehicleRec = (qty <= 4000) ? `${trolleyTrips} Tractor-Trolley trip(s)` : `${truckTrips} Heavy Truck trip(s)`;
       }
 
-      let wallDetail = "";
-      if (currentCalcMode === 'wall') {
-        const len = document.getElementById('wallLength').value;
-        const ht = document.getElementById('wallHeight').value;
-        const th = document.getElementById('wallThickness').value;
-        const netArea = document.getElementById('hintNetArea').innerText;
-        if (currentLang === 'gu') {
-          wallDetail = `\n- દીવાલ માપ: ${len}ft x ${ht}ft (${th}" જાડાઈ) [ચોખ્ખું ${netArea} sq.ft]`;
-        } else if (currentLang === 'hi') {
-          wallDetail = `\n- दीवार का माप: ${len}ft x ${ht}ft (${th}" मोटाई) [शुद्ध ${netArea} sq.ft]`;
-        } else {
-          wallDetail = `\n- Wall Dimensions: ${len}ft x ${ht}ft (${th}" thickness) [Net ${netArea} sq.ft]`;
-        }
-      }
-
       let message = "";
       if (currentLang === 'gu') {
-        message = `*નવો ઈંટોનો ઓર્ડર / પૂછપરછ (શિવશક્તિ બ્રિક્સ & બ્લોક)*\n\n- ઈંટનો પ્રકાર: ${brickName}\n- જરૂરિયાત: ${qty} નંગ${wallDetail}\n- વાહન ભલામણ: ${vehicleRec}\n- ડિલિવરી સ્થળ: ${site}\n- અંદાજિત રકમ: ${total}\n\nકૃપા કરીને ડિલિવરી સમય અને ચોક્કસ ભાવ જણાવશો.`;
+        message = `*નવો ઈંટોનો ઓર્ડર / પૂછપરછ (શિવશક્તિ બ્રિક્સ & બ્લોક)*\n\n- ઈંટનો પ્રકાર: ${brickName}\n- જરૂરિયાત: ${qty} નંગ\n- વાહન ભલામણ: ${vehicleRec}\n- ડિલિવરી સ્થળ: ${site}\n- અંદાજિત રકમ: ${total}\n\nકૃપા કરીને ડિલિવરી સમય અને ચોક્કસ ભાવ જણાવશો.`;
       } else if (currentLang === 'hi') {
-        message = `*नया ईंट ऑर्डर / पूछताछ (शिवशक्ति ब्रिक्स & ब्लॉक)*\n\n- ईंट का प्रकार: ${brickName}\n- आवश्यकता: ${qty} नग${wallDetail}\n- वाहन अनुशंसा: ${vehicleRec}\n- डिलीवरी स्थान: ${site}\n- अनुमानित राशि: ${total}\n\nकृपया डिलीवरी समय और अंतिम थोक भाव बताएं।`;
+        message = `*नया ईंट ऑर्डर / पूछताछ (शिवशक्ति ब्रिक्स & ब्लॉक)*\n\n- ईंट का प्रकार: ${brickName}\n- आवश्यकता: ${qty} नग\n- वाहन अनुशंसा: ${vehicleRec}\n- डिलीवरी स्थान: ${site}\n- अनुमानित राशि: ${total}\n\nकृपया डिलीवरी समय और अंतिम थोक भाव बताएं।`;
       } else {
-        message = `*New Brick Order Inquiry (Shivshakti Bricks & Block)*\n\n- Brick Type: ${brickName}\n- Quantity: ${qty} pcs${wallDetail}\n- Transport Fleet: ${vehicleRec}\n- Delivery Location: ${site}\n- Estimated Cost: ${total}\n\nPlease confirm availability and freight schedule.`;
+        message = `*New Brick Order Inquiry (Shivshakti Bricks & Block)*\n\n- Brick Type: ${brickName}\n- Quantity: ${qty} pcs\n- Transport Fleet: ${vehicleRec}\n- Delivery Location: ${site}\n- Estimated Cost: ${total}\n\nPlease confirm availability and freight schedule.`;
       }
 
       window.open(`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(message)}`, '_blank');
