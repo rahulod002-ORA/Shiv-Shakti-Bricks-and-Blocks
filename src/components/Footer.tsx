@@ -197,36 +197,34 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
     <footer
       id='location'
       role='contentinfo'
-      className='border-t border-[#EFE9DE]/10 bg-[#161513] pt-12 pb-24 text-[#AAA398] sm:pt-16 lg:pb-12'
+      className='border-t border-[#FAF7F0]/14 bg-[#161513] pt-12 pb-24 text-[#D8D1C5] sm:pt-16 lg:pb-12'
     >
       <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
         {/* Unified Location & Direct Dispatch Panel */}
-        <div className='grid grid-cols-1 gap-8 rounded-[16px] border border-[#EFE9DE]/10 bg-[#1C1A18] p-6 sm:p-8 lg:grid-cols-[1.25fr_0.85fr] lg:gap-10'>
+        <div className='grid grid-cols-1 gap-8 rounded-[16px] border border-[#FAF7F0]/14 bg-[#1C1A18] p-6 sm:p-8 lg:grid-cols-[1.25fr_0.85fr] lg:gap-10'>
           <div>
-            <h2 className='text-2xl font-semibold text-[#EFE9DE] sm:text-3xl'>
-              {t.locTitle}
-            </h2>
-            <p className='mt-2 max-w-xl text-sm leading-relaxed text-[#AAA398] sm:text-base'>
+            <h2 className='section-display-type text-[#FAF7F0]'>{t.locTitle}</h2>
+            <p className='mt-3 max-w-2xl text-base leading-relaxed text-[#D8D1C5]'>
               {t.bulkCtaSub}
             </p>
 
-            <dl className='mt-6 space-y-3 text-sm text-[#EFE9DE]'>
+            <dl className='mt-6 space-y-4 text-base text-[#FAF7F0]'>
               <div className='flex items-start gap-3'>
-                <MapPin className='mt-0.5 h-4 w-4 shrink-0 text-[#8A847A]' strokeWidth={1.5} aria-hidden='true' />
+                <MapPin className='mt-1 h-4 w-4 shrink-0 text-[#B5ADA0]' strokeWidth={1.5} aria-hidden='true' />
                 <div>
-                  <dt className='text-xs font-medium text-[#8A847A]'>{t.locPlantTitle}</dt>
-                  <dd className='mt-0.5 text-sm text-[#EFE9DE]'>{t.locPlantFull}</dd>
+                  <dt className='text-sm font-semibold text-[#B5ADA0]'>{t.locPlantTitle}</dt>
+                  <dd className='mt-0.5 text-base font-medium text-[#FAF7F0]'>{t.locPlantFull}</dd>
                 </div>
               </div>
 
               <div className='flex items-start gap-3'>
-                <Phone className='mt-0.5 h-4 w-4 shrink-0 text-[#8A847A]' strokeWidth={1.5} aria-hidden='true' />
+                <Phone className='mt-1 h-4 w-4 shrink-0 text-[#B5ADA0]' strokeWidth={1.5} aria-hidden='true' />
                 <div>
-                  <dt className='text-xs font-medium text-[#8A847A]'>{t.locOfficeTitle}</dt>
+                  <dt className='text-sm font-semibold text-[#B5ADA0]'>{t.locOfficeTitle}</dt>
                   <dd className='mt-0.5'>
                     <a
                       href={`tel:${DISPLAY_PHONE.replace(/\s+/g, '')}`}
-                      className='font-medium text-[#EFE9DE] underline decoration-[#EFE9DE]/30 underline-offset-4 surface-transition hover:text-white hover:decoration-[#EFE9DE]/70 tabular-nums'
+                      className='text-base font-semibold text-[#FAF7F0] underline decoration-[#FAF7F0]/40 underline-offset-4 surface-transition hover:text-white hover:decoration-white tabular-nums'
                     >
                       {t.locOfficeVal}
                     </a>
@@ -235,18 +233,18 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
               </div>
 
               <div className='flex items-start gap-3'>
-                <Users className='mt-0.5 h-4 w-4 shrink-0 text-[#8A847A]' strokeWidth={1.5} aria-hidden='true' />
+                <Users className='mt-1 h-4 w-4 shrink-0 text-[#B5ADA0]' strokeWidth={1.5} aria-hidden='true' />
                 <div>
-                  <dt className='text-xs font-medium text-[#8A847A]'>{t.locPartnersTitle}</dt>
-                  <dd className='mt-0.5 text-sm text-[#AAA398]'>{t.locPartnersVal}</dd>
+                  <dt className='text-sm font-semibold text-[#B5ADA0]'>{t.locPartnersTitle}</dt>
+                  <dd className='mt-0.5 text-base font-medium text-[#D8D1C5]'>{t.locPartnersVal}</dd>
                 </div>
               </div>
 
               <div className='flex items-start gap-3'>
-                <Clock className='mt-0.5 h-4 w-4 shrink-0 text-[#8A847A]' strokeWidth={1.5} aria-hidden='true' />
+                <Clock className='mt-1 h-4 w-4 shrink-0 text-[#B5ADA0]' strokeWidth={1.5} aria-hidden='true' />
                 <div>
-                  <dt className='text-xs font-medium text-[#8A847A]'>{t.footerHoursTitle}</dt>
-                  <dd className='mt-0.5 text-sm text-[#AAA398]'>{t.footerHoursVal}</dd>
+                  <dt className='text-sm font-semibold text-[#B5ADA0]'>{t.footerHoursTitle}</dt>
+                  <dd className='mt-0.5 text-base font-medium text-[#D8D1C5]'>{t.footerHoursVal}</dd>
                 </div>
               </div>
             </dl>
@@ -256,7 +254,7 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
                 whileTap={{ scale: 0.98 }}
                 transition={TAP_TRANSITION}
                 href={`tel:${DISPLAY_PHONE.replace(/\s+/g, '')}`}
-                className='inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-[#EFE9DE] px-5 text-sm font-medium text-[#161513] surface-transition hover:bg-white sm:w-auto'
+                className='inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-[#FAF7F0] px-6 text-base font-semibold text-[#161513] surface-transition hover:bg-white sm:w-auto'
               >
                 <Phone className='h-4 w-4 shrink-0' strokeWidth={1.5} aria-hidden='true' />
                 <span>{t.bulkCtaBtn}</span>
@@ -268,7 +266,7 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
                 href={`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(bulkWaMsg)}`}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-[#EFE9DE]/14 bg-[#262421] px-4 text-sm font-medium text-[#EFE9DE] surface-transition hover:bg-[#312E29] sm:w-auto'
+                className='inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] border border-[#FAF7F0]/18 bg-[#262421] px-5 text-base font-semibold text-[#FAF7F0] surface-transition hover:bg-[#312E29] sm:w-auto'
               >
                 <WhatsAppIcon />
                 <span>WhatsApp</span>
@@ -279,7 +277,7 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
                 transition={TAP_TRANSITION}
                 type='button'
                 onClick={handleCopyAddress}
-                className='inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-[#EFE9DE]/14 bg-[#262421] px-4 text-sm font-medium text-[#EFE9DE] surface-transition hover:bg-[#312E29] sm:w-auto'
+                className='inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-[#FAF7F0]/18 bg-[#262421] px-5 text-base font-semibold text-[#FAF7F0] surface-transition hover:bg-[#312E29] sm:w-auto'
               >
                 <AnimatePresence mode='wait' initial={false}>
                   <motion.span
@@ -293,7 +291,7 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
                     {copiedAddr ? (
                       <Check className='h-4 w-4 text-[#4CC38A]' strokeWidth={1.5} aria-hidden='true' />
                     ) : (
-                      <Copy className='h-4 w-4 text-[#AAA398]' strokeWidth={1.5} aria-hidden='true' />
+                      <Copy className='h-4 w-4 text-[#D8D1C5]' strokeWidth={1.5} aria-hidden='true' />
                     )}
                     <span>{copiedAddr ? t.copiedText : t.copyBtnText}</span>
                   </motion.span>
@@ -302,14 +300,14 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
             </div>
           </div>
 
-          {/* Right Map Yard Card (Quiet secondary action inside raised card) */}
-          <div className='flex flex-col justify-between rounded-[12px] border border-[#EFE9DE]/10 bg-[#262421] p-6'>
+          {/* Right Map Yard Column */}
+          <div className='flex flex-col justify-between border-t border-[#FAF7F0]/14 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10'>
             <div>
-              <div className='mb-4 flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#EFE9DE]/10 bg-[#1C1A18] text-[#EFE9DE]'>
-                <MapPin className='h-4 w-4' strokeWidth={1.5} aria-hidden='true' />
-              </div>
-              <h3 className='text-lg font-medium text-[#EFE9DE]'>{t.brandTitle}</h3>
-              <p className='mt-2 text-sm leading-relaxed text-[#AAA398]'>{t.locPlantFull}</p>
+              <h3 className='flex items-center gap-2 text-xl font-bold text-[#FAF7F0]'>
+                <MapPin className='h-4 w-4 shrink-0 text-[#D8D1C5]' strokeWidth={1.5} aria-hidden='true' />
+                <span>{t.brandTitle}</span>
+              </h3>
+              <p className='mt-2 text-base leading-relaxed text-[#D8D1C5]'>{t.locPlantFull}</p>
             </div>
 
             <motion.a
@@ -318,29 +316,31 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
               href={MAPS_URL}
               target='_blank'
               rel='noopener noreferrer'
-              className='mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-[#EFE9DE]/14 bg-[#1C1A18] px-4 text-sm font-medium text-[#EFE9DE] surface-transition hover:bg-[#161513]'
+              className='mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] border border-[#FAF7F0]/18 bg-[#262421] px-5 text-base font-semibold text-[#FAF7F0] surface-transition hover:bg-[#312E29]'
             >
-              <Compass className='h-4 w-4 text-[#AAA398]' strokeWidth={1.5} aria-hidden='true' />
+              <Compass className='h-4 w-4 text-[#D8D1C5]' strokeWidth={1.5} aria-hidden='true' />
               <span>{t.mapBtn}</span>
             </motion.a>
           </div>
         </div>
 
         {/* Lower Footer Navigation Columns */}
-        <div className='mt-12 grid grid-cols-1 gap-8 border-t border-[#EFE9DE]/10 pt-10 sm:grid-cols-2 lg:grid-cols-12'>
+        <div className='mt-12 grid grid-cols-1 gap-8 border-t border-[#FAF7F0]/14 pt-10 sm:grid-cols-2 lg:grid-cols-12'>
           {/* Brand Summary */}
           <div className='lg:col-span-4'>
             <div className='flex items-center gap-3'>
               <BrandLogoMark className='h-12 w-12 shrink-0' />
               <div>
-                <h3 className='text-base font-semibold leading-tight text-[#EFE9DE]'>
+                <h3 className='text-xl font-bold leading-tight text-[#FAF7F0]'>
                   {t.brandTitle}
                 </h3>
-                <span className='mt-1 block text-xs text-[#AAA398]'>{t.footerTagline}</span>
+                <span className='mt-1 block text-sm font-medium text-[#D8D1C5]'>
+                  {t.footerTagline}
+                </span>
               </div>
             </div>
 
-            <p className='mt-4 text-sm leading-relaxed text-[#AAA398]'>{t.footerAbout}</p>
+            <p className='mt-4 text-base leading-relaxed text-[#D8D1C5]'>{t.footerAbout}</p>
 
             <div className='mt-5 flex flex-wrap items-center gap-2'>
               <motion.a
@@ -350,7 +350,7 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
                 target='_blank'
                 rel='noopener noreferrer'
                 aria-label='WhatsApp'
-                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-[8px] border border-[#EFE9DE]/12 bg-[#1C1A18] text-[#AAA398] surface-transition hover:bg-[#262421] hover:text-[#EFE9DE]'
+                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-[8px] border border-[#FAF7F0]/14 bg-[#1C1A18] text-[#D8D1C5] surface-transition hover:bg-[#262421] hover:text-[#FAF7F0]'
               >
                 <WhatsAppIcon />
               </motion.a>
@@ -360,7 +360,7 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
                 transition={TAP_TRANSITION}
                 href={`tel:${DISPLAY_PHONE.replace(/\s+/g, '')}`}
                 aria-label={`Call ${DISPLAY_PHONE}`}
-                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-[8px] border border-[#EFE9DE]/12 bg-[#1C1A18] text-[#AAA398] surface-transition hover:bg-[#262421] hover:text-[#EFE9DE]'
+                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-[8px] border border-[#FAF7F0]/14 bg-[#1C1A18] text-[#D8D1C5] surface-transition hover:bg-[#262421] hover:text-[#FAF7F0]'
               >
                 <Phone className='h-4 w-4' strokeWidth={1.5} aria-hidden='true' />
               </motion.a>
@@ -372,7 +372,7 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
                 target='_blank'
                 rel='noopener noreferrer'
                 aria-label='Google Maps'
-                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-[8px] border border-[#EFE9DE]/12 bg-[#1C1A18] text-[#AAA398] surface-transition hover:bg-[#262421] hover:text-[#EFE9DE]'
+                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-[8px] border border-[#FAF7F0]/14 bg-[#1C1A18] text-[#D8D1C5] surface-transition hover:bg-[#262421] hover:text-[#FAF7F0]'
               >
                 <Compass className='h-4 w-4' strokeWidth={1.5} aria-hidden='true' />
               </motion.a>
@@ -382,13 +382,13 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
                 transition={TAP_TRANSITION}
                 type='button'
                 onClick={handleShare}
-                className='inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[8px] border border-[#EFE9DE]/12 bg-[#1C1A18] px-3 text-xs font-medium text-[#EFE9DE] surface-transition hover:bg-[#262421]'
+                className='inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[8px] border border-[#FAF7F0]/14 bg-[#1C1A18] px-4 text-sm font-semibold text-[#FAF7F0] surface-transition hover:bg-[#262421]'
                 aria-label={t.shareLabel}
               >
                 {shared ? (
                   <Check className='h-4 w-4 text-[#4CC38A]' strokeWidth={1.5} aria-hidden='true' />
                 ) : (
-                  <Share2 className='h-4 w-4 text-[#AAA398]' strokeWidth={1.5} aria-hidden='true' />
+                  <Share2 className='h-4 w-4 text-[#D8D1C5]' strokeWidth={1.5} aria-hidden='true' />
                 )}
                 <span>{shared ? t.shareCopied : t.shareLabel}</span>
               </motion.button>
@@ -397,27 +397,27 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
 
           {/* Column 2: Bricks & Blocks */}
           <div className='lg:col-span-3'>
-            <h3 className='mb-3 flex items-center gap-2 text-sm font-medium text-[#EFE9DE]'>
-              <Building2 className='h-4 w-4 text-[#8A847A]' strokeWidth={1.5} aria-hidden='true' />
+            <h3 className='mb-3 flex items-center gap-2 text-lg font-bold text-[#FAF7F0]'>
+              <Building2 className='h-4 w-4 text-[#B5ADA0]' strokeWidth={1.5} aria-hidden='true' />
               <span>{t.footerColProducts}</span>
             </h3>
 
-            <ul className='space-y-1 text-sm'>
+            <ul className='space-y-1 text-base'>
               {brickProducts.map((prod) => (
                 <li key={prod.key}>
                   <a
                     href='#calculator'
                     onClick={() => onSelectProduct?.(prod.key)}
-                    className='flex min-h-11 flex-col justify-center rounded-[8px] px-2 py-1 text-[#AAA398] surface-transition hover:bg-[#1C1A18] hover:text-[#EFE9DE]'
+                    className='flex min-h-11 flex-col justify-center rounded-[8px] px-2 py-1.5 text-[#D8D1C5] surface-transition hover:bg-[#1C1A18] hover:text-[#FAF7F0]'
                   >
-                    <span className='font-medium text-[#EFE9DE]'>{prod.label}</span>
-                    <span className='font-mono text-xs text-[#8A847A] tabular-nums'>{prod.size}</span>
+                    <span className='font-semibold text-[#FAF7F0]'>{prod.label}</span>
+                    <span className='font-mono text-sm text-[#B5ADA0] tabular-nums'>{prod.size}</span>
                   </a>
                 </li>
               ))}
               <li className='pt-2'>
-                <span className='inline-flex items-center gap-2 rounded-[6px] border border-[#EFE9DE]/10 bg-[#1C1A18] px-2.5 py-1 font-mono text-xs text-[#AAA398]'>
-                  <Layers className='h-4 w-4 text-[#8A847A]' strokeWidth={1.5} aria-hidden='true' />
+                <span className='inline-flex items-center gap-2 rounded-[6px] border border-[#FAF7F0]/14 bg-[#1C1A18] px-3 py-1.5 font-mono text-sm font-medium text-[#D8D1C5]'>
+                  <Layers className='h-4 w-4 text-[#B5ADA0]' strokeWidth={1.5} aria-hidden='true' />
                   <span>{t.hydCompactionBadge}</span>
                 </span>
               </li>
@@ -426,26 +426,26 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
 
           {/* Column 3: Cement & Fleet */}
           <div className='lg:col-span-3'>
-            <h3 className='mb-3 flex items-center gap-2 text-sm font-medium text-[#EFE9DE]'>
-              <Package className='h-4 w-4 text-[#8A847A]' strokeWidth={1.5} aria-hidden='true' />
+            <h3 className='mb-3 flex items-center gap-2 text-lg font-bold text-[#FAF7F0]'>
+              <Package className='h-4 w-4 text-[#B5ADA0]' strokeWidth={1.5} aria-hidden='true' />
               <span>{t.footerColCement}</span>
             </h3>
 
-            <ul className='space-y-1 text-sm'>
+            <ul className='space-y-1 text-base'>
               {cementProducts.map((item) => (
                 <li key={item.key}>
                   <a
                     href='#calculator'
                     onClick={() => onSelectProduct?.(item.key)}
-                    className='flex min-h-11 items-center rounded-[8px] px-2 py-1 font-medium text-[#EFE9DE] surface-transition hover:bg-[#1C1A18]'
+                    className='flex min-h-11 items-center rounded-[8px] px-2 py-1.5 font-semibold text-[#FAF7F0] surface-transition hover:bg-[#1C1A18]'
                   >
                     {item.label}
                   </a>
                 </li>
               ))}
               {fleetHighlights.map((text) => (
-                <li key={text} className='flex items-center gap-2 px-2 py-1.5 text-xs text-[#AAA398]'>
-                  <Truck className='h-4 w-4 shrink-0 text-[#8A847A]' strokeWidth={1.5} aria-hidden='true' />
+                <li key={text} className='flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-[#D8D1C5]'>
+                  <Truck className='h-4 w-4 shrink-0 text-[#B5ADA0]' strokeWidth={1.5} aria-hidden='true' />
                   <span>{text}</span>
                 </li>
               ))}
@@ -454,17 +454,17 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
 
           {/* Column 4: Quick Navigation */}
           <div className='lg:col-span-2'>
-            <h3 className='mb-3 flex items-center gap-2 text-sm font-medium text-[#EFE9DE]'>
-              <Truck className='h-4 w-4 text-[#8A847A]' strokeWidth={1.5} aria-hidden='true' />
+            <h3 className='mb-3 flex items-center gap-2 text-lg font-bold text-[#FAF7F0]'>
+              <Truck className='h-4 w-4 text-[#B5ADA0]' strokeWidth={1.5} aria-hidden='true' />
               <span>{t.footerColLinks}</span>
             </h3>
 
-            <ul className='grid grid-cols-2 gap-1 text-sm sm:grid-cols-1'>
+            <ul className='grid grid-cols-2 gap-1 text-base sm:grid-cols-1'>
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className='flex min-h-11 items-center rounded-[8px] px-2 text-[#AAA398] surface-transition hover:bg-[#1C1A18] hover:text-[#EFE9DE]'
+                    className='flex min-h-11 items-center rounded-[8px] px-2 font-medium text-[#D8D1C5] surface-transition hover:bg-[#1C1A18] hover:text-[#FAF7F0]'
                   >
                     {link.label}
                   </a>
@@ -475,12 +475,12 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
         </div>
 
         {/* Service Areas Strip */}
-        <div className='mt-8 flex flex-wrap items-center gap-2 border-t border-[#EFE9DE]/10 pt-6'>
-          <span className='mr-1 text-xs font-medium text-[#8A847A]'>{t.footerDeliveryTitle}</span>
+        <div className='mt-8 flex flex-wrap items-center gap-2 border-t border-[#FAF7F0]/14 pt-6'>
+          <span className='mr-1 text-sm font-semibold text-[#D8D1C5]'>{t.footerDeliveryTitle}</span>
           {deliveryTowns.map((town) => (
             <span
               key={town}
-              className='rounded-[6px] border border-[#EFE9DE]/10 bg-[#1C1A18] px-2.5 py-1 text-xs text-[#AAA398]'
+              className='rounded-[6px] border border-[#FAF7F0]/14 bg-[#1C1A18] px-3 py-1 text-sm font-medium text-[#FAF7F0]'
             >
               {town}
             </span>
@@ -488,7 +488,7 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
         </div>
 
         {/* Copyright & Back to Top */}
-        <div className='mt-6 flex flex-col items-center justify-between gap-4 border-t border-[#EFE9DE]/10 pt-6 text-xs text-[#8A847A] sm:flex-row'>
+        <div className='mt-6 flex flex-col items-center justify-between gap-4 border-t border-[#FAF7F0]/14 pt-6 text-sm text-[#B5ADA0] sm:flex-row'>
           <p className='text-center sm:text-left'>
             © {new Date().getFullYear()} {t.footerBrand} · {t.footerRights}
           </p>
@@ -498,10 +498,10 @@ export function Footer({ lang, onSelectProduct }: FooterProps) {
             transition={TAP_TRANSITION}
             type='button'
             onClick={scrollToTop}
-            className='inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[8px] border border-[#EFE9DE]/12 bg-[#1C1A18] px-4 text-xs font-medium text-[#EFE9DE] surface-transition hover:bg-[#262421]'
+            className='inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[8px] border border-[#FAF7F0]/14 bg-[#1C1A18] px-4 text-sm font-semibold text-[#FAF7F0] surface-transition hover:bg-[#262421]'
             aria-label={t.footerBackToTop}
           >
-            <ArrowUp className='h-4 w-4 text-[#AAA398]' strokeWidth={1.5} aria-hidden='true' />
+            <ArrowUp className='h-4 w-4 text-[#D8D1C5]' strokeWidth={1.5} aria-hidden='true' />
             <span>{t.footerBackToTop}</span>
           </motion.button>
         </div>

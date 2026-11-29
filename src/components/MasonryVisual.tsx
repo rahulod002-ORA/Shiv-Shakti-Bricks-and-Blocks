@@ -27,7 +27,7 @@ export function BrickBlueprintSvg({ variant }: { variant: BrickBlueprintKey }) {
             <line x1='24' y1='188' x2='166' y2='224' stroke='#B91C1C' strokeWidth='1.5' strokeDasharray='4 3' />
             <circle cx='24' cy='188' r='3' fill='#B91C1C' />
             <circle cx='166' cy='224' r='3' fill='#B91C1C' />
-            <text x='74' y='218' fill='#B91C1C' fontSize='11' fontFamily='JetBrains Mono, monospace' fontWeight='500'>
+            <text x='64' y='219' fill='#B91C1C' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
               9&quot; × 4&quot; × 3&quot;
             </text>
           </g>
@@ -50,7 +50,7 @@ export function BrickBlueprintSvg({ variant }: { variant: BrickBlueprintKey }) {
             <line x1='190' y1='190' x2='254' y2='146' stroke='#B91C1C' strokeWidth='1.5' />
             <circle cx='190' cy='190' r='3' fill='#B91C1C' />
             <circle cx='254' cy='146' r='3' fill='#B91C1C' />
-            <text x='186' y='204' fill='#B91C1C' fontSize='11' fontFamily='JetBrains Mono, monospace' fontWeight='500'>
+            <text x='174' y='206' fill='#B91C1C' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
               9&quot; × 4.5&quot; × 3&quot;
             </text>
           </g>
@@ -61,7 +61,7 @@ export function BrickBlueprintSvg({ variant }: { variant: BrickBlueprintKey }) {
             <polygon points='54,192 178,224 252,174 128,142' fill='#1F1B16' fillOpacity='0.14' />
             <polygon points='14,166 64,179 64,195 14,182' fill='none' stroke='#5E554A' strokeWidth='1.2' strokeDasharray='3 3' />
             <polygon points='14,166 32,154 82,167 64,179' fill='none' stroke='#5E554A' strokeWidth='1.2' strokeDasharray='3 3' />
-            <text x='16' y='208' fill='#5E554A' fontSize='10' fontFamily='JetBrains Mono, monospace'>
+            <text x='14' y='210' fill='#3D362E' fontSize='12' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
               1:4
             </text>
             <polygon points='84,78 208,110 208,204 84,172' fill='#7D7971' stroke='#1F1B16' strokeWidth='1.5' strokeLinejoin='round' />
@@ -71,7 +71,7 @@ export function BrickBlueprintSvg({ variant }: { variant: BrickBlueprintKey }) {
             <line x1='276' y1='72' x2='276' y2='166' stroke='#B91C1C' strokeWidth='1.5' />
             <circle cx='276' cy='72' r='3' fill='#B91C1C' />
             <circle cx='276' cy='166' r='3' fill='#B91C1C' />
-            <text x='158' y='224' fill='#B91C1C' fontSize='11' fontFamily='JetBrains Mono, monospace' fontWeight='500'>
+            <text x='144' y='225' fill='#B91C1C' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
               12&quot; × 6&quot; × 8&quot;
             </text>
           </g>
@@ -87,7 +87,7 @@ export function BrickBlueprintSvg({ variant }: { variant: BrickBlueprintKey }) {
             <line x1='190' y1='212' x2='270' y2='158' stroke='#B91C1C' strokeWidth='1.5' />
             <circle cx='190' cy='212' r='3' fill='#B91C1C' />
             <circle cx='270' cy='158' r='3' fill='#B91C1C' />
-            <text x='172' y='228' fill='#B91C1C' fontSize='11' fontFamily='JetBrains Mono, monospace' fontWeight='500'>
+            <text x='158' y='229' fill='#B91C1C' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
               12&quot; × 8&quot; × 8&quot;
             </text>
           </g>
@@ -143,7 +143,7 @@ export function ProcessSchematicSvg({ variant }: { variant: ProcessSchematicKey 
                 <line x1={x} y1='34' x2={x + 10} y2='62' stroke='#5E554A' strokeWidth='1.2' strokeDasharray='3 3' />
               </g>
             ))}
-            <text x='46' y='202' fill='#5E554A' fontSize='11' fontFamily='JetBrains Mono, monospace'>
+            <text x='46' y='204' fill='#3D362E' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
               7 - 10d
             </text>
           </g>
@@ -158,7 +158,7 @@ export function ProcessSchematicSvg({ variant }: { variant: ProcessSchematicKey 
             <line x1='140' y1='34' x2='140' y2='82' stroke='#B91C1C' strokeWidth='2' />
             <polygon points='134,76 146,76 140,86' fill='#B91C1C' />
             <rect x='96' y='24' width='88' height='12' rx='2' fill='#1F1B16' />
-            <text x='74' y='206' fill='#B91C1C' fontSize='11' fontFamily='JetBrains Mono, monospace'>
+            <text x='74' y='208' fill='#B91C1C' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
               90° · M30
             </text>
           </g>
@@ -180,7 +180,7 @@ export function ProcessSchematicSvg({ variant }: { variant: ProcessSchematicKey 
             <circle cx='274' cy='154' r='12' fill='#1F1B16' />
             <circle cx='274' cy='154' r='4' fill='#EFE9DF' />
             <line x1='14' y1='168' x2='296' y2='168' stroke='#1F1B16' strokeWidth='1.5' />
-            <text x='26' y='64' fill='#5E554A' fontSize='11' fontFamily='JetBrains Mono, monospace'>
+            <text x='26' y='64' fill='#3D362E' fontSize='13' fontFamily='IBM Plex Mono, monospace' fontWeight='600'>
               2,800 - 7,000
             </text>
           </g>

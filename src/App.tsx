@@ -75,8 +75,8 @@ function ProductCard({
   const waHref = buildProductInquiryUrl(product, lang);
 
   return (
-    <article className='flex flex-col overflow-hidden rounded-[12px] border border-[#1F1B16]/10 bg-[#FFFFFF] surface-transition hover:border-[#1F1B16]/25'>
-      <div className='aspect-[4/3] w-full overflow-hidden border-b border-[#1F1B16]/10 bg-[#EFE9DF]'>
+    <article className='flex flex-col overflow-hidden rounded-[12px] border border-[#1A1612]/14 bg-[#FDFBF7] surface-transition hover:border-[#1A1612]/30'>
+      <div className='aspect-[4/3] w-full overflow-hidden border-b border-[#1A1612]/12 bg-[#EFE9DF]'>
         {product.photoSrc ? (
           <img
             src={product.photoSrc}
@@ -94,23 +94,25 @@ function ProductCard({
 
       <div className='flex flex-1 flex-col p-5 sm:p-6'>
         <div className='mb-2 flex items-center justify-between gap-2'>
-          <span className='font-mono text-xs text-[#7B7266]'>{itemCopy.badge}</span>
-          <span className='rounded-[6px] border border-[#1F1B16]/10 bg-[#EFE9DF] px-2 py-0.5 font-mono text-xs text-[#1F1B16] tabular-nums'>
+          <span className='font-mono text-sm font-medium text-[#595046]'>{itemCopy.badge}</span>
+          <span className='rounded-[6px] border border-[#1A1612]/14 bg-[#EFE9DF] px-2.5 py-1 font-mono text-sm font-semibold text-[#1A1612] tabular-nums'>
             ₹{product.rateDisplay}
           </span>
         </div>
 
-        <h3 className='text-lg font-medium leading-snug text-[#1F1B16]'>
+        <h3 className='text-xl font-bold leading-snug text-[#1A1612] sm:text-2xl'>
           {itemCopy.title}
         </h3>
-        <p className='mt-2 mb-4 text-sm leading-relaxed text-[#5E554A]'>{itemCopy.desc}</p>
+        <p className='mt-2 mb-4 text-base leading-relaxed text-[#3D362E]'>{itemCopy.desc}</p>
 
-        <table className='mb-4 w-full border-collapse border-t border-[#1F1B16]/10 text-xs sm:text-sm'>
+        <table className='mb-4 w-full border-collapse border-t border-[#1A1612]/12 text-sm sm:text-base'>
           <tbody>
             {product.specs.map((row) => (
-              <tr key={row.labelKey + row.valKey} className='border-b border-[#1F1B16]/8'>
-                <td className='py-2 pr-3 text-[#5E554A]'>{t.specs[row.labelKey]}</td>
-                <td className='py-2 text-right font-mono text-xs font-medium text-[#1F1B16] tabular-nums sm:text-sm'>
+              <tr key={row.labelKey + row.valKey} className='border-b border-[#1A1612]/10'>
+                <td className='py-2.5 pr-3 font-medium text-[#3D362E]'>
+                  {t.specs[row.labelKey]}
+                </td>
+                <td className='py-2.5 text-right font-mono text-sm font-semibold text-[#1A1612] tabular-nums sm:text-base'>
                   {t.specs[row.valKey]}
                 </td>
               </tr>
@@ -119,9 +121,11 @@ function ProductCard({
         </table>
 
         <div className='mt-auto flex items-center justify-between gap-3 pt-2'>
-          <div className='text-xl font-semibold text-[#1F1B16] tabular-nums'>
+          <div className='font-heading text-2xl font-bold text-[#1A1612] tabular-nums sm:text-3xl'>
             ₹{product.rateDisplay}{' '}
-            <span className='text-xs font-normal text-[#7B7266]'>{unitLabel}</span>
+            <span className='font-sans text-sm font-medium text-[#595046] sm:text-base'>
+              {unitLabel}
+            </span>
           </div>
 
           <div className='flex items-center gap-2'>
@@ -132,7 +136,7 @@ function ProductCard({
               target='_blank'
               rel='noopener noreferrer'
               aria-label={`WhatsApp inquiry for ${itemCopy.shortName}`}
-              className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-[8px] border border-[#1F1B16]/12 bg-[#EFE9DF] text-[#1F1B16] surface-transition hover:bg-[#E5DDD0]'
+              className='inline-flex min-h-12 min-w-12 items-center justify-center rounded-[8px] border border-[#1A1612]/16 bg-[#EFE9DF] text-[#1A1612] surface-transition hover:bg-[#E5DDD0]'
             >
               <WhatsAppIcon />
             </motion.a>
@@ -141,7 +145,7 @@ function ProductCard({
               transition={TAP_TRANSITION}
               type='button'
               onClick={() => onSelectCalc(product.key)}
-              className='inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[8px] bg-[#1F1B16] px-4 text-sm font-medium text-[#FFFFFF] surface-transition hover:bg-[#332D25]'
+              className='inline-flex min-h-12 cursor-pointer items-center justify-center rounded-[8px] bg-[#1A1612] px-5 text-sm font-semibold text-[#FAF7F0] surface-transition hover:bg-[#312A22] sm:text-base'
             >
               {t.orderBtn}
             </motion.button>
@@ -167,10 +171,10 @@ function CategorySection({
 
   return (
     <div className='mb-12 last:mb-0'>
-      <div className='mb-6 flex flex-col justify-between gap-2 border-b border-[#1F1B16]/10 pb-4 sm:flex-row sm:items-end'>
+      <div className='mb-6 flex flex-col justify-between gap-2 border-b border-[#1A1612]/14 pb-4 sm:flex-row sm:items-end'>
         <div className='flex items-start gap-3'>
           <div
-            className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#1F1B16]/10 bg-[#EFE9DF] text-[#5E554A]'
+            className='mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[#1A1612]/14 bg-[#EFE9DF] text-[#3D362E]'
             aria-hidden='true'
           >
             {isCement ? (
@@ -180,13 +184,13 @@ function CategorySection({
             )}
           </div>
           <div>
-            <h3 className='text-lg font-semibold text-[#1F1B16]'>
+            <h3 className='text-xl font-bold text-[#1A1612] sm:text-2xl'>
               {isCement ? t.cat2Title : t.cat1Title}
             </h3>
-            <p className='mt-1 text-sm text-[#5E554A]'>{isCement ? t.cat2Desc : t.cat1Desc}</p>
+            <p className='mt-1 text-base text-[#3D362E]'>{isCement ? t.cat2Desc : t.cat1Desc}</p>
           </div>
         </div>
-        <span className='font-mono text-xs text-[#7B7266] tabular-nums'>
+        <span className='font-mono text-sm font-semibold text-[#595046] tabular-nums'>
           0{items.length}
         </span>
       </div>
@@ -352,23 +356,23 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion='user'>
-      <div className='min-h-screen bg-[#F8FAFC] text-[#1F1B16]'>
+      <div className='min-h-screen bg-[#F7F4EE] text-[#1A1612]'>
         {/* Top Auspicious Strip */}
-        <div className='flex flex-wrap justify-center gap-4 border-b border-[#EFE9DE]/10 bg-[#1C1A18] px-4 py-1.5 text-center text-xs text-[#EFE9DE] sm:gap-8'>
+        <div className='flex flex-wrap justify-center gap-4 border-b border-[#FAF7F0]/14 bg-[#1C1A18] px-4 py-2 text-center text-sm font-medium text-[#FAF7F0] sm:gap-8'>
           <span>॥ શ્રી ગણેશાય નમઃ ॥</span>
           <span>॥ શ્રી કુળદેવી માતાય નમઃ ॥</span>
         </div>
 
         {/* Sticky Header */}
-        <header className='sticky top-0 z-40 border-b border-[#1F1B16]/10 bg-[#FFFFFF]'>
+        <header className='sticky top-0 z-40 border-b border-[#1A1612]/14 bg-[#FDFBF7]'>
           <div className='mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-6 lg:px-8'>
             <a href='#' className='flex min-w-0 items-center gap-2 sm:gap-3'>
               <BrandLogoMark className='h-9 w-9 shrink-0 sm:h-11 sm:w-11' />
               <div className='min-w-0'>
-                <span className='block text-sm font-semibold leading-tight text-[#1F1B16] sm:text-lg'>
+                <span className='font-heading block text-base font-bold leading-tight text-[#1A1612] sm:text-xl'>
                   {t.brandTitle}
                 </span>
-                <span className='block text-xs leading-tight text-[#5E554A]'>
+                <span className='block text-xs font-medium leading-tight text-[#3D362E] sm:text-sm'>
                   {t.brandSub}
                 </span>
               </div>
@@ -376,29 +380,29 @@ export default function App() {
 
             <div className='flex shrink-0 items-center gap-3'>
               <nav className='hidden lg:block' aria-label='Primary navigation'>
-                <ul className='flex items-center gap-6 text-sm font-medium text-[#5E554A]'>
+                <ul className='flex items-center gap-6 text-base font-semibold text-[#3D362E]'>
                   <li>
-                    <a href='#products' className='surface-transition hover:text-[#1F1B16]'>
+                    <a href='#products' className='surface-transition hover:text-[#1A1612]'>
                       {t.navProducts}
                     </a>
                   </li>
                   <li>
-                    <a href='#calculator' className='surface-transition hover:text-[#1F1B16]'>
+                    <a href='#calculator' className='surface-transition hover:text-[#1A1612]'>
                       {t.navCalc}
                     </a>
                   </li>
                   <li>
-                    <a href='#gallery' className='surface-transition hover:text-[#1F1B16]'>
+                    <a href='#gallery' className='surface-transition hover:text-[#1A1612]'>
                       {t.navGallery}
                     </a>
                   </li>
                   <li>
-                    <a href='#reviews' className='surface-transition hover:text-[#1F1B16]'>
+                    <a href='#reviews' className='surface-transition hover:text-[#1A1612]'>
                       {t.navReviews}
                     </a>
                   </li>
                   <li>
-                    <a href='#location' className='surface-transition hover:text-[#1F1B16]'>
+                    <a href='#location' className='surface-transition hover:text-[#1A1612]'>
                       {t.navLocation}
                     </a>
                   </li>
@@ -407,13 +411,13 @@ export default function App() {
 
               {/* Language Switcher */}
               <div
-                className='inline-flex items-center gap-1 rounded-[8px] border border-[#1F1B16]/10 bg-[#EFE9DF] p-1'
+                className='inline-flex items-center gap-1 rounded-[8px] border border-[#1A1612]/14 bg-[#EFE9DF] p-1'
                 role='group'
                 aria-label='Language selector'
               >
                 <AnimatedBackground
                   defaultValue={lang}
-                  className='rounded-[6px] bg-[#1F1B16]'
+                  className='rounded-[6px] bg-[#1A1612]'
                   transition={UI_TRANSITION}
                   onValueChange={(val) => {
                     if (val === 'gu' || val === 'hi' || val === 'en') setLang(val);
@@ -430,8 +434,8 @@ export default function App() {
                       data-id={item.id}
                       aria-label={item.aria}
                       aria-pressed={lang === item.id}
-                      className={`inline-flex min-h-11 min-w-9 cursor-pointer items-center justify-center rounded-[6px] px-2 text-xs font-medium surface-transition sm:min-h-9 sm:min-w-10 sm:px-3 ${
-                        lang === item.id ? 'text-[#FFFFFF]' : 'text-[#5E554A] hover:text-[#1F1B16]'
+                      className={`inline-flex min-h-11 min-w-9 cursor-pointer items-center justify-center rounded-[6px] px-2 text-xs font-semibold surface-transition sm:min-h-10 sm:min-w-11 sm:px-3 sm:text-sm ${
+                        lang === item.id ? 'text-[#FAF7F0]' : 'text-[#3D362E] hover:text-[#1A1612]'
                       }`}
                     >
                       {item.label}
@@ -444,7 +448,7 @@ export default function App() {
                 whileTap={{ scale: 0.98 }}
                 transition={TAP_TRANSITION}
                 href='#calculator'
-                className='hidden h-9 items-center rounded-[8px] bg-[#B91C1C] px-4 text-sm font-medium text-[#FFFFFF] surface-transition hover:bg-[#991B1B] md:inline-flex'
+                className='hidden h-10 items-center rounded-[8px] bg-[#B91C1C] px-5 text-base font-semibold text-[#FDFBF7] surface-transition hover:bg-[#991B1B] md:inline-flex'
               >
                 {t.navOrderBtn}
               </motion.a>
@@ -453,7 +457,7 @@ export default function App() {
 
           {/* Mobile Section Strip with Clean Bottom Indicator */}
           <nav
-            className='no-scrollbar flex items-center justify-between gap-2 overflow-x-auto border-t border-[#1F1B16]/8 px-4 lg:hidden'
+            className='no-scrollbar flex items-center justify-between gap-2 overflow-x-auto border-t border-[#1A1612]/10 px-4 lg:hidden'
             aria-label='Mobile quick navigation'
           >
             {mobileNavItems.map((navItem) => {
@@ -463,8 +467,8 @@ export default function App() {
                   key={navItem.id}
                   href={`#${navItem.id}`}
                   onClick={() => setActiveSection(navItem.id)}
-                  className={`relative inline-flex min-h-11 shrink-0 items-center px-1 text-xs font-medium whitespace-nowrap surface-transition ${
-                    isActive ? 'text-[#1F1B16]' : 'text-[#7B7266]'
+                  className={`relative inline-flex min-h-11 shrink-0 items-center px-1 text-sm font-semibold whitespace-nowrap surface-transition ${
+                    isActive ? 'text-[#1A1612]' : 'text-[#595046]'
                   }`}
                 >
                   <span>{navItem.label}</span>
@@ -482,26 +486,26 @@ export default function App() {
         </header>
 
         <main>
-          {/* Hero: Plain Warm Surface, Real Yard Visual & Single Brand Accent */}
-          <section className='border-b border-[#1F1B16]/10 bg-[#F8FAFC] py-8 sm:py-12 lg:py-16'>
+          {/* Hero: Assertive Industrial Display Type + Plant Photo + Contacts */}
+          <section className='border-b border-[#1A1612]/14 bg-[#F7F4EE] py-8 sm:py-12 lg:py-16'>
             <div className='mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:px-8'>
               <div>
                 <a
                   href={MAPS_URL}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='inline-flex min-h-11 items-center gap-2 text-xs font-medium text-[#5E554A] surface-transition hover:text-[#B91C1C] sm:text-sm'
+                  className='inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#3D362E] surface-transition hover:text-[#B91C1C] sm:text-base'
                 >
                   <MapPin className='h-4 w-4 shrink-0 text-[#B91C1C]' strokeWidth={1.5} aria-hidden='true' />
                   <span>{t.heroLocChip}</span>
-                  <ArrowUpRight className='h-4 w-4 shrink-0 text-[#7B7266]' strokeWidth={1.5} aria-hidden='true' />
+                  <ArrowUpRight className='h-4 w-4 shrink-0 text-[#595046]' strokeWidth={1.5} aria-hidden='true' />
                 </a>
 
-                <h1 className='mt-3 text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-[#1F1B16] sm:text-5xl'>
+                <h1 className='hero-display-type mt-3 text-[#1A1612]'>
                   {t.heroHeading}
                 </h1>
 
-                <p className='mt-4 max-w-xl text-base leading-relaxed text-[#5E554A] sm:text-lg'>
+                <p className='mt-4 max-w-xl text-base leading-relaxed font-medium text-[#3D362E] sm:text-xl'>
                   {t.heroLead}
                 </p>
 
@@ -512,7 +516,7 @@ export default function App() {
                     href={`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(t.heroWaGreeting)}`}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-[#B91C1C] px-5 text-sm font-medium text-[#FFFFFF] surface-transition hover:bg-[#991B1B] sm:w-auto sm:text-base'
+                    className='inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-[8px] bg-[#B91C1C] px-6 text-base font-semibold text-[#FDFBF7] surface-transition hover:bg-[#991B1B] sm:w-auto sm:text-lg'
                   >
                     <WhatsAppIcon />
                     <span>{t.heroWhatsApp}</span>
@@ -522,9 +526,9 @@ export default function App() {
                     whileTap={{ scale: 0.98 }}
                     transition={TAP_TRANSITION}
                     href='#calculator'
-                    className='inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] border border-[#1F1B16]/14 bg-[#EFE9DF] px-5 text-sm font-medium text-[#1F1B16] surface-transition hover:bg-[#E5DDD0] sm:w-auto sm:text-base'
+                    className='inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-[8px] border border-[#1A1612]/20 bg-[#EFE9DF] px-6 text-base font-semibold text-[#1A1612] surface-transition hover:bg-[#E5DDD0] sm:w-auto sm:text-lg'
                   >
-                    <Calculator className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
+                    <Calculator className='h-4 w-4 text-[#3D362E]' strokeWidth={1.5} aria-hidden='true' />
                     <span>{t.heroCalcBtn}</span>
                   </motion.a>
                 </div>
@@ -537,7 +541,7 @@ export default function App() {
                 transition={{ duration: 0.35, ease: EASE_OUT }}
                 className='space-y-4'
               >
-                <figure className='overflow-hidden rounded-[16px] border border-[#1F1B16]/10 bg-[#FFFFFF]'>
+                <figure className='overflow-hidden rounded-[16px] border border-[#1A1612]/14 bg-[#FDFBF7]'>
                   <img
                     src={HERO_PLANT_PHOTO}
                     alt={t.heroPlantCaption}
@@ -546,7 +550,7 @@ export default function App() {
                     decoding='async'
                     className='aspect-[16/9] w-full object-cover'
                   />
-                  <figcaption className='border-t border-[#1F1B16]/10 px-4 py-3 font-mono text-xs text-[#5E554A]'>
+                  <figcaption className='border-t border-[#1A1612]/12 px-4 py-3 font-mono text-xs font-medium text-[#3D362E] sm:text-sm'>
                     {t.heroPlantCaption}
                   </figcaption>
                 </figure>
@@ -554,32 +558,36 @@ export default function App() {
                 {/* Streamlined Direct Contacts Card */}
                 <div
                   id='contacts'
-                  className='rounded-[16px] border border-[#1F1B16]/10 bg-[#FFFFFF] p-5'
+                  className='rounded-[16px] border border-[#1A1612]/14 bg-[#FDFBF7] p-5 sm:p-6'
                 >
-                  <div className='flex flex-col justify-between gap-3 border-b border-[#1F1B16]/10 pb-4 sm:flex-row sm:items-center'>
+                  <div className='flex flex-col justify-between gap-3 border-b border-[#1A1612]/12 pb-4 sm:flex-row sm:items-center'>
                     <div>
-                      <h2 className='text-base font-semibold text-[#1F1B16]'>{t.cardTitle}</h2>
-                      <p className='mt-0.5 text-xs text-[#5E554A]'>{t.cardSub}</p>
+                      <h2 className='text-xl font-bold text-[#1A1612] sm:text-2xl'>{t.cardTitle}</h2>
+                      <p className='mt-0.5 text-sm font-medium text-[#3D362E]'>{t.cardSub}</p>
                     </div>
                     <motion.a
                       whileTap={{ scale: 0.98 }}
                       transition={TAP_TRANSITION}
                       href={`tel:${DISPLAY_PHONE.replace(/\s+/g, '')}`}
-                      className='inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#1F1B16] px-4 text-sm font-medium text-[#FFFFFF] tabular-nums surface-transition hover:bg-[#332D25]'
+                      className='inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#1A1612] px-5 text-base font-semibold text-[#FAF7F0] tabular-nums surface-transition hover:bg-[#312A22]'
                     >
                       <Phone className='h-4 w-4' strokeWidth={1.5} aria-hidden='true' />
                       <span>{t.callNumberLabel}</span>
                     </motion.a>
                   </div>
 
-                  <div className='divide-y divide-[#1F1B16]/8 pt-1'>
+                  <div className='divide-y divide-[#1A1612]/10 pt-1'>
                     {t.partners.map((partner) => (
                       <div
                         key={partner.name}
-                        className='flex items-center justify-between gap-3 py-2.5 last:pb-0'
+                        className='flex items-center justify-between gap-3 py-3 last:pb-0'
                       >
-                        <span className='text-sm font-medium text-[#1F1B16]'>{partner.name}</span>
-                        <span className='font-mono text-xs text-[#7B7266]'>{partner.tag}</span>
+                        <span className='text-base font-semibold text-[#1A1612] sm:text-lg'>
+                          {partner.name}
+                        </span>
+                        <span className='font-mono text-xs font-semibold text-[#595046] sm:text-sm'>
+                          {partner.tag}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -592,20 +600,18 @@ export default function App() {
           <section id='products' className='mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20'>
             <div className='mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end'>
               <div className='max-w-2xl'>
-                <h2 className='text-2xl font-semibold text-[#1F1B16] sm:text-3xl'>
-                  {t.prodTitle}
-                </h2>
-                <p className='mt-2 text-sm text-[#5E554A] sm:text-base'>{t.prodSub}</p>
+                <h2 className='section-display-type text-[#1A1612]'>{t.prodTitle}</h2>
+                <p className='mt-2 text-base font-medium text-[#3D362E] sm:text-lg'>{t.prodSub}</p>
               </div>
 
               <div
-                className='no-scrollbar inline-flex shrink-0 gap-1 overflow-x-auto rounded-[8px] border border-[#1F1B16]/10 bg-[#EFE9DF] p-1'
+                className='no-scrollbar inline-flex shrink-0 gap-1 overflow-x-auto rounded-[8px] border border-[#1A1612]/14 bg-[#EFE9DF] p-1'
                 role='tablist'
                 aria-label='Product categories'
               >
                 <AnimatedBackground
                   defaultValue={activeTab}
-                  className='rounded-[6px] bg-[#1F1B16]'
+                  className='rounded-[6px] bg-[#1A1612]'
                   transition={UI_TRANSITION}
                   onValueChange={(val) => {
                     if (val === 'all' || val === 'bricks' || val === 'cement') {
@@ -624,10 +630,10 @@ export default function App() {
                       role='tab'
                       data-id={tab.id}
                       aria-selected={activeTab === tab.id}
-                      className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-4 text-xs font-medium whitespace-nowrap surface-transition sm:text-sm ${
+                      className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-[6px] px-4 text-sm font-semibold whitespace-nowrap surface-transition sm:text-base ${
                         activeTab === tab.id
-                          ? 'text-[#FFFFFF]'
-                          : 'text-[#5E554A] hover:text-[#1F1B16]'
+                          ? 'text-[#FAF7F0]'
+                          : 'text-[#3D362E] hover:text-[#1A1612]'
                       }`}
                     >
                       {tab.label}
@@ -678,14 +684,12 @@ export default function App() {
           {/* Price & Fleet Calculator */}
           <section
             id='calculator'
-            className='border-y border-[#1F1B16]/10 bg-[#FFFFFF] py-12 sm:py-16 lg:py-20'
+            className='border-y border-[#1A1612]/14 bg-[#FDFBF7] py-12 sm:py-16 lg:py-20'
           >
             <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
               <div className='mb-8 max-w-2xl'>
-                <h2 className='text-2xl font-semibold text-[#1F1B16] sm:text-3xl'>
-                  {t.calcTitle}
-                </h2>
-                <p className='mt-2 text-sm text-[#5E554A] sm:text-base'>{t.calcSub}</p>
+                <h2 className='section-display-type text-[#1A1612]'>{t.calcTitle}</h2>
+                <p className='mt-2 text-base font-medium text-[#3D362E] sm:text-lg'>{t.calcSub}</p>
               </div>
 
               <div className='grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10'>
@@ -693,7 +697,7 @@ export default function App() {
                   <div>
                     <label
                       htmlFor='brickType'
-                      className='mb-2 block text-sm font-medium text-[#1F1B16]'
+                      className='mb-2 block text-base font-semibold text-[#1A1612]'
                     >
                       {t.lblBrickType}
                     </label>
@@ -701,7 +705,7 @@ export default function App() {
                       id='brickType'
                       value={selectedProductKey}
                       onChange={(e) => handleSelectProductInCalc(e.target.value as ProductKey)}
-                      className='min-h-12 w-full rounded-[8px] border border-[#1F1B16]/16 bg-[#F8FAFC] px-4 py-2.5 text-sm font-medium text-[#1F1B16] surface-transition focus:border-[#B91C1C] focus:outline-none sm:text-base'
+                      className='min-h-14 w-full rounded-[8px] border border-[#1A1612]/22 bg-[#F7F4EE] px-4 py-3 text-base font-semibold text-[#1A1612] surface-transition focus:border-[#B91C1C] focus:outline-none sm:text-lg'
                     >
                       <optgroup label={t.optGroupBricks}>
                         {PRODUCTS.filter((p) => p.categoryGroup === 'bricks').map((p) => (
@@ -730,13 +734,13 @@ export default function App() {
                           exit={{ opacity: 0, y: -4 }}
                           transition={TAP_TRANSITION}
                           htmlFor='brickQty'
-                          className='text-sm font-medium text-[#1F1B16]'
+                          className='text-base font-semibold text-[#1A1612]'
                         >
                           {qtyFieldLabel}
                         </motion.label>
                       </AnimatePresence>
                       <span
-                        className='font-mono text-sm font-medium text-[#B91C1C] tabular-nums lg:hidden'
+                        className='font-heading text-xl font-bold text-[#B91C1C] tabular-nums lg:hidden'
                         aria-live='polite'
                       >
                         ₹
@@ -756,14 +760,14 @@ export default function App() {
                       onKeyDown={(e) => {
                         if (['-', 'e', 'E', '+'].includes(e.key)) e.preventDefault();
                       }}
-                      className='min-h-12 w-full rounded-[8px] border border-[#1F1B16]/16 bg-[#F8FAFC] px-4 py-2.5 font-mono text-base font-medium text-[#1F1B16] tabular-nums surface-transition focus:border-[#B91C1C] focus:outline-none'
+                      className='min-h-14 w-full rounded-[8px] border border-[#1A1612]/22 bg-[#F7F4EE] px-4 py-3 font-mono text-lg font-semibold text-[#1A1612] tabular-nums surface-transition focus:border-[#B91C1C] focus:outline-none'
                     />
 
                     {/* Preset Chips */}
-                    <div className='mt-2.5 grid grid-cols-2 gap-1 rounded-[8px] border border-[#1F1B16]/10 bg-[#EFE9DF] p-1 sm:grid-cols-4'>
+                    <div className='mt-3 grid grid-cols-2 gap-1 rounded-[8px] border border-[#1A1612]/14 bg-[#EFE9DF] p-1 sm:grid-cols-4'>
                       <AnimatedBackground
                         defaultValue={matchedPresetId}
-                        className='rounded-[6px] bg-[#1F1B16]'
+                        className='rounded-[6px] bg-[#1A1612]'
                         transition={UI_TRANSITION}
                         onValueChange={(val) => {
                           if (val) setQtyInput(val);
@@ -777,10 +781,10 @@ export default function App() {
                               key={id}
                               type='button'
                               data-id={id}
-                              className={`inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-[6px] font-mono text-sm font-medium tabular-nums surface-transition ${
+                              className={`inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-[6px] font-mono text-sm font-semibold tabular-nums surface-transition sm:text-base ${
                                 active
-                                  ? 'text-[#FFFFFF]'
-                                  : 'text-[#5E554A] hover:text-[#1F1B16]'
+                                  ? 'text-[#FAF7F0]'
+                                  : 'text-[#3D362E] hover:text-[#1A1612]'
                               }`}
                             >
                               {presetVal.toLocaleString('en-IN')}
@@ -794,7 +798,7 @@ export default function App() {
                   <div>
                     <label
                       htmlFor='siteLocation'
-                      className='mb-2 block text-sm font-medium text-[#1F1B16]'
+                      className='mb-2 block text-base font-semibold text-[#1A1612]'
                     >
                       {t.lblLoc}
                     </label>
@@ -804,22 +808,22 @@ export default function App() {
                       value={siteLocation}
                       onChange={(e) => setSiteLocation(e.target.value)}
                       placeholder={t.locPlaceholder}
-                      className='min-h-12 w-full rounded-[8px] border border-[#1F1B16]/16 bg-[#F8FAFC] px-4 py-2.5 text-sm font-medium text-[#1F1B16] placeholder:text-[#7B7266] surface-transition focus:border-[#B91C1C] focus:outline-none sm:text-base'
+                      className='min-h-14 w-full rounded-[8px] border border-[#1A1612]/22 bg-[#F7F4EE] px-4 py-3 text-base font-medium text-[#1A1612] placeholder:text-[#595046] surface-transition focus:border-[#B91C1C] focus:outline-none sm:text-lg'
                     />
                   </div>
                 </div>
 
                 {/* Dark Stone Estimate Slip */}
-                <div className='rounded-[16px] border border-[#1F1B16]/10 bg-[#161513] p-6 text-[#EFE9DE] sm:p-8'>
-                  <div className='text-xs font-medium text-[#AAA398]'>{t.calcEst}</div>
+                <div className='rounded-[16px] border border-[#1A1612]/14 bg-[#161513] p-6 text-[#FAF7F0] sm:p-8'>
+                  <div className='text-sm font-semibold text-[#D8D1C5] sm:text-base'>{t.calcEst}</div>
                   <div
                     id='totalAmount'
-                    className='mt-2 flex items-baseline text-4xl font-semibold text-[#EFE9DE] tabular-nums sm:text-5xl'
+                    className='font-heading mt-2 flex items-baseline text-5xl font-bold text-[#FAF7F0] tabular-nums sm:text-6xl'
                   >
                     ₹
                     <AnimatedNumber value={estimatedTotal} springOptions={NUMBER_SPRING} />
                   </div>
-                  <div className='mt-3 flex items-center gap-2 font-mono text-sm text-[#AAA398] tabular-nums'>
+                  <div className='mt-3 flex items-center gap-2 font-mono text-base font-semibold text-[#D8D1C5] tabular-nums sm:text-lg'>
                     <span>{t.summaryBrickLabel}</span>
                     <SlidingNumber value={numericQty} />
                     <AnimatePresence mode='popLayout' initial={false}>
@@ -834,14 +838,14 @@ export default function App() {
                       </motion.span>
                     </AnimatePresence>
                   </div>
-                  <p className='mt-2 mb-6 text-xs text-[#8A847A]'>{t.calcNote}</p>
+                  <p className='mt-2 mb-6 text-sm text-[#B5ADA0]'>{t.calcNote}</p>
 
                   <motion.button
                     whileTap={{ scale: 0.98 }}
                     transition={TAP_TRANSITION}
                     type='button'
                     onClick={handleSendOrder}
-                    className='inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#B91C1C] px-5 text-sm font-medium text-[#FFFFFF] surface-transition hover:bg-[#991B1B] sm:text-base'
+                    className='inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#B91C1C] px-6 text-base font-semibold text-[#FDFBF7] surface-transition hover:bg-[#991B1B] sm:text-lg'
                   >
                     <WhatsAppIcon />
                     <span>{t.calcSendBtn}</span>
@@ -849,25 +853,25 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Fleet Logistics Split (Calm Highlight Without BorderTrail Loop) */}
-              <div className='mt-10 border-t border-[#1F1B16]/10 pt-8'>
-                <div className='mb-4 flex items-center gap-2 text-sm font-medium text-[#1F1B16] sm:text-base'>
-                  <Truck className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
+              {/* Fleet Logistics Split */}
+              <div className='mt-10 border-t border-[#1A1612]/14 pt-8'>
+                <div className='mb-4 flex items-center gap-2 text-lg font-bold text-[#1A1612]'>
+                  <Truck className='h-4 w-4 text-[#3D362E]' strokeWidth={1.5} aria-hidden='true' />
                   <span>{t.fleetHeader}</span>
                 </div>
 
                 <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
                   {/* Tractor / Pickup Card */}
                   <div
-                    className={`rounded-[12px] border p-5 surface-transition ${
+                    className={`rounded-[12px] border p-5 sm:p-6 surface-transition ${
                       !useTruck
-                        ? 'border-[#B91C1C]/40 bg-[#F8FAFC]'
-                        : 'border-[#1F1B16]/10 bg-[#FFFFFF]'
+                        ? 'border-[#B91C1C]/45 bg-[#F7F4EE]'
+                        : 'border-[#1A1612]/14 bg-[#FDFBF7]'
                     }`}
                   >
                     <div className='mb-2 flex items-center justify-between gap-2'>
-                      <span className='inline-flex items-center gap-2 text-sm font-medium text-[#1F1B16]'>
-                        <Tractor className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
+                      <span className='inline-flex items-center gap-2 text-base font-bold text-[#1A1612] sm:text-lg'>
+                        <Tractor className='h-4 w-4 text-[#3D362E]' strokeWidth={1.5} aria-hidden='true' />
                         <span>
                           {selectedProduct.fleetType === 'cement'
                             ? t.fleetTractorCement
@@ -876,57 +880,61 @@ export default function App() {
                       </span>
                       <span
                         data-testid='tractor-badge'
-                        className={`inline-flex items-center gap-2 rounded-[6px] px-2 py-1 font-mono text-xs ${
+                        className={`inline-flex items-center gap-2 rounded-[6px] px-2.5 py-1 font-mono text-xs font-semibold sm:text-sm ${
                           !useTruck
-                            ? 'bg-[#B91C1C]/10 text-[#B91C1C]'
-                            : 'bg-[#EFE9DF] text-[#7B7266]'
+                            ? 'bg-[#B91C1C]/12 text-[#B91C1C]'
+                            : 'bg-[#EFE9DF] text-[#595046]'
                         }`}
                       >
                         {!useTruck && <span className='h-2 w-2 rounded-full bg-[#B91C1C]' aria-hidden='true' />}
                         <span>{!useTruck ? t.badgeRecommended : t.badgeAlternate}</span>
                       </span>
                     </div>
-                    <div className='flex items-baseline gap-2 text-2xl font-semibold text-[#1F1B16] tabular-nums'>
+                    <div className='font-heading flex items-baseline gap-2 text-3xl font-bold text-[#1A1612] tabular-nums sm:text-4xl'>
                       <SlidingNumber value={trolleyTrips} />
-                      <span className='text-sm font-normal text-[#5E554A]'>
+                      <span className='font-sans text-base font-medium text-[#3D362E]'>
                         {trolleyTrips === 1 ? t.tripWord : t.tripsWord}
                       </span>
                     </div>
-                    <p className='mt-2 text-xs leading-relaxed text-[#5E554A]'>{tractorNoteText}</p>
+                    <p className='mt-2 text-sm leading-relaxed text-[#3D362E] sm:text-base'>
+                      {tractorNoteText}
+                    </p>
                   </div>
 
                   {/* Heavy Truck Card */}
                   <div
-                    className={`rounded-[12px] border p-5 surface-transition ${
+                    className={`rounded-[12px] border p-5 sm:p-6 surface-transition ${
                       useTruck
-                        ? 'border-[#B91C1C]/40 bg-[#F8FAFC]'
-                        : 'border-[#1F1B16]/10 bg-[#FFFFFF]'
+                        ? 'border-[#B91C1C]/45 bg-[#F7F4EE]'
+                        : 'border-[#1A1612]/14 bg-[#FDFBF7]'
                     }`}
                   >
                     <div className='mb-2 flex items-center justify-between gap-2'>
-                      <span className='inline-flex items-center gap-2 text-sm font-medium text-[#1F1B16]'>
-                        <Truck className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
+                      <span className='inline-flex items-center gap-2 text-base font-bold text-[#1A1612] sm:text-lg'>
+                        <Truck className='h-4 w-4 text-[#3D362E]' strokeWidth={1.5} aria-hidden='true' />
                         <span>{t.fleetTruck}</span>
                       </span>
                       <span
                         data-testid='truck-badge'
-                        className={`inline-flex items-center gap-2 rounded-[6px] px-2 py-1 font-mono text-xs ${
+                        className={`inline-flex items-center gap-2 rounded-[6px] px-2.5 py-1 font-mono text-xs font-semibold sm:text-sm ${
                           useTruck
-                            ? 'bg-[#B91C1C]/10 text-[#B91C1C]'
-                            : 'bg-[#EFE9DF] text-[#7B7266]'
+                            ? 'bg-[#B91C1C]/12 text-[#B91C1C]'
+                            : 'bg-[#EFE9DF] text-[#595046]'
                         }`}
                       >
                         {useTruck && <span className='h-2 w-2 rounded-full bg-[#B91C1C]' aria-hidden='true' />}
                         <span>{useTruck ? t.badgeRecommended : t.badgeAlternate}</span>
                       </span>
                     </div>
-                    <div className='flex items-baseline gap-2 text-2xl font-semibold text-[#1F1B16] tabular-nums'>
+                    <div className='font-heading flex items-baseline gap-2 text-3xl font-bold text-[#1A1612] tabular-nums sm:text-4xl'>
                       <SlidingNumber value={truckTrips} />
-                      <span className='text-sm font-normal text-[#5E554A]'>
+                      <span className='font-sans text-base font-medium text-[#3D362E]'>
                         {truckTrips === 1 ? t.tripWord : t.tripsWord}
                       </span>
                     </div>
-                    <p className='mt-2 text-xs leading-relaxed text-[#5E554A]'>{truckNoteText}</p>
+                    <p className='mt-2 text-sm leading-relaxed text-[#3D362E] sm:text-base'>
+                      {truckNoteText}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -937,10 +945,8 @@ export default function App() {
           <section id='gallery' className='py-12 sm:py-16 lg:py-20'>
             <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
               <div className='mb-8 max-w-2xl'>
-                <h2 className='text-2xl font-semibold text-[#1F1B16] sm:text-3xl'>
-                  {t.galTitle}
-                </h2>
-                <p className='mt-2 text-sm text-[#5E554A] sm:text-base'>{t.galSub}</p>
+                <h2 className='section-display-type text-[#1A1612]'>{t.galTitle}</h2>
+                <p className='mt-2 text-base font-medium text-[#3D362E] sm:text-lg'>{t.galSub}</p>
               </div>
 
               <div className='flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-3'>
@@ -953,9 +959,9 @@ export default function App() {
                     >
                       <MorphingDialogTrigger
                         ariaLabel={`${gCopy.title} - ${t.zoomLabel}`}
-                        className='flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-[12px] border border-[#1F1B16]/10 bg-[#FFFFFF] text-left surface-transition hover:border-[#1F1B16]/25 sm:w-auto'
+                        className='flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-[12px] border border-[#1A1612]/14 bg-[#FDFBF7] text-left surface-transition hover:border-[#1A1612]/30 sm:w-auto'
                       >
-                        <div className='relative aspect-[4/3] w-full overflow-hidden border-b border-[#1F1B16]/10 bg-[#EFE9DF]'>
+                        <div className='relative aspect-[4/3] w-full overflow-hidden border-b border-[#1A1612]/12 bg-[#EFE9DF]'>
                           {item.photoSrc ? (
                             <MorphingDialogImage
                               src={item.photoSrc}
@@ -967,26 +973,26 @@ export default function App() {
                           ) : item.schematic ? (
                             <ProcessSchematicSvg variant={item.schematic} />
                           ) : null}
-                          <span className='absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-[6px] bg-[#161513]/85 px-3 py-1 text-xs font-medium text-[#EFE9DE]'>
+                          <span className='absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-[6px] bg-[#161513]/90 px-3 py-1.5 text-xs font-semibold text-[#FAF7F0] sm:text-sm'>
                             <ZoomIn className='h-4 w-4' strokeWidth={1.5} aria-hidden='true' />
                             <span>{t.zoomLabel}</span>
                           </span>
                         </div>
-                        <div className='p-5'>
+                        <div className='p-5 sm:p-6'>
                           <MorphingDialogTitle>
-                            <h3 className='text-base font-medium text-[#1F1B16]'>
+                            <h3 className='text-lg font-bold text-[#1A1612] sm:text-xl'>
                               {gCopy.title}
                             </h3>
                           </MorphingDialogTitle>
-                          <p className='mt-1.5 text-sm leading-relaxed text-[#5E554A]'>
+                          <p className='mt-2 text-base leading-relaxed text-[#3D362E]'>
                             {gCopy.desc}
                           </p>
                         </div>
                       </MorphingDialogTrigger>
 
                       <MorphingDialogContainer>
-                        <MorphingDialogContent className='relative w-full max-w-2xl overflow-hidden rounded-[16px] border border-[#1F1B16]/12 bg-[#FFFFFF]'>
-                          <div className='aspect-[16/10] w-full border-b border-[#1F1B16]/10 bg-[#EFE9DF]'>
+                        <MorphingDialogContent className='relative w-full max-w-2xl overflow-hidden rounded-[16px] border border-[#1A1612]/16 bg-[#FDFBF7]'>
+                          <div className='aspect-[16/10] w-full border-b border-[#1A1612]/12 bg-[#EFE9DF]'>
                             {item.photoSrc ? (
                               <MorphingDialogImage
                                 src={item.photoSrc}
@@ -1003,7 +1009,7 @@ export default function App() {
                           <div className='flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between'>
                             <div>
                               <MorphingDialogTitle>
-                                <h3 className='text-lg font-semibold text-[#1F1B16]'>
+                                <h3 className='text-xl font-bold text-[#1A1612] sm:text-2xl'>
                                   {gCopy.title}
                                 </h3>
                               </MorphingDialogTitle>
@@ -1015,7 +1021,7 @@ export default function App() {
                                   exit: { opacity: 0, y: 6 },
                                 }}
                               >
-                                <p className='mt-1 text-sm text-[#5E554A]'>{gCopy.desc}</p>
+                                <p className='mt-1.5 text-base text-[#3D362E]'>{gCopy.desc}</p>
                               </MorphingDialogDescription>
                             </div>
                             <motion.a
@@ -1024,13 +1030,13 @@ export default function App() {
                               href={`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(t.lightboxWaMsg)}`}
                               target='_blank'
                               rel='noopener noreferrer'
-                              className='inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#B91C1C] px-4 text-sm font-medium text-[#FFFFFF] surface-transition hover:bg-[#991B1B]'
+                              className='inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#B91C1C] px-5 text-base font-semibold text-[#FDFBF7] surface-transition hover:bg-[#991B1B]'
                             >
                               <WhatsAppIcon />
                               <span>{t.lightboxWaText}</span>
                             </motion.a>
                           </div>
-                          <MorphingDialogClose className='inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[8px] border border-[#EFE9DE]/20 bg-[#161513]/85 text-[#EFE9DE] surface-transition hover:bg-[#161513]' />
+                          <MorphingDialogClose className='inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[8px] border border-[#FAF7F0]/25 bg-[#161513]/90 text-[#FAF7F0] surface-transition hover:bg-[#161513]' />
                         </MorphingDialogContent>
                       </MorphingDialogContainer>
                     </MorphingDialog>
@@ -1041,35 +1047,33 @@ export default function App() {
           </section>
 
           {/* Local Builders & Contractors Testimonials */}
-          <section id='reviews' className='border-t border-[#1F1B16]/10 bg-[#FFFFFF] py-12 sm:py-16 lg:py-20'>
+          <section id='reviews' className='border-t border-[#1A1612]/14 bg-[#FDFBF7] py-12 sm:py-16 lg:py-20'>
             <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
               <div className='mb-8 max-w-2xl'>
-                <h2 className='text-2xl font-semibold text-[#1F1B16] sm:text-3xl'>
-                  {t.testiTitle}
-                </h2>
-                <p className='mt-2 text-sm text-[#5E554A] sm:text-base'>{t.testiSub}</p>
+                <h2 className='section-display-type text-[#1A1612]'>{t.testiTitle}</h2>
+                <p className='mt-2 text-base font-medium text-[#3D362E] sm:text-lg'>{t.testiSub}</p>
               </div>
 
               <div className='flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-3'>
                 {TESTIMONIALS[lang].map((rev) => (
                   <article
                     key={rev.author}
-                    className='flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-[12px] border border-[#1F1B16]/10 bg-[#F8FAFC] p-6 sm:w-auto'
+                    className='flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-[12px] border border-[#1A1612]/14 bg-[#F7F4EE] p-6 sm:w-auto'
                   >
-                    <p className='mb-6 text-sm leading-relaxed text-[#1F1B16]'>
+                    <p className='mb-6 text-base leading-relaxed font-medium text-[#1A1612]'>
                       {rev.text}
                     </p>
 
-                    <div className='flex items-center gap-3 border-t border-[#1F1B16]/8 pt-4'>
+                    <div className='flex items-center gap-3 border-t border-[#1A1612]/10 pt-4'>
                       <div
-                        className='flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[#1F1B16]/12 bg-[#EFE9DF] font-mono text-xs font-medium text-[#1F1B16]'
+                        className='flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-[#1A1612]/16 bg-[#EFE9DF] font-mono text-sm font-semibold text-[#1A1612]'
                         aria-hidden='true'
                       >
                         {rev.initials}
                       </div>
                       <div>
-                        <h3 className='text-sm font-medium text-[#1F1B16]'>{rev.author}</h3>
-                        <p className='text-xs text-[#5E554A]'>{rev.role}</p>
+                        <h3 className='text-lg font-bold text-[#1A1612]'>{rev.author}</h3>
+                        <p className='text-sm font-medium text-[#3D362E]'>{rev.role}</p>
                       </div>
                     </div>
                   </article>
@@ -1081,9 +1085,9 @@ export default function App() {
 
         <Footer lang={lang} onSelectProduct={(k) => handleSelectProductInCalc(k, true)} />
 
-        {/* Mobile Bottom Bar (One Primary Accent + Quiet Secondary Controls) */}
+        {/* Mobile Bottom Bar */}
         <div
-          className='fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[#1F1B16]/12 bg-[#FFFFFF] px-4 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden'
+          className='fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[#1A1612]/14 bg-[#FDFBF7] px-4 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden'
           role='region'
           aria-label='Quick actions'
         >
@@ -1091,18 +1095,18 @@ export default function App() {
             whileTap={{ scale: 0.98 }}
             transition={TAP_TRANSITION}
             href={`tel:${DISPLAY_PHONE.replace(/\s+/g, '')}`}
-            className='inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-[#1F1B16]/14 bg-[#EFE9DF] px-2 text-xs font-medium whitespace-nowrap text-[#1F1B16]'
+            className='inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[8px] border border-[#1A1612]/20 bg-[#EFE9DF] px-2 text-sm font-semibold whitespace-nowrap text-[#1A1612]'
           >
-            <Phone className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
+            <Phone className='h-4 w-4 text-[#3D362E]' strokeWidth={1.5} aria-hidden='true' />
             <span>{t.mobileCall}</span>
           </motion.a>
           <motion.a
             whileTap={{ scale: 0.98 }}
             transition={TAP_TRANSITION}
             href='#calculator'
-            className='inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-[#1F1B16]/14 bg-[#EFE9DF] px-2 text-xs font-medium whitespace-nowrap text-[#1F1B16]'
+            className='inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[8px] border border-[#1A1612]/20 bg-[#EFE9DF] px-2 text-sm font-semibold whitespace-nowrap text-[#1A1612]'
           >
-            <Calculator className='h-4 w-4 text-[#5E554A]' strokeWidth={1.5} aria-hidden='true' />
+            <Calculator className='h-4 w-4 text-[#3D362E]' strokeWidth={1.5} aria-hidden='true' />
             <span>{t.mobileCalc}</span>
           </motion.a>
           <motion.a
@@ -1111,7 +1115,7 @@ export default function App() {
             href={`https://wa.me/${OFFICE_PHONE}?text=${encodeURIComponent(t.mobileWaMsg)}`}
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[8px] bg-[#B91C1C] px-2 text-xs font-medium whitespace-nowrap text-[#FFFFFF]'
+            className='inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[8px] bg-[#B91C1C] px-2 text-sm font-semibold whitespace-nowrap text-[#FDFBF7]'
           >
             <WhatsAppIcon />
             <span>{t.mobileWa}</span>

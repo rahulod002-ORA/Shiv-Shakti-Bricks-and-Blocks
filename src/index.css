@@ -1,29 +1,29 @@
 @import "tailwindcss" source("../src");
 
 @theme {
-  --font-sans: "DM Sans", "Anek Gujarati", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-  --font-heading: "DM Sans", "Anek Gujarati", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "DM Sans", ui-monospace, monospace;
+  --font-sans: "Barlow", "Hind Vadodara", "Hind", system-ui, -apple-system, sans-serif;
+  --font-heading: "Barlow Condensed", "Hind Vadodara", "Hind", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {
-  --bg-page: #F8FAFC;
-  --bg-card: #FFFFFF;
-  --bg-raised: #F1F5F9;
+  --bg-page: #F7F4EE;
+  --bg-card: #FDFBF7;
+  --bg-raised: #EFE9DF;
   --bg-dark-deep: #161513;
   --bg-dark-card: #1C1A18;
   --bg-dark-raised: #262421;
-  --ink-primary: #1F1B16;
-  --ink-secondary: #5E554A;
-  --ink-muted: #7B7266;
-  --ink-dark-primary: #EFE9DE;
-  --ink-dark-secondary: #AAA398;
-  --ink-dark-muted: #8A847A;
+  --ink-primary: #1A1612;
+  --ink-secondary: #3D362E;
+  --ink-muted: #595046;
+  --ink-dark-primary: #FAF7F0;
+  --ink-dark-secondary: #D8D1C5;
+  --ink-dark-muted: #B5ADA0;
   --accent: #B91C1C;
   --accent-hover: #991B1B;
-  --hairline: rgba(31, 27, 22, 0.1);
-  --hairline-strong: rgba(31, 27, 22, 0.16);
-  --hairline-dark: rgba(239, 233, 223, 0.1);
+  --hairline: rgba(26, 22, 18, 0.12);
+  --hairline-strong: rgba(26, 22, 18, 0.22);
+  --hairline-dark: rgba(250, 247, 240, 0.14);
   --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -35,18 +35,22 @@
     font-family: var(--font-sans);
     background-color: var(--bg-page);
     color: var(--ink-primary);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     color: var(--ink-primary);
     background-color: var(--bg-page);
-    line-height: 1.55;
+    font-weight: 500;
+    line-height: 1.6;
     overflow-x: clip;
-    -webkit-tap-highlight-color: rgba(185, 28, 28, 0.1);
+    -webkit-tap-highlight-color: rgba(185, 28, 28, 0.12);
   }
 
   ::selection {
-    background: rgba(185, 28, 28, 0.14);
+    background: rgba(185, 28, 28, 0.16);
     color: var(--ink-primary);
   }
 
@@ -60,6 +64,7 @@
   h3 {
     font-family: var(--font-heading);
     text-wrap: balance;
+    font-weight: 700;
   }
 
   p {
@@ -69,16 +74,32 @@
   section[id],
   div[id="contacts"],
   footer[id] {
-    scroll-margin-top: 112px;
+    scroll-margin-top: 120px;
   }
 
   @media (min-width: 1024px) {
     section[id],
     div[id="contacts"],
     footer[id] {
-      scroll-margin-top: 64px;
+      scroll-margin-top: 72px;
     }
   }
+}
+
+.hero-display-type {
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.section-display-type {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .no-scrollbar {
