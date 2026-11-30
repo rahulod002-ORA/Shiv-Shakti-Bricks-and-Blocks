@@ -37,6 +37,7 @@ import { Tilt } from '@/components/core/tilt';
 import { Footer } from '@/components/Footer';
 import { BrandLogoMark } from '@/components/BrandLogo';
 import { BrickBlueprintSvg, ProcessSchematicSvg } from '@/components/MasonryVisual';
+import { HeroBricksCanvas } from '@/components/HeroBricksCanvas';
 import { EXPO_OUT_EASE, OpeningTextTransition } from '@/components/OpeningTextTransition';
 import {
   buildMultiOrderInquiryUrl,
@@ -900,8 +901,9 @@ export default function App() {
 
         <main>
           {/* Hero Section */}
-          <section className='border-b border-[#17181A]/14 bg-[#F2F2EF] py-8 sm:py-12 lg:py-16'>
-            <div className='mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:px-8'>
+          <section className='relative overflow-hidden border-b border-[#17181A]/14 bg-[#F2F2EF] py-8 sm:py-12 lg:py-16'>
+            <HeroBricksCanvas />
+            <div className='relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:px-8'>
               <div>
                 <a
                   href={MAPS_URL}
