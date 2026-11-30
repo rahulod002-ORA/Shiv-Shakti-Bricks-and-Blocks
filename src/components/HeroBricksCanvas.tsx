@@ -1,25 +1,35 @@
 import { useEffect, useRef } from 'react';
 
-interface IsometricDrop {
+interface IsometricBody {
   x: number;
-  y: number;
+  /** Y position tracked in viewport/screen space so bricks obey physics instead of sticking to page scroll */
+  screenY: number;
+  vx: number;
+  vy: number;
+  angle: number;
+  omega: number;
   w: number;
   h: number;
-  speed: number;
-  tilt: number;
-  wobblePhase: number;
+  radius: number;
+  mass: number;
   depthFactor: number;
+  bouncesLeft: number;
   isBlock: boolean;
   isAccent: boolean;
 }
 
-const BASE_ALPHA = 0.25;
+const BASE_ALPHA = 0.26;
+const GRAVITY_PX_S2 = 210;
+const LINEAR_AIR_DRAG = 0.992;
+const ANGULAR_DRAG = 0.985;
+const BRICK_RESTITUTION = 0.46;
+const FLOOR_RESTITUTION = 0.42;
 
 /**
- * Hero-only isometric terracotta brick and hollow slate block rain backdrop.
- * Uses bounded DPR (max 2), pauses via IntersectionObserver/visibilitychange,
- * attenuates alpha over the left copy zone for crisp WCAG text contrast,
- * and falls back to a calm static composition when reduced motion is preferred.
+ * Hero-only 2D rigid-body isometric brick & concrete block physics engine.
+ * Bricks simulate mass, gravity acceleration, rotational momentum, brick-to-brick
+ * collisions, and scroll-decoupled viewport inertia + rising-floor rebounds so
+ * scrolling imparts real physical reactions rather than scrolling bricks like wallpaper.
  */
 export function HeroBricksCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -38,74 +48,107 @@ export function HeroBricksCanvas() {
     let width = Math.max(320, Math.floor(parent.clientWidth));
     let height = Math.max(360, Math.floor(parent.clientHeight));
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let drops: IsometricDrop[] = [];
+    let heroOffsetY = parent.getBoundingClientRect().top;
+    let prevHeroOffsetY = heroOffsetY;
+    let bodies: IsometricBody[] = [];
     let rafId = 0;
     let lastTs = 0;
 
-    const createDrop = (randomY: boolean, laneIdx = 0, totalLanes = 1): IsometricDrop => {
+    const createBody = (randomY: boolean, laneIdx = 0, totalLanes = 1): IsometricBody => {
       const isBlock = laneIdx % 2 === 0;
       const isCompact = width < 768;
-      const scale = (isCompact ? 0.82 : 1.08) * (isBlock ? 1.15 : 0.94 + Math.random() * 0.22);
-      const minX = width < 768 ? 20 : 28;
+      const depthFactor = 0.78 + Math.random() * 0.44;
+      const scale = (isCompact ? 0.82 : 1.08) * (isBlock ? 1.14 : 0.94 + Math.random() * 0.2);
+      const w = (isBlock ? 42 : 34) * scale;
+      const h = (isBlock ? 22 : 16) * scale;
+      const radius = Math.hypot(w * 0.52, h * 0.45);
+      const mass = isBlock ? 2.1 : 1.0;
+
+      const minX = width < 768 ? 22 : 28;
       const maxX = Math.max(minX + 60, width - 32);
       const span = maxX - minX;
       const laneCenter = minX + ((laneIdx + 0.5) / Math.max(1, totalLanes)) * span;
-      const jitter = (Math.random() - 0.5) * Math.min(72, span / Math.max(2, totalLanes));
+      const jitter = (Math.random() - 0.5) * Math.min(68, span / Math.max(2, totalLanes));
       const x = Math.min(maxX, Math.max(minX, laneCenter + jitter));
+
+      const visibleTop = Math.max(heroOffsetY, 0);
+      const visibleBottom = Math.min(heroOffsetY + height, window.innerHeight || height);
+      const usableSpan = Math.max(260, visibleBottom - visibleTop);
+
       return {
         x,
-        y: randomY ? ((laneIdx * 0.37 + Math.random() * 0.25) % 1) * height : -48 - Math.random() * 70,
-        w: (isBlock ? 42 : 34) * scale,
-        h: (isBlock ? 22 : 16) * scale,
-        speed: 20 + Math.random() * 20,
-        tilt: (Math.random() - 0.5) * 0.16,
-        wobblePhase: Math.random() * Math.PI * 2,
-        depthFactor: 0.76 + Math.random() * 0.48,
+        screenY: randomY
+          ? visibleTop + ((laneIdx * 0.37 + Math.random() * 0.28) % 1) * usableSpan
+          : visibleTop - 42 - Math.random() * 64,
+        vx: (Math.random() - 0.5) * 14,
+        vy: 35 + Math.random() * 45,
+        angle: (Math.random() - 0.5) * 0.24,
+        omega: (Math.random() - 0.5) * 0.55,
+        w,
+        h,
+        radius,
+        mass,
+        depthFactor,
+        bouncesLeft: 1,
         isBlock,
         isAccent: !isBlock,
       };
     };
 
-    const seedDrops = () => {
-      const targetCount = width >= 1024 ? 20 : width >= 640 ? 12 : 8;
-      drops = Array.from({ length: targetCount }, (_, i) => createDrop(true, i, targetCount));
+    const seedBodies = () => {
+      heroOffsetY = parent.getBoundingClientRect().top;
+      prevHeroOffsetY = heroOffsetY;
+      const targetCount = width >= 1024 ? 18 : width >= 640 ? 12 : 8;
+      bodies = Array.from({ length: targetCount }, (_, i) => createBody(true, i, targetCount));
     };
 
-    const drawIsometricBrick = (d: IsometricDrop, zoneAlphaMult: number) => {
-      const w = d.w;
-      const h = d.h * 0.66;
+    const computeReadabilityZoneMultiplier = (b: IsometricBody, localY: number): number => {
+      if (width >= 1024) {
+        if (b.x < width * 0.48) {
+          const t = Math.max(0, (b.x - width * 0.06) / (width * 0.42));
+          return 0.16 + 0.84 * t * t;
+        }
+        return 1;
+      }
+      if (localY < height * 0.46) {
+        return 0.22;
+      }
+      return 0.74;
+    };
+
+    const drawIsometricBody = (b: IsometricBody, localY: number, zoneAlphaMult: number) => {
+      const w = b.w;
+      const h = b.h * 0.66;
       const depth = Math.max(7, Math.round(w * 0.28));
       const skewY = Math.round(depth * 0.52);
 
       const edgeFade =
-        d.y < 36
-          ? Math.max(0.15, d.y / 36)
-          : d.y > height - 42
-            ? Math.max(0.12, (height - d.y) / 42)
+        localY < 28
+          ? Math.max(0.14, localY / 28)
+          : localY > height - 24
+            ? Math.max(0.18, (height - localY) / 24)
             : 1;
 
-      const finalAlpha = Math.min(0.88, BASE_ALPHA * d.depthFactor * 2.55 * edgeFade * zoneAlphaMult);
+      const finalAlpha = Math.min(0.9, BASE_ALPHA * b.depthFactor * 2.55 * edgeFade * zoneAlphaMult);
       if (finalAlpha <= 0.01) return;
 
       ctx.save();
-      const sway = d.tilt + Math.sin(d.y * 0.014 + d.wobblePhase) * 0.06;
-      ctx.translate(d.x, d.y);
-      ctx.rotate(sway);
+      ctx.translate(b.x, localY);
+      ctx.rotate(b.angle);
       ctx.translate(-w / 2, -h / 2);
       ctx.globalAlpha = finalAlpha;
 
-      // Terracotta kiln bricks + dark slate concrete blocks matching Shivshakti emblem
-      const topFill = d.isAccent ? '#EA5847' : '#D4D7DC';
-      const frontFill = d.isAccent ? '#B91C1C' : '#3F4650';
-      const sideFill = d.isAccent ? '#7F1D1D' : '#1E242B';
-      const edgeStroke = d.isAccent ? '#5F1111' : '#111418';
-      const highlightStroke = d.isAccent ? 'rgba(255,235,230,0.5)' : 'rgba(255,255,255,0.55)';
+      const topFill = b.isAccent ? '#EA5847' : '#D4D7DC';
+      const frontFill = b.isAccent ? '#B91C1C' : '#3F4650';
+      const sideFill = b.isAccent ? '#7F1D1D' : '#1E242B';
+      const edgeStroke = b.isAccent ? '#5F1111' : '#111418';
+      const highlightStroke = b.isAccent ? 'rgba(255,235,230,0.5)' : 'rgba(255,255,255,0.55)';
 
-      // Ambient ground-depth shadow
+      // Ambient shadow
       ctx.fillStyle = 'rgba(21, 23, 25, 0.14)';
       ctx.fillRect(4, 4, w + depth * 0.75, h + 3);
 
-      // Top lit face
+      // Top face
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(depth, -skewY);
@@ -118,7 +161,7 @@ export function HeroBricksCanvas() {
       ctx.lineWidth = 1.15;
       ctx.stroke();
 
-      // Top bevel highlight
+      // Top chamfer highlight
       ctx.beginPath();
       ctx.moveTo(1.5, -0.5);
       ctx.lineTo(w - 1, -0.5);
@@ -126,8 +169,7 @@ export function HeroBricksCanvas() {
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Twin hollow core pockets on concrete blocks OR brick frog groove
-      if (d.isBlock) {
+      if (b.isBlock) {
         ctx.fillStyle = '#222A31';
         const holeW = w * 0.24;
         const holeDx = depth * 0.48;
@@ -144,7 +186,7 @@ export function HeroBricksCanvas() {
           ctx.fill();
         }
       } else {
-        ctx.fillStyle = d.isAccent ? '#991B1B' : '#9CA3AF';
+        ctx.fillStyle = b.isAccent ? '#991B1B' : '#9CA3AF';
         const fx = w * 0.25 + depth * 0.28;
         const fy = -skewY * 0.28;
         ctx.beginPath();
@@ -163,7 +205,7 @@ export function HeroBricksCanvas() {
       ctx.lineWidth = 1.15;
       ctx.strokeRect(0, 0, w, h);
 
-      // Extruded right side face
+      // Right extruded depth face
       ctx.beginPath();
       ctx.moveTo(w, 0);
       ctx.lineTo(w + depth, -skewY);
@@ -178,34 +220,143 @@ export function HeroBricksCanvas() {
       ctx.restore();
     };
 
-    const computeReadabilityZoneMultiplier = (d: IsometricDrop): number => {
-      if (width >= 1024) {
-        // Soften opacity over the left headline zone without heavy CSS gradient overlays
-        if (d.x < width * 0.48) {
-          const t = Math.max(0, (d.x - width * 0.06) / (width * 0.42));
-          return 0.14 + 0.86 * t * t;
+    const resolveCollisions = () => {
+      const n = bodies.length;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          const a = bodies[i];
+          const b = bodies[j];
+          const dx = b.x - a.x;
+          const dy = b.screenY - a.screenY;
+          const minDist = a.radius + b.radius;
+          const distSq = dx * dx + dy * dy;
+          if (distSq >= minDist * minDist || distSq < 0.0001) continue;
+
+          const dist = Math.sqrt(distSq);
+          const nx = dx / dist;
+          const ny = dy / dist;
+          const overlap = minDist - dist;
+
+          // Mass-weighted positional separation
+          const totalMass = a.mass + b.mass;
+          const aShare = b.mass / totalMass;
+          const bShare = a.mass / totalMass;
+          a.x -= nx * overlap * aShare;
+          a.screenY -= ny * overlap * aShare;
+          b.x += nx * overlap * bShare;
+          b.screenY += ny * overlap * bShare;
+
+          // Relative velocity along collision normal
+          const rvx = b.vx - a.vx;
+          const rvy = b.vy - a.vy;
+          const velAlongNormal = rvx * nx + rvy * ny;
+          if (velAlongNormal > 0) continue;
+
+          const jImpulse = (-(1 + BRICK_RESTITUTION) * velAlongNormal) / (1 / a.mass + 1 / b.mass);
+          const ix = jImpulse * nx;
+          const iy = jImpulse * ny;
+
+          a.vx -= ix / a.mass;
+          a.vy -= iy / a.mass;
+          b.vx += ix / b.mass;
+          b.vy += iy / b.mass;
+
+          // Tangential shear adds natural rotational spin on grazing contact
+          const tx = -ny;
+          const ty = nx;
+          const tangentVel = rvx * tx + rvy * ty;
+          a.omega += (tangentVel * 0.014) / a.mass;
+          b.omega -= (tangentVel * 0.014) / b.mass;
         }
-        return 1;
       }
-      // On stacked mobile viewports, keep copy header extra quiet near upper top text
-      if (d.y < height * 0.46) {
-        return 0.22;
+    };
+
+    const stepPhysics = (dt: number) => {
+      heroOffsetY = parent.getBoundingClientRect().top;
+      // Negative deltaHeroTop means the user scrolled down and page moved upward on screen
+      const rawDeltaTop = heroOffsetY - prevHeroOffsetY;
+      prevHeroOffsetY = heroOffsetY;
+
+      // Bounded scroll velocity impulse so fast flicks feel tactile without exploding bounds
+      const clampedDeltaTop = Math.max(-90, Math.min(90, rawDeltaTop));
+      const heroFloorVelocity = dt > 0.001 ? clampedDeltaTop / dt : 0;
+      const scrollInertiaX = clampedDeltaTop * 0.35;
+
+      const worldBottomScreenY = heroOffsetY + height - 10;
+      const maxTerminalVy = 155;
+
+      for (let i = 0; i < bodies.length; i++) {
+        const b = bodies[i];
+
+        // Gravity acceleration scaled lightly by depth & air resistance
+        b.vy += GRAVITY_PX_S2 * b.depthFactor * dt;
+
+        // Subtle aerodynamic turbulence & lateral reaction when user scrolls down/up
+        if (Math.abs(clampedDeltaTop) > 0.5) {
+          const dirSign = i % 2 === 0 ? 1 : -1;
+          b.vx += dirSign * Math.abs(scrollInertiaX) * (0.35 / b.mass);
+          b.vy += (clampedDeltaTop * 1.15) / b.mass;
+          b.omega += dirSign * clampedDeltaTop * 0.016;
+        }
+
+        // Terminal velocity & damping
+        const dragPow = Math.pow(LINEAR_AIR_DRAG, dt * 60);
+        b.vx *= dragPow;
+        b.vy = Math.min(maxTerminalVy * b.depthFactor + 90, b.vy);
+        b.omega *= Math.pow(ANGULAR_DRAG, dt * 60);
+
+        b.x += b.vx * dt;
+        b.screenY += b.vy * dt;
+        b.angle += b.omega * dt;
+
+        // Soft horizontal boundary rebound
+        const padX = b.w * 0.6;
+        if (b.x < padX) {
+          b.x = padX;
+          b.vx = Math.abs(b.vx) * 0.65;
+          b.omega += 0.4;
+        } else if (b.x > width - padX) {
+          b.x = width - padX;
+          b.vx = -Math.abs(b.vx) * 0.65;
+          b.omega -= 0.4;
+        }
+
+        // Hero bottom border acts as a physical rising/moving ledge when scrolling down
+        if (b.screenY >= worldBottomScreenY && b.bouncesLeft > 0) {
+          b.screenY = worldBottomScreenY;
+          const upwardKick = Math.min(0, heroFloorVelocity * 0.45);
+          b.vy = -Math.max(45, Math.abs(b.vy) * FLOOR_RESTITUTION) + upwardKick;
+          b.vx += (Math.random() - 0.5) * 44;
+          b.omega += (b.x % 2 > 1 ? 1 : -1) * 1.4;
+          b.bouncesLeft -= 1;
+        }
+
+        // Recycle smoothly once exited past bottom floor or scrolled well above visible Hero top
+        const localY = b.screenY - heroOffsetY;
+        const visibleTop = Math.max(heroOffsetY, 0);
+        if (localY > height + 54 || b.screenY < visibleTop - 160) {
+          bodies[i] = createBody(false, i, bodies.length);
+        }
       }
-      return 0.72;
+
+      resolveCollisions();
     };
 
     const renderFrame = (dt: number) => {
+      if (!reducedMotion && dt > 0) {
+        stepPhysics(dt);
+      } else {
+        heroOffsetY = parent.getBoundingClientRect().top;
+        prevHeroOffsetY = heroOffsetY;
+      }
+
       ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < drops.length; i++) {
-        const d = drops[i];
-        if (!reducedMotion && dt > 0) {
-          d.y += d.speed * d.depthFactor * dt;
-          if (d.y > height + 44) {
-            drops[i] = createDrop(false, i, drops.length);
-          }
-        }
-        const zoneMult = computeReadabilityZoneMultiplier(d);
-        drawIsometricBrick(d, zoneMult);
+      for (let i = 0; i < bodies.length; i++) {
+        const b = bodies[i];
+        const localY = b.screenY - heroOffsetY;
+        if (localY < -60 || localY > height + 60) continue;
+        const zoneMult = computeReadabilityZoneMultiplier(b, localY);
+        drawIsometricBody(b, localY, zoneMult);
       }
     };
 
@@ -219,9 +370,12 @@ export function HeroBricksCanvas() {
 
     const startLoop = () => {
       if (reducedMotion || !isVisible || document.hidden || rafId) return;
+      // Reset previous scroll baseline so re-entering Hero doesn't apply stale jump impulse
+      heroOffsetY = parent.getBoundingClientRect().top;
+      prevHeroOffsetY = heroOffsetY;
       const tick = (ts: number) => {
         if (!lastTs) lastTs = ts;
-        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        const dt = Math.min(0.04, (ts - lastTs) / 1000);
         lastTs = ts;
         renderFrame(dt);
         if (!reducedMotion && isVisible && !document.hidden) {
@@ -244,7 +398,7 @@ export function HeroBricksCanvas() {
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        seedDrops();
+        seedBodies();
         renderFrame(0);
       }
     };
@@ -263,6 +417,8 @@ export function HeroBricksCanvas() {
             ([entry]) => {
               isVisible = Boolean(entry?.isIntersecting);
               if (isVisible) {
+                heroOffsetY = parent.getBoundingClientRect().top;
+                prevHeroOffsetY = heroOffsetY;
                 renderFrame(0);
                 startLoop();
               } else {
