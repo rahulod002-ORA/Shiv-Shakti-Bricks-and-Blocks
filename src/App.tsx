@@ -33,9 +33,11 @@ import {
 } from '@/components/motion-primitives/morphing-dialog';
 import { SlidingNumber } from '@/components/motion-primitives/sliding-number';
 import { TransitionPanel } from '@/components/motion-primitives/transition-panel';
+import { Tilt } from '@/components/core/tilt';
 import { Footer } from '@/components/Footer';
 import { BrandLogoMark } from '@/components/BrandLogo';
 import { BrickBlueprintSvg, ProcessSchematicSvg } from '@/components/MasonryVisual';
+import { EXPO_OUT_EASE, OpeningTextTransition } from '@/components/OpeningTextTransition';
 import {
   buildMultiOrderInquiryUrl,
   buildProductInquiryUrl,
@@ -59,7 +61,7 @@ import {
   WallThickness,
 } from '@/data/catalog';
 
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const EASE_OUT = EXPO_OUT_EASE;
 const TAP_TRANSITION = { duration: 0.14, ease: EASE_OUT };
 const UI_TRANSITION = { type: 'tween' as const, duration: 0.2, ease: EASE_OUT };
 const NUMBER_SPRING = { stiffness: 300, damping: 36, mass: 0.4 };
@@ -114,84 +116,86 @@ function ProductCard({
   const waHref = buildProductInquiryUrl(product, lang);
 
   return (
-    <article className='flex flex-col overflow-hidden rounded-[12px] border border-[#17181A]/14 bg-[#FCFCFB] surface-transition hover:border-[#17181A]/30'>
-      <div className='aspect-[4/3] w-full overflow-hidden border-b border-[#17181A]/12 bg-[#E6E5E0]'>
-        {product.photoSrc ? (
-          <img
-            src={product.photoSrc}
-            alt={itemCopy.alt}
-            width={640}
-            height={480}
-            loading='lazy'
-            decoding='async'
-            className='h-full w-full object-cover'
-          />
-        ) : product.blueprint ? (
-          <BrickBlueprintSvg variant={product.blueprint} />
-        ) : null}
-      </div>
-
-      <div className='flex flex-1 flex-col p-5 sm:p-6'>
-        <div className='mb-2 flex items-center justify-between gap-2'>
-          <span className='font-mono text-sm font-medium text-[#555961]'>{itemCopy.badge}</span>
-          <span className='rounded-[6px] border border-[#17181A]/14 bg-[#E6E5E0] px-2.5 py-1 font-mono text-sm font-semibold text-[#17181A] tabular-nums'>
-            ₹{product.rateDisplay}
-          </span>
+    <Tilt rotationFactor={8} isRevese className='h-full'>
+      <article className='flex h-full flex-col overflow-hidden rounded-[12px] border border-[#17181A]/14 bg-[#FCFCFB] surface-transition hover:border-[#17181A]/30 hover:shadow-lg'>
+        <div className='aspect-[4/3] w-full overflow-hidden border-b border-[#17181A]/12 bg-[#E6E5E0]'>
+          {product.photoSrc ? (
+            <img
+              src={product.photoSrc}
+              alt={itemCopy.alt}
+              width={640}
+              height={480}
+              loading='lazy'
+              decoding='async'
+              className='h-full w-full object-cover'
+            />
+          ) : product.blueprint ? (
+            <BrickBlueprintSvg variant={product.blueprint} />
+          ) : null}
         </div>
 
-        <h3 className='text-xl font-bold leading-snug text-[#17181A] sm:text-2xl'>
-          {itemCopy.title}
-        </h3>
-        <p className='mt-2 mb-4 text-base leading-relaxed text-[#383B40]'>{itemCopy.desc}</p>
-
-        <table className='mb-4 w-full border-collapse border-t border-[#17181A]/12 text-sm sm:text-base'>
-          <tbody>
-            {product.specs.map((row) => (
-              <tr key={row.labelKey + row.valKey} className='border-b border-[#17181A]/10'>
-                <td className='py-2.5 pr-3 font-medium text-[#383B40]'>
-                  {t.specs[row.labelKey]}
-                </td>
-                <td className='py-2.5 text-right font-mono text-sm font-semibold text-[#17181A] tabular-nums sm:text-base'>
-                  {t.specs[row.valKey]}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <div className='mt-auto flex items-center justify-between gap-3 pt-2'>
-          <div className='font-heading text-2xl font-bold text-[#17181A] tabular-nums sm:text-3xl'>
-            ₹{product.rateDisplay}{' '}
-            <span className='font-sans text-sm font-medium text-[#555961] sm:text-base'>
-              {unitLabel}
+        <div className='flex flex-1 flex-col p-5 sm:p-6'>
+          <div className='mb-2 flex items-center justify-between gap-2'>
+            <span className='font-mono text-sm font-medium text-[#555961]'>{itemCopy.badge}</span>
+            <span className='rounded-[6px] border border-[#17181A]/14 bg-[#E6E5E0] px-2.5 py-1 font-mono text-sm font-semibold text-[#17181A] tabular-nums'>
+              ₹{product.rateDisplay}
             </span>
           </div>
 
-          <div className='flex items-center gap-2'>
-            <motion.a
-              whileTap={{ scale: 0.98 }}
-              transition={TAP_TRANSITION}
-              href={waHref}
-              target='_blank'
-              rel='noopener noreferrer'
-              aria-label={`WhatsApp inquiry for ${itemCopy.shortName}`}
-              className='inline-flex min-h-12 min-w-12 items-center justify-center rounded-[8px] border border-[#17181A]/16 bg-[#E6E5E0] text-[#17181A] surface-transition hover:bg-[#DAD8D1]'
-            >
-              <WhatsAppIcon />
-            </motion.a>
-            <motion.button
-              whileTap={{ scale: 0.98 }}
-              transition={TAP_TRANSITION}
-              type='button'
-              onClick={() => onSelectCalc(product.key)}
-              className='inline-flex min-h-12 cursor-pointer items-center justify-center rounded-[8px] bg-[#17181A] px-5 text-sm font-semibold text-[#F4F5F6] surface-transition hover:bg-[#262A2E] sm:text-base'
-            >
-              {t.orderBtn}
-            </motion.button>
+          <h3 className='text-xl font-bold leading-snug text-[#17181A] sm:text-2xl'>
+            {itemCopy.title}
+          </h3>
+          <p className='mt-2 mb-4 text-base leading-relaxed text-[#383B40]'>{itemCopy.desc}</p>
+
+          <table className='mb-4 w-full border-collapse border-t border-[#17181A]/12 text-sm sm:text-base'>
+            <tbody>
+              {product.specs.map((row) => (
+                <tr key={row.labelKey + row.valKey} className='border-b border-[#17181A]/10'>
+                  <td className='py-2.5 pr-3 font-medium text-[#383B40]'>
+                    {t.specs[row.labelKey]}
+                  </td>
+                  <td className='py-2.5 text-right font-mono text-sm font-semibold text-[#17181A] tabular-nums sm:text-base'>
+                    {t.specs[row.valKey]}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div className='mt-auto flex items-center justify-between gap-3 pt-2'>
+            <div className='font-heading text-2xl font-bold text-[#17181A] tabular-nums sm:text-3xl'>
+              ₹{product.rateDisplay}{' '}
+              <span className='font-sans text-sm font-medium text-[#555961] sm:text-base'>
+                {unitLabel}
+              </span>
+            </div>
+
+            <div className='flex items-center gap-2'>
+              <motion.a
+                whileTap={{ scale: 0.98 }}
+                transition={TAP_TRANSITION}
+                href={waHref}
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-label={`WhatsApp inquiry for ${itemCopy.shortName}`}
+                className='inline-flex min-h-12 min-w-12 items-center justify-center rounded-[8px] border border-[#17181A]/16 bg-[#E6E5E0] text-[#17181A] surface-transition hover:bg-[#DAD8D1]'
+              >
+                <WhatsAppIcon />
+              </motion.a>
+              <motion.button
+                whileTap={{ scale: 0.98 }}
+                transition={TAP_TRANSITION}
+                type='button'
+                onClick={() => onSelectCalc(product.key)}
+                className='inline-flex min-h-12 cursor-pointer items-center justify-center rounded-[8px] bg-[#17181A] px-5 text-sm font-semibold text-[#F4F5F6] surface-transition hover:bg-[#262A2E] sm:text-base'
+              >
+                {t.orderBtn}
+              </motion.button>
+            </div>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </Tilt>
   );
 }
 
@@ -361,12 +365,20 @@ export default function App() {
   const [copiedPhone, setCopiedPhone] = useState<boolean>(false);
   const [galleryIdx, setGalleryIdx] = useState<number>(0);
   const [reviewsIdx, setReviewsIdx] = useState<number>(0);
+  const [hasSwitchedLang, setHasSwitchedLang] = useState<boolean>(false);
 
   const qtyFieldRef = useRef<HTMLInputElement>(null);
   const galleryRailRef = useRef<HTMLDivElement>(null);
   const reviewsRailRef = useRef<HTMLDivElement>(null);
 
   const t = UI_COPY[lang];
+
+  const handleChangeLang = (nextLang: Lang) => {
+    if (nextLang !== lang) {
+      setHasSwitchedLang(true);
+      setLang(nextLang);
+    }
+  };
 
   // Fetch optional dynamic daily rate override without blocking initial render
   useEffect(() => {
@@ -756,7 +768,10 @@ export default function App() {
     <MotionConfig reducedMotion='user'>
       <div className='min-h-screen bg-[#F2F2EF] text-[#17181A]'>
         {/* Top Auspicious Strip */}
-        <div className='flex flex-wrap justify-center gap-4 border-b border-[#F4F5F6]/14 bg-[#151719] px-4 py-2 text-center text-sm font-medium text-[#F4F5F6] sm:gap-8'>
+        <div
+          style={{ animationDuration: '260ms', animationDelay: '0ms' }}
+          className='hero-block-animate flex flex-wrap justify-center gap-4 border-b border-[#F4F5F6]/14 bg-[#151719] px-4 py-2 text-center text-sm font-medium text-[#F4F5F6] sm:gap-8'
+        >
           <span>॥ શ્રી ગણેશાય નમઃ ॥</span>
           <span>॥ શ્રી કુળદેવી માતાય નમઃ ॥</span>
         </div>
@@ -818,7 +833,7 @@ export default function App() {
                   className='rounded-[6px] bg-[#17181A]'
                   transition={UI_TRANSITION}
                   onValueChange={(val) => {
-                    if (val === 'gu' || val === 'hi' || val === 'en') setLang(val);
+                    if (val === 'gu' || val === 'hi' || val === 'en') handleChangeLang(val);
                   }}
                 >
                   {[
@@ -892,7 +907,8 @@ export default function App() {
                   href={MAPS_URL}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#383B40] surface-transition hover:text-[#B91C1C] sm:text-base'
+                  style={{ animationDuration: '300ms', animationDelay: '20ms' }}
+                  className='hero-block-animate inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#383B40] surface-transition hover:text-[#B91C1C] sm:text-base'
                 >
                   <MapPin className='h-4 w-4 shrink-0 text-[#B91C1C]' strokeWidth={1.5} aria-hidden='true' />
                   <span>{t.heroLocChip}</span>
@@ -900,14 +916,33 @@ export default function App() {
                 </a>
 
                 <h1 className='hero-display-type mt-3 text-[#17181A]'>
-                  {t.heroHeading}
+                  <OpeningTextTransition
+                    key={hasSwitchedLang ? `hero-h1-swap-${lang}` : 'hero-h1-open'}
+                    animateWords={!hasSwitchedLang}
+                    text={t.heroHeading}
+                    baseDelayMs={40}
+                    wordStaggerMs={30}
+                    durationMs={400}
+                  />
                 </h1>
 
-                <p className='mt-4 max-w-xl text-base leading-relaxed font-medium text-[#383B40] sm:text-xl'>
+                <p
+                  key={hasSwitchedLang ? `hero-lead-swap-${lang}` : 'hero-lead-open'}
+                  style={{
+                    animationDuration: hasSwitchedLang ? '180ms' : '360ms',
+                    animationDelay: hasSwitchedLang ? '0ms' : '190ms',
+                  }}
+                  className={`${
+                    hasSwitchedLang ? 'hero-swap-animate' : 'hero-block-animate'
+                  } mt-4 max-w-xl text-base leading-relaxed font-medium text-[#383B40] sm:text-xl`}
+                >
                   {t.heroLead}
                 </p>
 
-                <div className='mt-6 flex flex-col gap-3 sm:flex-row sm:items-center'>
+                <div
+                  style={{ animationDuration: '360ms', animationDelay: '260ms' }}
+                  className='hero-block-animate mt-6 flex flex-col gap-3 sm:flex-row sm:items-center'
+                >
                   <motion.a
                     whileTap={{ scale: 0.98 }}
                     transition={TAP_TRANSITION}
@@ -933,11 +968,9 @@ export default function App() {
               </div>
 
               {/* Hero Right Column: Real Yard Visual + Direct Contacts */}
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, ease: EASE_OUT }}
-                className='space-y-4'
+              <div
+                style={{ animationDuration: '400ms', animationDelay: '130ms' }}
+                className='hero-block-animate space-y-4'
               >
                 <figure className='overflow-hidden rounded-[16px] border border-[#17181A]/14 bg-[#FCFCFB]'>
                   <img
@@ -1019,7 +1052,7 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </section>
 
